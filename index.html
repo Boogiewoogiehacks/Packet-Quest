@@ -83,7 +83,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <main id="main">
 <section class="view" id="v-today"><div class="wrap">
 <div class="hero">
-<div><span class="pill" style="background:#ffffff33;color:#fff">Zero to hero · networking and security</span><h1>Packet Quest</h1><p id="todayLine">Your networking session is ready.</p><div class="row"><button class="btn sun" id="startToday">Start</button><button class="btn alt" style="background:#ffffff22;color:#fff;border-color:#ffffff55" data-go="learn">Course map</button></div></div>
+<div><span class="pill" style="background:#ffffff33;color:#fff">Zero to hero · networking and security</span><h1>Packet Quest</h1><p id="todayLine">Your networking session is ready.</p><div class="row"><button class="btn sun" id="startToday">Start</button><button class="btn alt" style="background:#ffffff22;color:#fff;border-color:#ffffff55" data-go="learn">Classic course</button></div></div>
 <div class="art" id="heroArt"></div>
 </div>
 <div class="stats">
@@ -4997,7 +4997,7 @@ function renderToday(){const {items,mins}=plan(),e=curEp();
  const pc=Math.round(dn/LESSONS.length*100);$('#pBar').style.width=pc+'%';const hrs=Math.round(EPISODES.reduce((a,x)=>a+x.dur,0)/360)/10;
  $('#pText').textContent=pc+'% of chapters watched · '+EPISODES.length+' episodes ('+hrs+' hours of narrated video) · '+LESSONS.length+' chapters · '+LABS.length+' command-line labs · '+SIMS.length+' simulators'+(qs.length?' · average quiz '+Math.round(qs.reduce((a,b)=>a+b,0)/qs.length)+'%':'');
  $('#todayLine').textContent=(epStarted(e)?'Continue ':'Up next: ')+'Episode '+e.n+' of '+EPISODES.length+', '+e.t+' ('+fmtMin(e.dur)+').';
- $('#startToday').textContent=epStarted(e)?'Resume Episode '+e.n:'Start Episode '+e.n;$('#startToday').onclick=()=>openEp(e.id)}
+ (()=>{let p4=null;try{p4=JSON.parse(localStorage.getItem('pq4')||'null')}catch(_){}const st=p4&&p4.eps&&Object.keys(p4.eps).length;$('#startToday').textContent=st?'Continue the course':'Start the course';$('#startToday').onclick=()=>{location.href='course.html'};const tl=$('#todayLine');if(tl)tl.textContent='The new course starts from ground zero, with 3D episodes. The classic course is still under Course map.'})()}
 $('#heroArt').innerHTML=`<svg viewBox="0 0 400 230" aria-hidden="true"><path d="M70 150 L200 90 L330 150" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>${DEV.pc(70,155)}${DEV.router(200,95)}${DEV.server(330,150)}${DEV.pip(135,118,.8)}</svg>`;
 
 /* ----- learn: modules and episodes ----- */

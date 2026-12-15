@@ -21,6 +21,13 @@
   }
   function modeNow() { return framed ? 'framed' : (!swOK || claudeHost) ? 'web' : standalone() ? 'installed' : 'browser' }
   var mode = modeNow(), deferred = null, installedNow = false, reg = null, swError = '', subs = [], LIST = null;
+  /* The app opens index.html, the same page Claude opens. Copies installed before 15 Dec 2026 open academy.html
+     (or its install page), so when one of those launches, go to index.html instead. A link from inside the app
+     (it has a referrer), a reload, going back, or the Academy shortcut (academy.html#/) is left alone. */
+  if (mode === 'installed' && /\/academy\.html$/.test(location.pathname) && /^(#|#\/app)?$/.test(location.hash) && !D.referrer) {
+    var nav = (W.performance && W.performance.getEntriesByType && W.performance.getEntriesByType('navigation')[0]) || {};
+    if (nav.type !== 'reload' && nav.type !== 'back_forward') { location.replace('index.html'); return }
+  }
   var root = D.documentElement;
   function mark() { root.setAttribute('data-app', mode); if (HOME) root.setAttribute('data-home', '1') }
   mark();

@@ -1,9 +1,9 @@
-/* Packet Quest service worker (version fe119dad14ea, written by v3/pwa/pack.py).
+/* Packet Quest service worker (version b74897f7c221, written by v3/pwa/pack.py).
    It keeps the app's pages, and any narration you have played or saved, on this device so the installed app
    opens and plays without a connection. Pages: network first, saved copy when offline or slow. Narration files
    (their names change whenever their audio changes): saved copy first, with byte ranges answered from it,
    because Safari asks for audio in pieces. Nothing here sends data anywhere. */
-const VERSION = 'fe119dad14ea';
+const VERSION = 'b74897f7c221';
 const SHELL = 'pq-shell-' + VERSION, MEDIA = 'pq-media', FONTS = 'pq-fonts';
 const BASE = new URL('./', self.location).href;
 const PAGES = ["academy.html", "index.html", "v2.html", "dispatch.html", "manifest.json", "pwa.js", "offline.json", "icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-48.png"];

@@ -5,7 +5,7 @@
  "description": "Networking from zero to CCNA: narrated animated lessons, practice, labs and spaced review.",
  "lang": "en",
  "dir": "ltr",
- "start_url": "./academy.html",
+ "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#eef2f4",
@@ -35,8 +35,8 @@
  ],
  "shortcuts": [
   {
-   "name": "Academy",
-   "url": "./academy.html",
+   "name": "Today",
+   "url": "./index.html#today",
    "icons": [
     {
      "src": "icons/icon-192.png",
@@ -46,8 +46,8 @@
    ]
   },
   {
-   "name": "Spaced review",
-   "url": "./academy.html#/review",
+   "name": "Academy (Stage 2)",
+   "url": "./academy.html#/",
    "icons": [
     {
      "src": "icons/icon-192.png",
@@ -57,8 +57,8 @@
    ]
   },
   {
-   "name": "Original course",
-   "url": "./index.html",
+   "name": "Help Desk",
+   "url": "./index.html#desk",
    "icons": [
     {
      "src": "icons/icon-192.png",

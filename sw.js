@@ -1,9 +1,9 @@
-/* Packet Quest service worker (version 2ae2e6375116, written by v3/pwa/pack.py).
+/* Packet Quest service worker (version 3ab9e98bf77d, written by v3/pwa/pack.py).
    It keeps the app's pages, and any narration you have played or saved, on this device so the installed app
    opens and plays without a connection. Pages: network first, saved copy when offline or slow. Narration files
    (their names change whenever their audio changes): saved copy first, with byte ranges answered from it,
    because Safari asks for audio in pieces. Nothing here sends data anywhere. */
-const VERSION = '2ae2e6375116';
+const VERSION = '3ab9e98bf77d';
 const SHELL = 'pq-shell-' + VERSION, MEDIA = 'pq-media', FONTS = 'pq-fonts';
 const BASE = new URL('./', self.location).href;
 const PAGES = ["academy.html", "index.html", "v2.html", "grounds.html", "course.html", "anim.html", "dispatch.html", "manifest.json", "pwa.js", "offline.json", "icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-48.png", "v4a/ap.webp", "v4a/bit0.webp", "v4a/bit1.webp", "v4a/book.webp", "v4a/bulb.webp", "v4a/cloud.webp", "v4a/data.webp", "v4a/desktop.webp", "v4a/firewall.webp", "v4a/frame.webp", "v4a/homerouter.webp", "v4a/house.webp", "v4a/laptop.webp", "v4a/lock.webp", "v4a/office.webp", "v4a/packet.webp", "v4a/person.webp", "v4a/phone.webp", "v4a/rack.webp", "v4a/router.webp", "v4a/segment.webp", "v4a/server.webp", "v4a/switch.webp", "v4a/tower.webp", "v4a/wave.webp"];

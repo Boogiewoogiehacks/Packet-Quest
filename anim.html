@@ -97,7 +97,7 @@ main{max-width:980px;margin:0 auto;padding:12px 12px 70px}
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e=e||self).window=e.window||{})}(this,function(e){"use strict";function m(e){return Math.round(1e5*e)/1e5||0}function n(e){return e.closed=Math.abs(e[0]-e[e.length-2])<.001&&Math.abs(e[1]-e[e.length-1])<.001}var w=/[achlmqstvz]|(-?\d*\.?\d*(?:e[\-+]?\d+)?)[0-9]/gi,P=/[\+\-]?\d*\.?\d+e[\+\-]?\d+/gi,Y=Math.PI/180,k=Math.sin,B=Math.cos,F=Math.abs,J=Math.sqrt;function arcToSegment(e,t,n,s,a,r,i,o,h){if(e!==o||t!==h){n=F(n),s=F(s);var u=a%360*Y,f=B(u),c=k(u),l=Math.PI,g=2*l,m=(e-o)/2,x=(t-h)/2,d=f*m+c*x,y=-c*m+f*x,p=d*d,M=y*y,v=p/(n*n)+M/(s*s);1<v&&(n=J(v)*n,s=J(v)*s);var C=n*n,E=s*s,b=(C*E-C*M-E*p)/(C*M+E*p);b<0&&(b=0);var w=(r===i?-1:1)*J(b),P=n*y/s*w,S=-s*d/n*w,N=f*P-c*S+(e+o)/2,D=c*P+f*S+(t+h)/2,T=(d-P)/n,V=(y-S)/s,_=(-d-P)/n,q=(-y-S)/s,A=T*T+V*V,R=(V<0?-1:1)*Math.acos(T/J(A)),G=(T*q-V*_<0?-1:1)*Math.acos((T*_+V*q)/J(A*(_*_+q*q)));isNaN(G)&&(G=l),!i&&0<G?G-=g:i&&G<0&&(G+=g),R%=g,G%=g;var L,O=Math.ceil(F(G)/(g/4)),j=[],z=G/O,I=4/3*k(z/2)/(1+B(z/2)),H=f*n,Q=c*n,Z=c*-s,U=f*s;for(L=0;L<O;L++)d=B(a=R+L*z),y=k(a),T=B(a+=z),V=k(a),j.push(d-I*y,y+I*d,T+I*V,V-I*T,T,V);for(L=0;L<j.length;L+=2)d=j[L],y=j[L+1],j[L]=d*H+y*Z+N,j[L+1]=d*Q+y*U+D;return j[L-2]=o,j[L-1]=h,j}}function stringToRawPath(e){function fb(e,t,n,s){c=(n-e)/3,l=(s-t)/3,h.push(e+c,t+l,n-c,s-l,n,s)}var t,s,a,r,i,o,h,u,f,c,l,g,m,x,d,y=(e+"").replace(P,function(e){var t=+e;return t<1e-4&&-1e-4<t?0:t}).match(w)||[],p=[],M=0,v=0,C=y.length,E=0,b="ERROR: malformed path: "+e;if(!e||!isNaN(y[0])||isNaN(y[1]))return console.log(b),p;for(t=0;t<C;t++)if(m=i,isNaN(y[t])?o=(i=y[t].toUpperCase())!==y[t]:t--,a=+y[t+1],r=+y[t+2],o&&(a+=M,r+=v),t||(u=a,f=r),"M"===i)h&&(h.length<8?--p.length:E+=h.length,n(h)),M=u=a,v=f=r,h=[a,r],p.push(h),t+=2,i="L";else if("C"===i)o||(M=v=0),(h=h||[0,0]).push(a,r,M+1*y[t+3],v+1*y[t+4],M+=1*y[t+5],v+=1*y[t+6]),t+=6;else if("S"===i)c=M,l=v,"C"!==m&&"S"!==m||(c+=M-h[h.length-4],l+=v-h[h.length-3]),o||(M=v=0),h.push(c,l,a,r,M+=1*y[t+3],v+=1*y[t+4]),t+=4;else if("Q"===i)c=M+2/3*(a-M),l=v+2/3*(r-v),o||(M=v=0),M+=1*y[t+3],v+=1*y[t+4],h.push(c,l,M+2/3*(a-M),v+2/3*(r-v),M,v),t+=4;else if("T"===i)c=M-h[h.length-4],l=v-h[h.length-3],h.push(M+c,v+l,a+2/3*(M+1.5*c-a),r+2/3*(v+1.5*l-r),M=a,v=r),t+=2;else if("H"===i)fb(M,v,M=a,v),t+=1;else if("V"===i)fb(M,v,M,v=a+(o?v-M:0)),t+=1;else if("L"===i||"Z"===i)"Z"===i&&(a=u,r=f,h.closed=!0),("L"===i||.5<F(M-a)||.5<F(v-r))&&(fb(M,v,a,r),"L"===i&&(t+=2)),M=a,v=r;else if("A"===i){if(x=y[t+4],d=y[t+5],c=y[t+6],l=y[t+7],s=7,1<x.length&&(x.length<3?(l=c,c=d,s--):(l=d,c=x.substr(2),s-=2),d=x.charAt(1),x=x.charAt(0)),g=arcToSegment(M,v,+y[t+1],+y[t+2],+y[t+3],+x,+d,(o?M:0)+1*c,(o?v:0)+1*l),t+=s,g)for(s=0;s<g.length;s++)h.push(g[s]);M=h[h.length-2],v=h[h.length-1]}else console.log(b);return(t=h.length)<6?(p.pop(),t=0):n(h),p.totalPoints=E+t,p}function q(){return M||"undefined"!=typeof window&&(M=window.gsap)&&M.registerPlugin&&M}function r(){(M=q())?(M.registerEase("_CE",i.create),s=1):console.warn("Please gsap.registerPlugin(CustomEase)")}function t(e){return~~(1e3*e+(e<0?-.5:.5))/1e3}function y(e,t,n,s,a,r,i,o,h,u,f){var c,l=(e+n)/2,g=(t+s)/2,m=(n+a)/2,x=(s+r)/2,d=(a+i)/2,p=(r+o)/2,M=(l+m)/2,v=(g+x)/2,C=(m+d)/2,E=(x+p)/2,b=(M+C)/2,w=(v+E)/2,P=i-e,S=o-t,N=Math.abs((n-i)*S-(s-o)*P),D=Math.abs((a-i)*S-(r-o)*P);return u||(u=[{x:e,y:t},{x:i,y:o}],f=1),u.splice(f||u.length-1,0,{x:b,y:w}),h*(P*P+S*S)<(N+D)*(N+D)&&(c=u.length,y(e,t,l,g,M,v,b,w,h,u,f),y(b,w,C,E,d,p,i,o,h,u,f+1+(u.length-c))),u}var M,s,a,p=/[-+=.]*\d+[.e\-+]*\d*[e\-+]*\d*/gi,v=/[cLlsSaAhHvVtTqQ]/g,i=((a=CustomEase.prototype).setData=function setData(e,t){t=t||{};var n,s,a,r,i,o,h,u,f,c=(e=e||"0,0,1,1").match(p),l=1,g=[],m=[],x=t.precision||1,d=x<=1;if(this.data=e,(v.test(e)||~e.indexOf("M")&&e.indexOf("C")<0)&&(c=stringToRawPath(e)[0]),4===(n=c.length))c.unshift(0,0),c.push(1,1),n=8;else if((n-2)%6)throw"Invalid CustomEase";for(0==+c[0]&&1==+c[n-2]||function _normalize(e,t,n){n||0===n||(n=Math.max(+e[e.length-1],+e[1]));var s,a=-1*e[0],r=-n,i=e.length,o=1/(+e[i-2]+a),h=-t||(Math.abs(e[i-1]-e[1])<.01*(e[i-2]-e[0])?function _findMinimum(e){var t,n=e.length,s=1e20;for(t=1;t<n;t+=6)+e[t]<s&&(s=+e[t]);return s}(e)+r:+e[i-1]+r);for(h=h?1/h:-o,s=0;s<i;s+=2)e[s]=(+e[s]+a)*o,e[s+1]=(+e[s+1]+r)*h}(c,t.height,t.originY),this.segment=c,r=2;r<n;r+=6)s={x:+c[r-2],y:+c[r-1]},a={x:+c[r+4],y:+c[r+5]},g.push(s,a),y(s.x,s.y,+c[r],+c[r+1],+c[r+2],+c[r+3],a.x,a.y,1/(2e5*x),g,g.length-1);for(n=g.length,r=0;r<n;r++)h=g[r],u=g[r-1]||h,(h.x>u.x||u.y!==h.y&&u.x===h.x||h===u)&&h.x<=1?(u.cx=h.x-u.x,u.cy=h.y-u.y,u.n=h,u.nx=h.x,d&&1<r&&2<Math.abs(u.cy/u.cx-g[r-2].cy/g[r-2].cx)&&(d=0),u.cx<l&&(u.cx?l=u.cx:(u.cx=.001,r===n-1&&(u.x-=.001,l=Math.min(l,.001),d=0)))):(g.splice(r--,1),n--);if(i=1/(n=1/l+1|0),h=g[o=0],d){for(r=0;r<n;r++)f=r*i,h.nx<f&&(h=g[++o]),s=h.y+(f-h.x)/h.cx*h.cy,m[r]={x:f,cx:i,y:s,cy:0,nx:9},r&&(m[r-1].cy=s-m[r-1].y);o=g[g.length-1],m[n-1].cy=o.y-s,m[n-1].cx=o.x-m[m.length-1].x}else{for(r=0;r<n;r++)h.nx<r*i&&(h=g[++o]),m[r]=h;o<g.length-1&&(m[r-1]=g[g.length-2])}return this.ease=function(e){var t=m[e*n|0]||m[n-1];return t.nx<e&&(t=t.n),t.y+(e-t.x)/t.cx*t.cy},(this.ease.custom=this).id&&M&&M.registerEase(this.id,this.ease),this},a.getSVGData=function getSVGData(e){return CustomEase.getSVGData(this,e)},CustomEase.create=function create(e,t,n){return new CustomEase(e,t,n).ease},CustomEase.register=function register(e){M=e,r()},CustomEase.get=function get(e){return M.parseEase(e)},CustomEase.getSVGData=function getSVGData(e,n){var s,a,r,i,o,h,u,f,c,l,g=(n=n||{}).width||100,x=n.height||100,d=n.x||0,y=(n.y||0)+x,p=M.utils.toArray(n.path)[0];if(n.invert&&(x=-x,y=0),"string"==typeof e&&(e=M.parseEase(e)),e.custom&&(e=e.custom),e instanceof CustomEase)s=function rawPathToString(e){!function _isNumber(e){return"number"==typeof e}(e[0])||(e=[e]);var t,n,s,a,r="",i=e.length;for(n=0;n<i;n++){for(a=e[n],r+="M"+m(a[0])+","+m(a[1])+" C",t=a.length,s=2;s<t;s++)r+=m(a[s++])+","+m(a[s++])+" "+m(a[s++])+","+m(a[s++])+" "+m(a[s++])+","+m(a[s])+" ";a.closed&&(r+="z")}return r}(function transformRawPath(e,t,n,s,a,r,i){for(var o,h,u,f,c,l=e.length;-1<--l;)for(h=(o=e[l]).length,u=0;u<h;u+=2)f=o[u],c=o[u+1],o[u]=f*t+c*s+r,o[u+1]=f*n+c*a+i;return e._dirty=1,e}([e.segment.slice(0)],g,0,0,-x,d,y));else{for(s=[d,y],i=1/(u=Math.max(5,200*(n.precision||1))),f=5/(u+=2),c=t(d+i*g),a=((l=t(y+e(i)*-x))-y)/(c-d),r=2;r<u;r++)o=t(d+r*i*g),h=t(y+e(r*i)*-x),(Math.abs((h-l)/(o-c)-a)>f||r===u-1)&&(s.push(c,l),a=(h-l)/(o-c)),c=o,l=h;s="M"+s.join(",")}return p&&p.setAttribute("d",s),s},CustomEase);function CustomEase(e,t,n){s||r(),this.id=e,this.setData(t,n)}i.version="3.15.1",i.headless=!0,q()&&M.registerPlugin(i),e.CustomEase=i,e.default=i;if (typeof(window)==="undefined"||window!==e){Object.defineProperty(e,"__esModule",{value:!0})} else {delete e.default}});
 
 
-const DATA5 = {"scenes":{"p1":{"id":"p1","t":"Pip's first trip","kind":"Character-driven","s":["This is Pip.","Pip is a packet: one small piece of a message, sent from a phone.","Before Pip can leave, it needs an address label, saying where it came from and where it is going.","Next, Pip is wrapped for the first part of the trip, like a parcel packed inside a delivery box.","That box only has to reach the next stop: the home router.","Pip rides the Wi-Fi signal across the room.","The router opens the box, reads Pip's address, and decides which way to send it.","The destination is far away, so the router points Pip toward the internet.","New box, new leg: out through the fiber, under the city, toward the server.","At every stop the outer box changes, but Pip's address label stays the same the whole way.","Finally Pip reaches the server, the box comes off, and the message is delivered.","Every packet you send takes a trip like this, in a fraction of a second."]},"p2":{"id":"p2","t":"Inside the computer","kind":"Technical explanation","s":["When you press a key, what actually happens inside the computer?","Let's look inside.","The keyboard sends a tiny electrical signal: a code for the key you pressed.","That code travels along copper paths to the processor, the [[CPU|C P U]], the part that does the work.","The processor keeps whatever it is working on close by, in memory, called [[RAM|ram]].","Memory is very fast, but it forgets everything when the power goes off.","Things you want to keep, like files and photos, are written to storage, which remembers.","To send a message, the processor hands the data to the network card.","The network card turns the ones and zeros into pulses of electricity on a cable, or into radio waves for Wi-Fi.","Keyboard, processor, memory, storage and network card: every device on a network has these same parts, working together."]},"p3":{"id":"p3","t":"What a bit really is","kind":"Abstract concept","s":["Here is the smallest idea in all of computing.","A light can be off, or on, and nothing in between.","Call off zero, and on one. That is a bit.","One bit can only say two different things.","Add a second bit, and the possibilities double, to four.","A third bit doubles them again, to eight.","Every bit you add doubles what you can say.","Eight bits together make a byte, with two hundred and fifty-six possible patterns.","That is exactly enough for one number in an [[IP|I P]] address, from zero to two hundred and fifty-five.","Everything a network carries, text, photos and video, is just a very long row of these tiny switches."]}},"timing":{"p1":{"d":59.346,"p":[[0.25,2.017],[2.017,6.771],[6.771,12.72],[12.72,19.181],[19.181,23.487],[23.487,26.961],[26.961,32.44],[32.44,37.386],[37.386,42.481],[42.481,48.75],[48.75,54.357],[54.357,59.346]]},"p2":{"d":55.833,"p":[[0.25,4.492],[4.492,6.579],[6.579,11.803],[11.803,18.285],[18.285,23.807],[23.807,28.753],[28.753,34.445],[34.445,39.114],[39.114,47.196],[47.196,55.833]]},"p3":{"d":43.909,"p":[[0.25,3.745],[3.745,7.369],[7.369,11.207],[11.207,14.233],[14.233,18.112],[18.112,21.181],[21.181,24.185],[24.185,29.686],[29.686,36.403],[36.403,43.909]]}},"audio":{"p1":"v5a/v5-p1-ac977889b9-m1.mp3","p2":"v5a/v5-p2-4b529abf53-m1.mp3","p3":"v5a/v5-p3-e0a72d55b3-m1.mp3"}};
+const DATA5 = {"scenes":{"p1":{"id":"p1","t":"Pip's first trip","kind":"Character-driven","s":["This is Pip.","Pip is a packet: one small piece of a message, sent from a phone.","Before Pip can leave, it needs an address label, saying where it came from and where it is going.","Next, Pip is wrapped for the first part of the trip, like a parcel packed inside a delivery box.","That box only has to reach the next stop: the home router.","Pip rides the Wi-Fi signal across the room.","The router opens the box, reads Pip's address, and decides which way to send it.","The destination is far away, so the router points Pip toward the internet.","New box, new leg: out through the fiber, under the city, toward the server.","At every stop the outer box changes, but Pip's address label stays the same the whole way.","Finally Pip reaches the server, the box comes off, and the message is delivered.","Every packet you send takes a trip like this, in a fraction of a second."]},"p2":{"id":"p2","t":"Inside the computer","kind":"Technical explanation","s":["When you press a key, what actually happens inside the computer?","Let's look inside.","The keyboard sends a tiny electrical signal: a code for the key you pressed.","That code travels along copper paths to the processor, the [[CPU|C P U]], the part that does the work.","The processor keeps whatever it is working on close by, in memory, called [[RAM|ram]].","Memory is very fast, but it forgets everything when the power goes off.","Things you want to keep, like files and photos, are written to storage, which remembers.","To send a message, the processor hands the data to the network card.","The network card turns the ones and zeros into pulses of electricity on a cable, or into radio waves for Wi-Fi.","Keyboard, processor, memory, storage and network card: every device on a network has these same parts, working together."]},"p3":{"id":"p3","t":"What a bit really is","kind":"Abstract concept","s":["Here is the smallest idea in all of computing.","A light can be off, or on, and nothing in between.","Call off zero, and on one. That is a bit.","One bit can only say two different things.","Add a second bit, and the possibilities double, to four.","A third bit doubles them again, to eight.","Every bit you add doubles what you can say.","Eight bits together make a byte, with two hundred and fifty-six possible patterns.","That is exactly enough for one number in an [[IP|I P]] address, from zero to two hundred and fifty-five.","Everything a network carries, text, photos and video, is just a very long row of these tiny switches."]},"e01-0":{"id":"e01-0","t":"Welcome","kind":"Episode 1, part 1","s":["Welcome to Packet Quest.","This is the very start of the course, and you do not need to know anything about networking yet.","If you can use a phone and a computer, you have everything you need.","In this episode we will answer one question that sounds simple: what actually happens when you send a message?","You tap send, and a moment later your friend's phone buzzes, even if they are on the other side of the world.","Between those two moments, your message is broken into pieces, labeled with addresses, and passed along by a chain of machines that have never met you.","By the end of this episode you will be able to name every part of that chain, explain what each one does, and follow a message from your phone to its destination.","Everything else in the course, from subnetting to security, builds on this picture.","So let's build it carefully, one piece at a time."]},"e01-1":{"id":"e01-1","t":"You already use networks","kind":"Episode 1, part 2","s":["You already use networks every day, even if you have never thought about them.","At home, there is probably a small box from your internet provider, sitting near the TV or on a shelf.","Your phone connects to it over Wi-Fi.","Your laptop connects to it too.","Maybe a smart TV or a game console plugs into it with a cable.","When you stream a show, video flows from the internet, through that box, to the TV.","When you print from your laptop, data flows from the laptop, through the box, to the printer.","That box, and the devices talking through it, already form a network.","It is small, but it has every ingredient that a giant company network has.","Once you understand this small one completely, the big ones are just more of the same pieces."]},"e01-2":{"id":"e01-2","t":"The three ingredients","kind":"Episode 1, part 3","s":["Every network, from your living room to the whole internet, is made of three ingredients.","First, devices: the computers, phones, printers, servers and other machines that want to share information.","Second, connections between them, which we call links.","A link can be a cable, a beam of light in a glass fiber, or a radio signal through the air.","Third, and this is the one people forget, rules that every device agrees to follow.","Without rules, data arriving on a link would just be noise.","One device would send something, and the other would have no idea where it starts, where it ends, or what it means.","With shared rules, the second device knows exactly how to read what arrives, and how to answer.","So a network is devices, connected by links, following shared rules, so they can exchange information.","Hold onto that sentence, because every chapter of this course fills in one of those three ingredients."]},"e01-3":{"id":"e01-3","t":"Two kinds of devices","kind":"Episode 1, part 4","s":["Not all devices on a network play the same role.","Some are where information starts or ends: your phone, a laptop, a server that stores a website.","We call these end devices, or hosts.","They are the reason the network exists.","Other devices are there to move information between hosts.","These are network devices, like switches and routers.","When your laptop sends a file to a server, the switch in the middle does not read the file or care what it is.","It just passes it toward the right place, as fast as it can.","You can think of hosts as the people sending and receiving letters, and network devices as the mail sorting offices and trucks.","A lot of confusion disappears once you ask, for any device: is it a host, or is it moving things for hosts?","Later in the course we will open up switches and routers completely, but for now, that difference is enough."]},"e01-4":{"id":"e01-4","t":"Links: cables and air","kind":"Episode 1, part 5","s":["Now the links.","The most common wired link is an Ethernet cable, the kind with a little plastic clip on each end.","Inside it are thin copper wires, and the data travels as tiny changes in electricity.","Longer distances often use fiber optic cable, which carries pulses of light through glass instead.","Wireless links use radio waves through the air.","Wi-Fi is the wireless link you know best, and the device that offers it is called an access point.","At home, the access point is usually built into the same box as the router.","Here is the important idea: the type of link changes how the signal travels, but not what the data means.","A message sent over Wi-Fi and the same message sent over a cable carry the same information.","That separation, between how something travels and what it means, is one of the big ideas of networking.","We will give it a proper name in a later episode: layers."]},"e01-5":{"id":"e01-5","t":"Wired or wireless?","kind":"Episode 1, part 6","s":["So which is better, a cable or Wi-Fi?","Cables are usually faster, more stable and more private, because the signal stays inside the wire and nothing else competes for it.","That is why servers, desktops in offices and the links between network devices are almost always wired.","Wireless wins on freedom: you can move around, and you do not need a cable to every seat.","That is why phones, laptops and smart home gadgets mostly use it.","The cost is that every wireless device near an access point shares the same slice of air, so more devices means each one gets a smaller share.","Walls, distance and other networks nearby can also weaken the signal.","Real networks use both: wires for the backbone and for anything that does not move, and wireless at the edges for people.","You will learn how Wi-Fi works in detail in its own unit later."]},"e01-6":{"id":"e01-6","t":"Rules have a name: protocols","kind":"Episode 1, part 7","s":["The rules that devices follow have a name: protocols.","A protocol is an agreed set of rules for how to communicate: what to send, in what order, in what format, and what to do when something goes wrong.","You use protocols in daily life without calling them that.","When you call someone, you say hello, they say hello back, and then the conversation starts.","When you are done, you both say goodbye before hanging up.","Computers do the same thing, just with far stricter rules.","When your browser asks a website for a page, it follows a protocol called H T T P, and the website answers by the same rules.","There are protocols for finding addresses, for sending mail, for keeping time, for encrypting data, and many more.","Learning networking is, in large part, learning what the main protocols do and how they fit together.","You will meet them one at a time, and each one will make sense because you will see the problem it solves."]},"e01-7":{"id":"e01-7","t":"Checkpoint one","kind":"Episode 1, part 8","s":["Let's pause and check that the first big idea has landed.","In a moment you will get one question.","Answer it from memory, without scrolling back, because trying to remember is what makes things stick."]},"e01-8":{"id":"e01-8","t":"Messages travel in pieces","kind":"Episode 1, part 9","s":["Here is something surprising about how networks send things.","When you send a photo, it does not travel as one big lump.","It is chopped into many small pieces called packets, often over a thousand of them for a single photo.","Each packet travels on its own, and the receiver puts them back together in the right order.","Why do it this way?","Because small pieces share the network fairly: your photo, your sister's video call and the neighbor's game can all take turns on the same links.","Packets can even take different paths and arrive in a different order, and each one carries enough information to be put back in place.","If one packet is lost or damaged, only that small piece needs to be sent again, not the whole photo.","And if one path breaks, later packets can be sent another way around the problem.","This design is called packet switching, and it is a big reason the internet keeps working even when parts of it fail.","From now on, whenever you picture data moving, picture a stream of small, labeled packets."]},"e01-9":{"id":"e01-9","t":"Every packet needs an address","kind":"Episode 1, part 10","s":["For packets to find their way, every device needs an address, just like every house needs one for mail.","On today's networks, the main address is called an I P address, short for internet protocol address.","You have probably seen one: four numbers separated by dots, like ten dot zero dot zero dot five.","Every packet carries two of these addresses on its outside: where it came from, and where it is going.","The source address tells the receiver who to answer.","The destination address tells every network device along the way where to send it next.","A device that receives a packet addressed to it keeps it.","Network devices look only at the address and pass the packet along, never at what is inside.","There is also a second kind of address, burned into every network card, called a M A C address, which matters inside a single local network.","We will spend a whole unit on addresses, because almost every network problem you will ever fix comes down to an address being wrong somewhere.","For now, the key picture is a packet with two addresses on its label."]},"e01-10":{"id":"e01-10","t":"Names are for people, numbers are for machines","kind":"Episode 1, part 11","s":["You might be wondering: if every device has a numeric address, why do you type names like example dot com instead?","Because people remember names, and machines need numbers.","So the internet keeps a giant, shared directory that turns names into addresses, a bit like the contacts list on your phone turns a name into a phone number.","Before your browser can contact a website, it first asks this directory: what is the address for this name?","The answer comes back as an I P address.","Only then does the browser send its request to that address.","This directory system is called D N S, and it is so important that a whole episode later is about it.","For now, remember the order: name first, number second, then the real conversation."]},"e01-11":{"id":"e01-11","t":"A tour of your home network","kind":"Episode 1, part 12","s":["Let's tour your home network with this new vocabulary.","That box from your internet provider is usually several devices squeezed into one case.","It has a wireless access point, which gives you Wi-Fi.","It has a small switch, which is why it has a few Ethernet ports on the back.","And it has a router, which connects your home network to your provider's network.","Often it also hands out addresses to your devices automatically and acts as a basic firewall, which you will learn about later.","Out of the back of that box, a cable or fiber goes to your internet service provider, the I S P.","Your provider's network connects to other providers, and all those networks, connected together, are what we call the internet.","So when your phone sends a packet to a website, it goes from the phone, over Wi-Fi, to the home router, out to your provider, and across the internet.","The word internet literally means a network of networks, and that is exactly what it is."]},"e01-12":{"id":"e01-12","t":"Who runs the internet?","kind":"Episode 1, part 13","s":["Who actually runs the internet?","The surprising answer is: nobody, and everybody.","The internet is made of tens of thousands of separate networks, owned by internet providers, companies, universities and governments.","Each one runs its own part and decides its own policies.","They connect to each other at places called internet exchange points, and through direct deals to carry each other's traffic.","Big content companies build their own data centers and connect them straight into these exchange points, so their services load quickly.","Between continents, the traffic mostly travels through fiber optic cables laid along the bottom of the ocean, not through satellites.","What holds this huge patchwork together is that every network follows the same core protocols.","No single company owns the whole internet, which is part of why it is so hard to break.","Agreed rules, not one owner, are what make it one internet."]},"e01-13":{"id":"e01-13","t":"Local or far away: LAN and WAN","kind":"Episode 1, part 14","s":["Network people divide networks by size and ownership.","A local area network, or LAN, covers a small area that one person or one organization controls: a home, a floor, a building, a campus.","Your phone, laptop and home router form a LAN.","A wide area network, or WAN, connects networks across long distances, usually over links that a provider owns and rents out.","The connection from your home to your provider, and the links between cities, are WAN links.","Inside a LAN, devices can talk to each other directly and quickly.","To reach anything outside the LAN, packets must go through a router, which sits at the edge.","That is why routers are so important: each router is a doorway between one network and another.","When you study a company network later, you will see many LANs, for different floors and buildings, connected by routers and WAN links."]},"e01-14":{"id":"e01-14","t":"Clients and servers","kind":"Episode 1, part 15","s":["Most of what you do online follows one simple pattern, called client and server.","A client is the device, or the app, that asks for something: your browser asking for a web page, or your phone asking for new messages.","A server is the device, or the program, that answers: it stores the web page or the messages and sends them when asked.","One server can answer thousands of clients at the same time.","The client sends a request.","The server sends back a response.","Request, response, over and over, is most of the traffic on any network.","Big services run on many servers working together, in huge buildings called data centers.","When people say the cloud, they mostly mean servers in someone else's data center that you rent instead of buying.","A server is not magic: it is a computer, often a very powerful one, running programs that wait for requests.","In fact, any computer can be a server if it runs a program that answers requests."]},"e01-15":{"id":"e01-15","t":"Checkpoint two","kind":"Episode 1, part 16","s":["Second checkpoint.","This question is about who asks and who answers.","Picture the request and the response before you choose."]},"e01-16":{"id":"e01-16","t":"Following one message, end to end","kind":"Episode 1, part 17","s":["Now let's follow a single text message from start to finish, using everything so far.","You type a message to a friend in a messaging app and tap send.","The app on your phone breaks the message into packets and labels each one with the messaging service's server as the destination, and your phone's address as the source.","Your phone sends the packets over Wi-Fi to your home router.","The router sees that the destination is not on your home network, so it sends them out toward your provider.","Your provider's routers, and the routers of other networks after them, each look at the destination address and pass the packets one step closer.","Within a fraction of a second, the packets reach the messaging company's server in a data center.","The server stores your message and works out where your friend's phone is connected right now.","It sends new packets to your friend, this time with your friend's phone as the destination.","Those packets cross the internet to your friend's mobile provider and reach a cell tower near them.","The tower sends them over the air to the phone.","Your friend's app puts the packets back together, and the phone buzzes.","That entire trip, across many devices, links and networks, usually takes well under a second."]},"e01-17":{"id":"e01-17","t":"When something breaks","kind":"Episode 1, part 18","s":["Knowing the chain also tells you how to think when something does not work.","Say the cable from your home router to your provider is damaged.","Your phone still connects to the router over Wi-Fi perfectly.","The phone even shows full Wi-Fi bars, yet nothing on the internet loads.","That is because Wi-Fi is only the first link, and the break is further along the chain.","Or, everything might be fine on your side, and the website's own server is down.","Then your packets travel the whole way and simply get no answer.","Every network problem is a break somewhere along a chain like this one.","Troubleshooting, which is a huge part of real networking jobs, is mostly the skill of finding which link or device in the chain is broken.","Keep this chain picture in your head, because by the end of the course you will be able to test each piece of it yourself."]},"e01-18":{"id":"e01-18","t":"How fast? Bandwidth and latency","kind":"Episode 1, part 19","s":["People talk about how fast a network is, but there are really two different kinds of speed.","The first is bandwidth: how much data can flow through a link each second.","It is like the width of a road: a wider road lets more cars through at the same time.","Bandwidth is measured in bits per second, like a hundred megabits per second for a home connection.","The second is latency: how long it takes one packet to get from one end to the other.","It is like the length of the drive: even on a wide road, a long trip takes time.","Latency is measured in milliseconds, and it matters most for things that go back and forth quickly, like games and video calls.","A connection can have huge bandwidth and still feel laggy if the latency is high, for example over a satellite link.","When someone says the internet is slow, a good first question is: slow to start, or slow to download?","The first usually points to latency, and the second to bandwidth."]},"e01-19":{"id":"e01-19","t":"Why networks are worth learning","kind":"Episode 1, part 20","s":["Before we wrap up, it is worth seeing why this knowledge is so valuable.","Almost every business, school, hospital and government office runs on a network.","Payments, medical records, phone systems, cameras and door locks all depend on packets getting where they need to go.","When a network fails, work stops, and people need someone who understands the chain well enough to fix it fast.","That is the job this course prepares you for: help desk and network technician roles first, and network engineering and security after that.","The ideas in this first episode are the same ones senior engineers use every day, just at a bigger scale.","Everything new you learn will attach to this picture of devices, links, rules and packets."]},"e01-20":{"id":"e01-20","t":"Your turn: trace the path","kind":"Episode 1, part 21","s":["Now you try.","A student at school opens a streaming site on a laptop connected to the school Wi-Fi.","Pause the video now, and name every device the first request passes through, in order, from the laptop to the streaming server.","Here is the answer.","The laptop sends the request over Wi-Fi to the access point.","The access point passes it over a cable to a switch.","The switch passes it to the school's router, at the edge of the school's LAN.","The router sends it out over the school's WAN link, across the internet, to the streaming server.","Then the server's responses, the video packets, come back along a path to the laptop.","If you named those pieces, even roughly, you already think like a network technician."]},"e01-21":{"id":"e01-21","t":"Checkpoint three","kind":"Episode 1, part 22","s":["Last checkpoint for this episode.","This one is about the chain, and where a problem can hide."]},"e01-22":{"id":"e01-22","t":"What beginners get wrong","kind":"Episode 1, part 23","s":["Here are a few ideas that trip people up at the start.","Wi-Fi is not the internet.","Wi-Fi is just one kind of local link, and you can have perfect Wi-Fi with no internet at all.","The internet is not the same as the web.","The internet is the network of networks, and the web is just one service that runs on it, alongside email, video calls, games and much more.","The cloud is not somewhere in the sky.","It is real computers in real buildings, reached over the same kind of links and routers you just learned about.","And networks do not send whole files at once: they send many small packets that get rebuilt at the other end."]},"e01-23":{"id":"e01-23","t":"Recap","kind":"Episode 1, part 24","s":["Let's put the whole episode in a few sentences.","A network is devices, connected by links, following shared rules called protocols.","Hosts are where data starts and ends, and network devices like switches and routers move it.","Links can be copper cables, glass fiber or radio waves, and they change how data travels, not what it means.","Data moves in small packets, each labeled with a source and destination address.","A LAN is a local network you control, a WAN connects networks across distance, and the internet is a network of networks.","Clients ask, servers answer, and most traffic is requests and responses.","Every problem is a break somewhere along the chain, and finding it is the heart of troubleshooting."]},"e01-24":{"id":"e01-24","t":"What comes next","kind":"Episode 1, part 25","s":["In the next episode, we open up the devices themselves.","What is actually inside a computer or a phone, what an operating system does, how files are stored, and what a driver is.","That will make it much easier to understand how a device turns your message into packets in the first place.","Take a break if you need one, then I will see you in episode two."]}},"timing":{"p1":{"d":59.346,"p":[[0.25,2.017],[2.017,6.771],[6.771,12.72],[12.72,19.181],[19.181,23.487],[23.487,26.961],[26.961,32.44],[32.44,37.386],[37.386,42.481],[42.481,48.75],[48.75,54.357],[54.357,59.346]]},"p2":{"d":55.833,"p":[[0.25,4.492],[4.492,6.579],[6.579,11.803],[11.803,18.285],[18.285,23.807],[23.807,28.753],[28.753,34.445],[34.445,39.114],[39.114,47.196],[47.196,55.833]]},"p3":{"d":43.909,"p":[[0.25,3.745],[3.745,7.369],[7.369,11.207],[11.207,14.233],[14.233,18.112],[18.112,21.181],[21.181,24.185],[24.185,29.686],[29.686,36.403],[36.403,43.909]]},"e01-0":{"d":55.09,"p":[[0.0,2.365],[2.365,8.079],[8.079,12.491],[12.491,19.592],[19.592,26.117],[26.117,35.585],[35.585,45.502],[45.502,51.024],[51.024,54.69]]},"e01-1":{"d":49.263,"p":[[0.0,4.733],[4.733,11.535],[11.535,14.454],[14.454,17.096],[17.096,22.021],[22.021,27.521],[27.521,33.193],[33.193,37.84],[37.84,42.978],[42.978,48.863]]},"e01-2":{"d":60.42,"p":[[0.0,5.607],[5.607,13.006],[13.006,16.779],[16.779,22.962],[22.962,29.06],[29.06,33.345],[33.345,40.467],[40.467,46.714],[46.714,53.794],[53.794,60.02]]},"e01-3":{"d":58.859,"p":[[0.0,3.623],[3.623,10.361],[10.361,13.472],[13.472,16.392],[16.392,20.698],[20.698,24.62],[24.62,31.4],[31.4,35.6],[35.6,44.108],[44.108,51.55],[51.55,58.459]]},"e01-4":{"d":62.23,"p":[[0.0,1.853],[1.853,8.1],[8.1,14.497],[14.497,21.448],[21.448,24.922],[24.922,31.553],[31.553,36.798],[36.798,44.112],[44.112,50.743],[50.743,57.673],[57.673,61.83]]},"e01-5":{"d":58.525,"p":[[0.0,3.154],[3.154,11.663],[11.663,19.254],[19.254,25.416],[25.416,30.405],[30.405,40.129],[40.129,45.246],[45.246,53.627],[53.627,58.125]]},"e01-6":{"d":61.316,"p":[[0.0,4.135],[4.135,13.71],[13.71,17.782],[17.782,23.709],[23.709,27.503],[27.503,31.489],[31.489,40.296],[40.296,47.888],[47.888,54.647],[54.647,60.916]]},"e01-7":{"d":13.638,"p":[[0.0,4.05],[4.05,7.033],[7.033,13.238]]},"e01-8":{"d":66.134,"p":[[0.0,4.028],[4.028,8.057],[8.057,14.816],[14.816,20.424],[20.424,22.468],[22.468,31.788],[31.788,39.955],[39.955,46.992],[46.992,52.066],[52.066,59.614],[59.614,65.734]]},"e01-9":{"d":71.446,"p":[[0.0,7.036],[7.036,14.094],[14.094,21.558],[21.558,27.826],[27.826,31.364],[31.364,37.228],[37.228,41.192],[41.192,47.482],[47.482,57.186],[57.186,66.249],[66.249,71.046]]},"e01-10":{"d":49.952,"p":[[0.0,7.847],[7.847,11.854],[11.854,21.984],[21.984,29.042],[29.042,32.26],[32.26,36.396],[36.396,43.646],[43.646,49.552]]},"e01-11":{"d":62.361,"p":[[0.0,3.708],[3.708,9.678],[9.678,13.6],[13.6,18.76],[18.76,23.684],[23.684,31.958],[31.958,38.91],[38.91,46.672],[46.672,56.012],[56.012,61.961]]},"e01-12":{"d":61.103,"p":[[0.0,2.578],[2.578,6.521],[6.521,15.35],[15.35,19.464],[19.464,27.034],[27.034,35.585],[35.585,44.35],[44.35,50.64],[50.64,56.546],[56.546,60.703]]},"e01-13":{"d":58.268,"p":[[0.0,4.05],[4.05,14.201],[14.201,17.824],[17.824,26.738],[26.738,32.218],[32.218,36.886],[36.886,42.707],[42.707,49.296],[49.296,57.868]]},"e01-14":{"d":65.345,"p":[[0.0,5.522],[5.522,14.799],[14.799,22.966],[22.966,27.251],[27.251,29.658],[29.658,32.428],[32.428,37.652],[37.652,43.984],[43.984,51.256],[51.256,59.21],[59.21,64.945]]},"e01-15":{"d":9.905,"p":[[0.0,2.066],[2.066,5.711],[5.711,9.505]]},"e01-16":{"d":79.311,"p":[[0.0,6.012],[6.012,10.404],[10.404,21.238],[21.238,25.565],[25.565,32.175],[32.175,41.26],[41.26,47.336],[47.336,52.837],[52.837,58.572],[58.572,64.542],[64.542,67.846],[67.846,72.28],[72.28,78.911]]},"e01-17":{"d":55.812,"p":[[0.0,4.754],[4.754,9.167],[9.167,13.323],[13.323,18.696],[18.696,24.474],[24.474,29.868],[29.868,34.174],[34.174,38.928],[38.928,48.418],[48.418,55.412]]},"e01-18":{"d":62.212,"p":[[0.0,5.778],[5.778,10.724],[10.724,16.545],[16.545,22.984],[22.984,28.634],[28.634,34.263],[34.263,42.515],[42.515,50.235],[50.235,57.207],[57.207,61.812]]},"e01-19":{"d":48.057,"p":[[0.0,4.626],[4.626,10.297],[10.297,17.867],[17.867,25.032],[25.032,34.287],[34.287,41.559],[41.559,47.657]]},"e01-20":{"d":49.07,"p":[[0.0,1.852],[1.852,7.844],[7.844,16.096],[16.096,18.141],[18.141,22.639],[22.639,26.39],[26.39,31.038],[31.038,37.136],[37.136,42.956],[42.956,48.67]]},"e01-21":{"d":7.05,"p":[[0.0,2.77],[2.77,6.65]]},"e01-22":{"d":42.464,"p":[[0.0,3.687],[3.687,6.265],[6.265,12.832],[12.832,15.944],[15.944,25.263],[25.263,28.076],[28.076,35.091],[35.091,42.064]]},"e01-23":{"d":48.949,"p":[[0.0,3.282],[3.282,9.38],[9.38,15.456],[15.456,22.813],[22.813,28.591],[28.591,36.95],[36.95,42.366],[42.366,48.549]]},"e01-24":{"d":23.747,"p":[[0.0,4.135],[4.135,12.089],[12.089,19.019],[19.019,23.347]]}},"audio":{"p1":"v5a/v5-p1-ac977889b9-m1.mp3","p2":"v5a/v5-p2-4b529abf53-m1.mp3","p3":"v5a/v5-p3-e0a72d55b3-m1.mp3","e01-0":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-1":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-2":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-3":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-4":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-5":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-6":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-7":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-8":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-9":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-10":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-11":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-12":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-13":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-14":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-15":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-16":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-17":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-18":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-19":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-20":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-21":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-22":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-23":"v4a/audio/e01-5cfb0aff7d-m1.mp3","e01-24":"v4a/audio/e01-5cfb0aff7d-m1.mp3"},"off":{"e01-0":0.25,"e01-1":54.94,"e01-2":103.803,"e01-3":163.823,"e01-4":222.282,"e01-5":284.112,"e01-6":342.237,"e01-7":403.153,"e01-8":416.391,"e01-9":482.125,"e01-10":553.171,"e01-11":602.723,"e01-12":664.684,"e01-13":725.387,"e01-14":783.255,"e01-15":848.2,"e01-16":857.705,"e01-17":936.616,"e01-18":992.028,"e01-19":1053.84,"e01-20":1101.497,"e01-21":1150.167,"e01-22":1156.817,"e01-23":1198.881,"e01-24":1247.43}};
 /* Packet Quest animation engine (v5): stage, parallax camera, seekable scene clock, particles, typography,
    transitions and sound cues. Everything a learner sees is a pure function of the scene time t (seconds of
    narration), so play, pause, scrub, replay and offline frame rendering all show the same frame. */
@@ -249,6 +249,7 @@ const PQA = (() => {
   /* ---------------- sound: soft procedural cues, only while playing forward ---------------- */
   let AC = null; const cues = [];
   function cue(S, at, kind) { cues.push([S, at, kind]) }
+  function dropCues(S) { for (let i = cues.length - 1; i >= 0; i--) if (cues[i][0] === S) cues.splice(i, 1) }
   function playCues(S, from, to) {
     if (!S.sound) return;
     for (const [s, at, kind] of cues) if (s === S && at > from && at <= to) sfx(kind);
@@ -265,7 +266,7 @@ const PQA = (() => {
     } catch (e) {}
   }
 
-  return {NS, W, H, el, svgFrag, hash, lerp, clamp, ease, stage, applyCam, toScreen, addParticles, drawFx, seek, camTo, shake, title, titleIn, titleOut, iris, cue, playCues};
+  return {NS, W, H, el, svgFrag, hash, lerp, clamp, ease, stage, applyCam, toScreen, addParticles, drawFx, seek, camTo, shake, title, titleIn, titleOut, iris, cue, playCues, dropCues};
 })();
 
 /* Packet Quest art library (v5). One palette, one key light (upper left), shared gradients.
@@ -275,7 +276,7 @@ const ART = (() => {
   const {el, svgFrag} = PQA;
   const C = {
     ink0: '#0B1030', ink1: '#141A45', ink2: '#1B1B4B', atm1: '#2B2C6E', atm2: '#3B3F8F', sig: '#46E3D4', rim: '#7FF5EA',
-    amber: '#FFB648', amberD: '#E8862F', amberL: '#FFD58A', alert: '#FF5D73', white: '#EEF2FF', mute: '#9FA8D9',
+    amber: '#FFB648', amberD: '#E8862F', amberL: '#FFD58A', alert: '#FF5D73', red: '#FF5D73', white: '#EEF2FF', mute: '#9FA8D9',
     blue: '#4C7DFF', blueD: '#2E55C9', violet: '#8B6CFF', violetD: '#5E43D1', green: '#4BD69B', steel: '#5A64A8', steelD: '#38407E', steelL: '#7C86C8'
   };
 
@@ -498,11 +499,142 @@ const ART = (() => {
   return {C, defs, shadow, halo, pip, Pip, MOUTH, nightSky, skyline, hills, phone, homeRouter, serverRack, desk, box, wifiArcs};
 })();
 
+/* KIT: the lesson vocabulary for the v5 engine, in the "what a bit is" style: a calm indigo field, devices as
+   clean geometric objects on soft plinths, links that draw themselves, amber packets that travel along them.
+   Every helper only builds SVG; motion goes on the scene's timeline so scrubbing is always exact. */
+const KIT = (() => {
+  const {el} = PQA, C = ART.C;
+  const F = 'Sora, Nunito, sans-serif';
+  /* ---------------- the field ---------------- */
+  function field(S, {grid = true, stars = 70, drift = 30, seed = 3} = {}) {
+    ART.nightSky(S.L.sky);
+    if (stars) PQA.addParticles(S, {kind: 'stars', n: stars, f: .08, h: 600, seed, a: .5});
+    if (grid) { const g = el('g', {opacity: .5}, S.L.far); for (let i = 0; i < 40; i++) for (let j = 0; j < 20; j++) el('circle', {cx: -1400 + i * 110, cy: -500 + j * 100, r: 2.2, fill: '#3B3F8F'}, g) }
+    if (drift) PQA.addParticles(S, {kind: 'drift', n: drift, f: .4, a: .5, seed: seed + 9});
+  }
+  /* ---------------- text ---------------- */
+  function text(parent, x, y, s, {size = 34, color = C.white, weight = 700, anchor = 'middle', op = 1} = {}) {
+    const t = el('text', {x, y, 'text-anchor': anchor, 'font-family': F, 'font-size': size, 'font-weight': weight, fill: color, opacity: op}, parent); t.textContent = s; return t;
+  }
+  /* a name under a device: hidden until revealed with show() */
+  function name(parent, x, y, s, color = C.mute, size = 30) { const t = text(parent, x, y, s, {size, color, weight: 600, op: 0}); return t }
+  /* a rounded tag with words in it */
+  function tag(parent, x, y, s, {fill = '#1B2160', stroke = C.sig, color = C.white, size = 30, op = 0} = {}) {
+    const g = el('g', {opacity: op}, parent); gsap.set(g, {x, y});
+    const w = s.length * size * .6 + 44;
+    el('rect', {x: -w / 2, y: -size * .95, width: w, height: size * 1.75, rx: size * .87, fill, stroke, 'stroke-width': 3}, g);
+    text(g, 0, size * .3, s, {size, color}); g.w = w; return g;
+  }
+  /* big words for the one idea of a moment */
+  const say = (S, x, y, s, size = 58, color = C.white) => PQA.title(S, S.L.ui, {x, y, text: s, size, color});
+  /* ---------------- devices ---------------- */
+  function plinth(g, w = 150) { el('ellipse', {cx: 0, cy: 8, rx: w, ry: w * .16, fill: '#2B2C6E', opacity: .9}, g); el('ellipse', {cx: 0, cy: 8, rx: w * .8, ry: w * .11, fill: 'url(#g-shadow)'}, g) }
+  const scr = (g, x, y, w, h, r = 8) => { el('rect', {x, y, width: w, height: h, rx: r, fill: '#0E1440'}, g); return el('rect', {x, y, width: w, height: h, rx: r, fill: 'url(#g-screen)', opacity: .55}, g) };
+  const leds = (g, x, y, n, gap, c = C.sig) => Array.from({length: n}, (_, i) => el('circle', {cx: x + i * gap, cy: y, r: 6, fill: c}, g));
+  const DEV = {
+    phone(g) { plinth(g, 90); el('rect', {x: -48, y: -176, width: 96, height: 180, rx: 20, fill: 'url(#g-dark)'}, g); g.screen = scr(g, -38, -162, 76, 146, 10); el('rect', {x: -14, y: -170, width: 28, height: 5, rx: 2.5, fill: '#0B0E2C'}, g) },
+    laptop(g) { plinth(g, 140); el('path', {d: 'M-104,-150 H104 Q112,-150 112,-142 V-24 H-112 V-142 Q-112,-150 -104,-150 Z', fill: 'url(#g-dark)'}, g); g.screen = scr(g, -98, -138, 196, 104, 6); el('path', {d: 'M-130,-24 H130 L144,0 Q146,6 140,6 H-140 Q-146,6 -144,0 Z', fill: '#4A5299'}, g) },
+    desktop(g) { plinth(g, 130); el('rect', {x: -112, y: -200, width: 224, height: 140, rx: 12, fill: 'url(#g-dark)'}, g); g.screen = scr(g, -100, -188, 200, 116, 6); el('path', {d: 'M-18,-60 H18 L28,-4 H-28 Z', fill: '#3A417F'}, g); el('rect', {x: -60, y: -6, width: 120, height: 10, rx: 5, fill: '#4A5299'}, g) },
+    server(g) { plinth(g, 110); el('rect', {x: -78, y: -250, width: 156, height: 254, rx: 14, fill: 'url(#g-dark)'}, g); g.leds = []; for (let r = 0; r < 5; r++) { el('rect', {x: -64, y: -236 + r * 48, width: 128, height: 36, rx: 6, fill: '#1A1F4E'}, g); g.leds.push(...leds(g, -44, -218 + r * 48, 3, 16, r % 2 ? C.sig : C.amber)); el('rect', {x: 10, y: -222 + r * 48, width: 44, height: 8, rx: 4, fill: '#2E356F'}, g) } },
+    router(g) { plinth(g, 130); for (const ax of [-62, 62]) el('rect', {x: ax - 6, y: -150, width: 12, height: 100, rx: 6, fill: '#3A3486'}, g); el('rect', {x: -110, y: -66, width: 220, height: 70, rx: 18, fill: 'url(#g-violet)'}, g); el('rect', {x: -110, y: -66, width: 220, height: 12, rx: 6, fill: '#B9A8FF', opacity: .35}, g); g.leds = leds(g, -70, -30, 5, 35, C.sig) },
+    switch(g) { plinth(g, 150); el('rect', {x: -140, y: -60, width: 280, height: 64, rx: 12, fill: 'url(#g-blue)'}, g); el('rect', {x: -140, y: -60, width: 280, height: 10, rx: 5, fill: '#A9C8FF', opacity: .35}, g); g.leds = []; for (let i = 0; i < 8; i++) { el('rect', {x: -122 + i * 31, y: -36, width: 22, height: 20, rx: 3, fill: '#0E1440'}, g); g.leds.push(el('rect', {x: -118 + i * 31, y: -44, width: 14, height: 4, rx: 2, fill: C.sig})) ; g.appendChild(g.leds[i]) } },
+    ap(g) { plinth(g, 100); el('ellipse', {cx: 0, cy: -30, rx: 90, ry: 30, fill: '#DDE3FF'}, g); el('ellipse', {cx: 0, cy: -40, rx: 90, ry: 26, fill: '#F4F6FF'}, g); g.leds = [el('circle', {cx: 0, cy: -40, r: 8, fill: C.sig}, g)]; g.arcs = [1, 2, 3].map(i => el('path', {d: `M${-i * 30},${-70 - i * 22} A${i * 38},${i * 38} 0 0 1 ${i * 30},${-70 - i * 22}`, fill: 'none', stroke: C.sig, 'stroke-width': 8, 'stroke-linecap': 'round', opacity: .9}, g)) },
+    hub(g) { /* the home box: router + switch + access point in one case */ plinth(g, 150); for (const ax of [-90, 90]) el('rect', {x: ax - 6, y: -170, width: 12, height: 110, rx: 6, fill: '#3A3486'}, g); el('rect', {x: -140, y: -86, width: 280, height: 90, rx: 22, fill: 'url(#g-violet)'}, g); el('rect', {x: -140, y: -86, width: 280, height: 12, rx: 6, fill: '#B9A8FF', opacity: .35}, g); g.leds = leds(g, -96, -42, 7, 32, C.sig) },
+    printer(g) { plinth(g, 120); el('rect', {x: -70, y: -150, width: 140, height: 50, rx: 6, fill: '#EEF2FF'}, g); el('rect', {x: -110, y: -110, width: 220, height: 100, rx: 16, fill: '#4A5299'}, g); el('rect', {x: -80, y: -40, width: 160, height: 14, rx: 4, fill: '#1A1F4E'}, g); g.leds = leds(g, 70, -84, 1, 0, C.sig) },
+    tv(g) { plinth(g, 140); el('rect', {x: -150, y: -230, width: 300, height: 180, rx: 12, fill: 'url(#g-dark)'}, g); g.screen = scr(g, -138, -218, 276, 156, 6); el('rect', {x: -10, y: -50, width: 20, height: 46, fill: '#3A417F'}, g); el('rect', {x: -70, y: -8, width: 140, height: 12, rx: 6, fill: '#4A5299'}, g) },
+    console(g) { plinth(g, 110); el('rect', {x: -100, y: -56, width: 200, height: 60, rx: 16, fill: '#E9ECFF'}, g); el('rect', {x: -100, y: -24, width: 200, height: 10, fill: '#BFC6F0'}, g); g.leds = leds(g, 70, -40, 1, 0, C.sig) },
+    cloud(g) { el('path', {d: 'M-150,0 C-200,0 -200,-80 -140,-86 C-140,-150 -50,-170 -16,-110 C20,-170 130,-150 120,-76 C190,-80 200,0 140,0 Z', fill: '#2E3480', stroke: '#5A64C8', 'stroke-width': 4}, g) },
+    isp(g) { /* a provider building */ plinth(g, 140); el('rect', {x: -110, y: -260, width: 220, height: 264, rx: 10, fill: 'url(#g-dark)'}, g); for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) el('rect', {x: -88 + c * 48, y: -240 + r * 48, width: 32, height: 28, rx: 4, fill: (r * 4 + c) % 3 ? '#FFD98A' : '#2E356F', opacity: .8}, g) },
+    tower(g) { plinth(g, 90); el('path', {d: 'M0,-260 L-60,0 M0,-260 L60,0 M-40,-90 L40,-90 M-26,-160 L26,-160 M-48,-40 L30,-130 M48,-40 L-30,-130', stroke: '#9FA8D9', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round'}, g); el('circle', {cx: 0, cy: -268, r: 12, fill: C.amber}, g) },
+    house(g) { plinth(g, 170); el('path', {d: 'M-150,-120 L0,-240 L150,-120 Z', fill: '#4A3F9E'}, g); el('rect', {x: -130, y: -124, width: 260, height: 128, fill: '#2B2F6E'}, g); el('rect', {x: -30, y: -70, width: 60, height: 74, rx: 6, fill: '#FFD98A', opacity: .8}, g) },
+    building(g) { plinth(g, 150); el('rect', {x: -130, y: -320, width: 260, height: 324, rx: 8, fill: '#2B2F6E'}, g); for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) el('rect', {x: -108 + c * 46, y: -300 + r * 50, width: 30, height: 30, rx: 4, fill: (r + c) % 4 ? '#FFD98A' : '#1A1F4E', opacity: .75}, g) },
+    globe(g) { el('circle', {r: 150, fill: '#1E3A8A'}, g); el('circle', {r: 150, fill: 'none', stroke: C.sig, 'stroke-width': 4, opacity: .6}, g); for (const rx of [50, 100]) el('ellipse', {rx, ry: 150, fill: 'none', stroke: C.sig, 'stroke-width': 3, opacity: .35}, g); for (const y of [-75, 0, 75]) el('line', {x1: -Math.sqrt(150 ** 2 - y ** 2), x2: Math.sqrt(150 ** 2 - y ** 2), y1: y, y2: y, stroke: C.sig, 'stroke-width': 3, opacity: .35}, g) },
+    book(g) { plinth(g, 110); el('path', {d: 'M0,-150 Q-60,-176 -120,-150 V-10 Q-60,-36 0,-10 Z', fill: '#EEF2FF'}, g); el('path', {d: 'M0,-150 Q60,-176 120,-150 V-10 Q60,-36 0,-10 Z', fill: '#DDE3FF'}, g); for (let i = 0; i < 4; i++) { el('rect', {x: -100, y: -130 + i * 26, width: 76, height: 6, rx: 3, fill: '#9FA8D9'}, g); el('rect', {x: 24, y: -130 + i * 26, width: 76, height: 6, rx: 3, fill: '#9FA8D9'}, g) } },
+  };
+  /* dev returns a group positioned at (x, y) = the point where the device stands */
+  function dev(parent, kind, x, y, s = 1) {
+    const o = el('g', {}, parent); gsap.set(o, {x, y, scale: s});
+    o.halo = ART.halo(o, 0, -90, 190, false, 0);
+    const body = el('g', {}, o); DEV[kind](body); o.body = body; o.kind = kind; o.X = x; o.Y = y; o.S = s;
+    o.leds = body.leds || []; o.screen = body.screen; o.arcs = body.arcs;
+    if (body.leds) body.leds.forEach(l => { if (!l.parentNode) body.appendChild(l) });
+    return o;
+  }
+  /* the middle of a device, for links: lift by a fraction of its height */
+  const H = {phone: 90, laptop: 70, desktop: 110, server: 125, router: 35, switch: 28, ap: 40, hub: 45, printer: 70, tv: 130, console: 28, cloud: 80, isp: 130, tower: 130, house: 110, building: 160, globe: 0, book: 80};
+  const mid = d => [d.X, d.Y - (H[d.kind] || 60) * d.S];
+  /* ---------------- links ---------------- */
+  const STY = {eth: ['#16324A', '#2E8DA3', C.sig, 12], fiber: ['#3A2418', '#B8743A', '#FFC977', 10], wan: ['#2A2470', '#6A62D8', '#B9A8FF', 12], air: ['none', '#2E8DA3', C.sig, 8]};
+  function wire(parent, a, b, kind = 'eth', bend = 0) {
+    const [x1, y1] = Array.isArray(a) ? a : mid(a), [x2, y2] = Array.isArray(b) ? b : mid(b);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + bend;
+    const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`, [under, base, hi, w] = STY[kind];
+    const g = el('g', {}, parent);
+    if (kind === 'air') { var bp = el('path', {d, fill: 'none', stroke: base, 'stroke-width': w, 'stroke-dasharray': '2 22', 'stroke-linecap': 'round', opacity: .8}, g) }
+    else { el('path', {d, fill: 'none', stroke: under, 'stroke-width': w + 14, 'stroke-linecap': 'round', opacity: .9}, g); var bp = el('path', {d, fill: 'none', stroke: base, 'stroke-width': w, 'stroke-linecap': 'round', opacity: .7}, g) }
+    const lit = el('path', {d, fill: 'none', stroke: hi, 'stroke-width': w, 'stroke-linecap': 'round', ...(kind === 'air' ? {'stroke-dasharray': '2 22'} : {})}, g);
+    gsap.set(lit, {drawSVG: '0% 0%'});
+    return {g, d, base: bp, lit, kind, hi, pts: [[x1, y1], [x2, y2]]};
+  }
+  /* a link appears: it draws from one end to the other */
+  function drawIn(tl, w, t, dur = .8) { tl.fromTo(w.g, {opacity: 0}, {opacity: 1, duration: .01}, t); tl.fromTo(w.base, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: dur, ease: 'power2.inOut'}, t) }
+  /* ---------------- packets ---------------- */
+  function packet(parent, {color = C.amber, label, s = 1, src, dst} = {}) {
+    const g = el('g', {opacity: 0}, parent); const b = el('g', {}, g); gsap.set(b, {scale: s});
+    el('rect', {x: -34, y: -30, width: 68, height: 60, rx: 14, fill: color}, b);
+    el('rect', {x: -34, y: -30, width: 68, height: 16, rx: 8, fill: '#fff', opacity: .25}, b);
+    if (src || dst) { el('rect', {x: -26, y: -10, width: 52, height: 26, rx: 4, fill: '#fff', opacity: .9}, b); el('rect', {x: -20, y: -4, width: 22, height: 5, rx: 2, fill: C.sig}, b); el('rect', {x: -20, y: 6, width: 32, height: 5, rx: 2, fill: C.red}, b) }
+    if (label) text(b, 0, 12, label, {size: 30, color: '#1A1030'});
+    g.b = b; return g;
+  }
+  /* send something along a wire (or a list of wires, one after another) */
+  function send(S, tl, ws, t0, {dur = 1.2, item, color, reverse = false, light = true, sound = true, keep = false} = {}) {
+    ws = Array.isArray(ws) ? ws : [ws];
+    const p = item || packet(S.L.main, {color: color || C.amber, s: .8});
+    let t = t0; const each = dur / ws.length;
+    tl.set(p, {opacity: 1}, t0);
+    for (const w of ws) {
+      tl.to(p, {duration: each, ease: ws.length > 1 ? 'none' : 'power2.inOut', motionPath: {path: w.d, start: reverse ? 1 : 0, end: reverse ? 0 : 1}}, t);
+      if (light) { tl.fromTo(w.lit, {drawSVG: reverse ? '100% 100%' : '0% 0%'}, {drawSVG: '0% 100%', duration: each, ease: 'power2.inOut'}, t); tl.to(w.lit, {opacity: 0, duration: .5}, t + each + .2); tl.set(w.lit, {opacity: 1, drawSVG: '0% 0%'}, t + each + .75) }
+      t += each;
+    }
+    if (!keep) tl.to(p, {opacity: 0, scale: .4, duration: .25}, t);
+    if (sound) PQA.cue(S, t0, 'whoosh');
+    return p;
+  }
+  /* ---------------- motion verbs ---------------- */
+  function pop(tl, els, t, {stagger = .12, sound = 'pop', S} = {}) {
+    els = Array.isArray(els) ? els : [els];
+    els.forEach((e, i) => { const s = e.S || 1; tl.fromTo(e, {opacity: 0, scale: s * .2}, {opacity: 1, scale: s, duration: .6, ease: 'back.out(1.8)'}, t + i * stagger); if (S && sound) PQA.cue(S, t + i * stagger, sound) });
+  }
+  const show = (tl, els, t, dur = .4) => tl.fromTo(els, {opacity: 0}, {opacity: 1, duration: dur}, t);
+  const hide = (tl, els, t, dur = .4) => tl.to(els, {opacity: 0, duration: dur}, t);
+  const glow = (tl, d, t, hold = 1.2, o = 1) => { tl.to(d.halo, {opacity: o, duration: .3}, t); if (hold) tl.to(d.halo, {opacity: 0, duration: .5}, t + hold) };
+  const blink = (tl, d, t, n = 5) => d.leds.length && tl.to(d.leds, {opacity: .25, duration: .08, yoyo: true, repeat: n * 2 - 1, stagger: .03}, t);
+  const nudge = (tl, d, t) => { const s = d.S || 1; tl.to(d, {scaleY: s * .9, scaleX: s * 1.06, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out'}, t) };
+  /* a red break mark on a wire */
+  function brk(parent, x, y) { const g = el('g', {opacity: 0}, parent); gsap.set(g, {x, y}); el('circle', {r: 40, fill: '#3A1030', stroke: C.red, 'stroke-width': 6}, g); el('path', {d: 'M-16,-16 L16,16 M16,-16 L-16,16', stroke: C.red, 'stroke-width': 9, 'stroke-linecap': 'round'}, g); return g }
+  const check = (parent, x, y, s = 1) => { const g = el('g', {opacity: 0}, parent); gsap.set(g, {x, y, scale: s}); el('circle', {r: 34, fill: '#0F3B38', stroke: C.sig, 'stroke-width': 5}, g); el('path', {d: 'M-14,0 L-3,12 L16,-12', fill: 'none', stroke: C.sig, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g); g.S = s; return g };
+  /* clear everything for a new beat inside one part */
+  const out = (tl, els, t) => tl.to(els, {opacity: 0, duration: .45, ease: 'power2.in'}, t);
+  return {field, text, name, tag, say, dev, mid, wire, drawIn, packet, send, pop, show, hide, glow, blink, nudge, brk, check, out, el, C, F};
+})();
+
 /* Packet Quest v5 player: one narrated scene, driven by the narration clock.
    The timeline is seeked to the audio's current time on every frame, so picture and voice cannot drift. */
 gsap.registerPlugin(MorphSVGPlugin, MotionPathPlugin, DrawSVGPlugin, CustomEase);
 CustomEase.create('anticipate', 'M0,0 C0.2,-0.18 0.36,-0.16 0.5,0.2 0.64,0.62 0.8,1 1,1');
 const SCENES5 = {};
+/* mount one scene into root: starts/ends are its sentence times from the scene's own zero */
+function mount5(root, sid, starts, ends, dur) {
+  const S = PQA.stage(root); ART.defs(S);
+  const at = (i, off = 0) => starts[Math.min(i, starts.length - 1)] + off, end = i => ends[Math.min(i, ends.length - 1)];
+  S.tl = gsap.timeline({paused: true});
+  SCENES5[sid](S, S.tl, at, end, {d: dur, p: starts.map((a, i) => [a, ends[i]])});
+  S.tl.to({}, {duration: Math.max(0, dur - S.tl.duration())});
+  S.sound = true; S.sid = sid;
+  return S;
+}
 
 function player5(root, id, opts = {}) {
   const D = DATA5.scenes[id], T = DATA5.timing[id];
@@ -516,13 +648,13 @@ function player5(root, id, opts = {}) {
   SCENES5[id](S, S.tl, at, end, T);
   S.tl.to({}, {duration: Math.max(0, T.d - S.tl.duration())});
   S.sound = true;
-  const A = new Audio(DATA5.audio[id]); A.preload = 'auto';
+  const A = new Audio(DATA5.audio[id]); A.preload = 'auto'; const OFF = (DATA5.off || {})[id] || 0;
   let playing = false, t = 0, last = performance.now(), wall0 = performance.now(), clockMode = false, prevT = 0;
   const cap = root.querySelector('.p5-cap'), rng = root.querySelector('input[type=range]'), pb = root.querySelector('.p5-play');
   const sentenceAt = x => { let j = 0; for (let i = 0; i < T.p.length; i++) if (x >= T.p[i][0] - .05) j = i; return j };
   function frame() {
     const now = performance.now();
-    if (playing) { if (!clockMode && !A.paused && A.readyState >= 2) t = A.currentTime; else t += (now - last) / 1000 * (A.playbackRate || 1) }
+    if (playing) { if (!clockMode && !A.paused && A.readyState >= 2) t = A.currentTime - OFF; else t += (now - last) / 1000 * (A.playbackRate || 1); if (t >= T.d) { t = T.d; pause() } }
     last = now;
     if (t >= T.d) { t = T.d; pause() }
     PQA.playCues(S, prevT, playing ? t : prevT); prevT = t;
@@ -531,16 +663,16 @@ function player5(root, id, opts = {}) {
     raf = requestAnimationFrame(frame);
   }
   let raf = requestAnimationFrame(frame);
-  function play() { if (t >= T.d - .05) t = 0; playing = true; pb.textContent = '❚❚'; pb.setAttribute('aria-label', 'Pause'); try { A.currentTime = t } catch (e) {} A.play().catch(() => { clockMode = true }) }
+  function play() { if (t >= T.d - .05) t = 0; playing = true; pb.textContent = '❚❚'; pb.setAttribute('aria-label', 'Pause'); try { A.currentTime = t + OFF } catch (e) {} A.play().catch(() => { clockMode = true }) }
   function pause() { playing = false; A.pause(); pb.textContent = '▶'; pb.setAttribute('aria-label', 'Play') }
   pb.onclick = () => playing ? pause() : play();
-  root.querySelector('.p5-back').onclick = () => { t = Math.max(0, t - 5); prevT = t; try { A.currentTime = t } catch (e) {} };
-  rng.oninput = () => { t = +rng.value; prevT = t; try { A.currentTime = t } catch (e) {} };
+  root.querySelector('.p5-back').onclick = () => { t = Math.max(0, t - 5); prevT = t; try { A.currentTime = t + OFF } catch (e) {} };
+  rng.oninput = () => { t = +rng.value; prevT = t; try { A.currentTime = t + OFF } catch (e) {} };
   root.querySelector('.p5-rate').onchange = e => { A.playbackRate = +e.target.value };
   root.querySelector('.p5-snd input').onchange = e => { S.sound = e.target.checked };
   root.querySelector('.p5-fs').onclick = () => { const st = root.querySelector('.p5-stage'); (st.requestFullscreen || st.webkitRequestFullscreen || (() => {})).call(st) };
   /* for frame-by-frame rendering and tests */
-  window.__p5 = {S, T, render: x => { cancelAnimationFrame(raf); PQA.seek(S, x, x) }, seekTo: x => { t = x; prevT = x; try { A.currentTime = x } catch (e) {} }, play, pause, get t() { return t }};
+  window.__p5 = {S, T, render: x => { cancelAnimationFrame(raf); PQA.seek(S, x, x) }, seekTo: x => { t = x; prevT = x; try { A.currentTime = x + OFF } catch (e) {} }, play, pause, get t() { return t }};
   return {stop() { cancelAnimationFrame(raf); A.pause(); A.removeAttribute('src') }};
 }
 
@@ -1076,9 +1208,1221 @@ SCENES5.p3 = (S, tl, at, end) => {
   PQA.titleIn(tl, tRiver, at(9) + 1.7);
 };
 
+/* Episode 1, parts 0–7. Each scene gets at(k, off) = start of sentence k of this part (seconds from the part's start). */
+(() => {
+const K = KIT, C = K.C, {el} = PQA;
+const cam = (S, tl, t, o) => PQA.camTo(S, tl, t, o);
+const say = (S, tl, x, y, s, t, size, color) => { const g = K.say(S, x, y, s, size, color); PQA.titleIn(tl, g, t); return g };
+const unsay = (tl, g, t) => PQA.titleOut(tl, g, t);
+
+/* 0 · Welcome */
+SCENES5['e01-0'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const dot = el('circle', {cx: 800, cy: 470, r: 26, fill: C.amber, opacity: 0}, L);
+  const ring = el('circle', {cx: 800, cy: 470, r: 26, fill: 'none', stroke: C.amber, 'stroke-width': 4, opacity: 0}, L);
+  tl.fromTo(dot, {opacity: 0, attr: {r: 0}}, {opacity: 1, attr: {r: 26}, duration: .8, ease: 'elastic.out(1,.5)'}, at(0));
+  tl.fromTo(ring, {opacity: .9, attr: {r: 26}}, {opacity: 0, attr: {r: 170}, duration: 1.6, ease: 'power2.out', repeat: 2}, at(0) + .3);
+  PQA.cue(S, at(0), 'pop');
+  const t0 = say(S, tl, 800, 330, 'Packet Quest', at(0) + .3, 110);
+  const t1 = K.tag(L, 800, 590, 'Episode 1: start from zero', {stroke: C.amber});
+  K.show(tl, t1, at(1) + .4);
+  /* s2: a phone and a computer are all you need */
+  unsay(tl, t0, at(2)); K.hide(tl, [t1, dot], at(2));
+  const ph = K.dev(L, 'phone', 560, 640, 1.1), lp = K.dev(L, 'laptop', 1040, 640, 1.1);
+  K.pop(tl, [ph, lp], at(2) + .3, {S});
+  const c1 = K.check(L, 640, 470), c2 = K.check(L, 1160, 500);
+  K.pop(tl, [c1, c2], at(2) + 1.6, {S, sound: 'ding'});
+  /* s3: the question */
+  K.hide(tl, [c1, c2, lp], at(3));
+  tl.to(ph, {x: 260, duration: 1, ease: 'power3.inOut'}, at(3)); ph.X = 260;
+  const fr = K.dev(L, 'phone', 1340, 640, 1.1); K.pop(tl, fr, at(3) + .6);
+  const q = say(S, tl, 800, 170, 'What happens when you send a message?', at(3) + .3, 50);
+  /* s4: tap send, far away it buzzes */
+  const bub = K.tag(L, 260, 400, 'See you at 6?', {stroke: C.sig, size: 28});
+  K.show(tl, bub, at(4)); K.nudge(tl, ph, at(4) + 1.2); tl.to(ph.screen, {opacity: 1, duration: .1, yoyo: true, repeat: 1}, at(4) + 1.2);
+  PQA.cue(S, at(4) + 1.2, 'pop');
+  tl.to(bub, {x: 1340, duration: .6, ease: 'power3.in', opacity: 0}, at(4) + 1.6);
+  tl.to(fr, {rotation: 6, duration: .06, yoyo: true, repeat: 9, ease: 'sine.inOut'}, at(4) + 2.4);
+  K.glow(tl, fr, at(4) + 2.4, 1.6); PQA.cue(S, at(4) + 2.4, 'ding');
+  /* s5: the chain in between appears; the message breaks into labeled pieces */
+  unsay(tl, q, at(5));
+  const chain = [['hub', 540, 650], ['isp', 800, 640], ['server', 1060, 650]].map(([k, x, y]) => K.dev(L, k, x, y, .72));
+  const ws = [K.wire(L, ph, chain[0], 'air', -60), K.wire(L, chain[0], chain[1], 'wan', -40), K.wire(L, chain[1], chain[2], 'fiber', -40), K.wire(L, chain[2], fr, 'air', -60)];
+  K.pop(tl, chain, at(5) + .6, {S, stagger: .35});
+  ws.forEach((w, i) => K.drawIn(tl, w, at(5) + .9 + i * .35, .6));
+  const pk = [0, 1, 2, 3].map(i => K.packet(L, {src: 1, dst: 1, s: .75}));
+  pk.forEach((p, i) => K.send(S, tl, ws, at(5) + 3.2 + i * .55, {dur: 4.2, item: p, sound: i === 0, light: i === 0}));
+  /* s6: name every part of the chain */
+  const names = [[ph, 'your phone'], [chain[0], 'home router'], [chain[1], 'provider'], [chain[2], 'server'], [fr, "friend's phone"]].map(([d, s], i) => { const n = K.name(L, d.X, d.Y + 56, s); K.show(tl, n, at(6) + .4 + i * .7); K.glow(tl, d, at(6) + .4 + i * .7, .9); return n });
+  /* s7: everything in the course stands on this picture */
+  const all = [ph, fr, ...chain, ...ws.map(w => w.g), ...names];
+  tl.to(all, {y: '+=170', opacity: .35, duration: 1, ease: 'power3.inOut'}, at(7));
+  const blocks = ['Wi-Fi', 'Addresses', 'Routing', 'Subnetting', 'Security'].map((s, i) => K.tag(L, 800 + (i % 2 ? 1 : -1) * (i * 18), 650 - i * 92, s, {stroke: i === 4 ? C.red : C.sig, size: 34}));
+  blocks.forEach((b, i) => tl.fromTo(b, {opacity: 0, y: '-=120'}, {opacity: 1, y: '+=120', duration: .5, ease: 'bounce.out'}, at(7) + .5 + i * .45));
+  blocks.forEach((b, i) => PQA.cue(S, at(7) + .8 + i * .45, 'thud'));
+  /* s8: take it apart, one piece at a time */
+  blocks.forEach((b, i) => tl.to(b, {opacity: 0, x: '+=' + (i % 2 ? 260 : -260), duration: .5, ease: 'power2.in'}, at(8) + i * .08));
+  tl.to(all, {y: '-=170', opacity: 1, duration: 1, ease: 'power3.inOut'}, at(8) + .5);
+  const one = say(S, tl, 800, 170, 'One piece at a time', at(8) + 1.2, 56, C.amber);
+  cam(S, tl, at(8) + .6, {x: 260, y: 520, z: 1.5, dur: 2.4});
+};
+
+/* 1 · You already use networks */
+SCENES5['e01-1'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const hub = K.dev(L, 'hub', 800, 520, .95);
+  const ph = K.dev(L, 'phone', 250, 650, .8), lp = K.dev(L, 'laptop', 470, 790, .8), tv = K.dev(L, 'tv', 1150, 790, .7), co = K.dev(L, 'console', 1380, 640, .9), pr = K.dev(L, 'printer', 800, 880, .7);
+  const cl = K.dev(L, 'cloud', 800, 200, .8);
+  const wPh = K.wire(L, ph, hub, 'air', -40), wLp = K.wire(L, lp, hub, 'air', 0), wTv = K.wire(L, hub, tv, 'eth', 40), wCo = K.wire(L, hub, co, 'eth', -30), wPr = K.wire(L, hub, pr, 'air', 0), wCl = K.wire(L, [800, 230], [800, 440], 'wan');
+  for (const w of [wPh, wLp, wTv, wCo, wPr, wCl]) L.insertBefore(w.g, L.firstChild);
+  /* s0 */
+  const t0 = say(S, tl, 800, 160, 'You already use networks', at(0) + .2, 60);
+  cam(S, tl, 0, {x: 800, y: 560, z: 1.3, dur: .01});
+  /* s1: the box */
+  unsay(tl, t0, at(1));
+  K.pop(tl, hub, at(1) + .4, {S}); K.blink(tl, hub, at(1) + 1.2, 4);
+  const nh = K.name(L, 800, 600, 'the box from your provider'); K.show(tl, nh, at(1) + 1.4);
+  /* s2–s4: devices join it */
+  cam(S, tl, at(2), {x: 800, y: 560, z: 1.0, dur: 1.4});
+  K.pop(tl, ph, at(2) + .3, {S}); K.drawIn(tl, wPh, at(2) + .9); K.send(S, tl, wPh, at(2) + 1.6, {dur: .8, color: C.sig});
+  K.pop(tl, lp, at(3) + .2, {S}); K.drawIn(tl, wLp, at(3) + .7); K.send(S, tl, wLp, at(3) + 1.3, {dur: .8, color: C.sig});
+  K.pop(tl, [tv, co], at(4) + .2, {S, stagger: .4}); K.drawIn(tl, wTv, at(4) + .8); K.drawIn(tl, wCo, at(4) + 1.2);
+  K.hide(tl, nh, at(4));
+  /* s5: a show streams in from the internet to the TV */
+  K.pop(tl, cl, at(5)); K.drawIn(tl, wCl, at(5) + .4);
+  for (let i = 0; i < 4; i++) K.send(S, tl, [wCl, wTv], at(5) + 1.2 + i * .6, {dur: 2.2, color: '#7B8CFF', sound: !i, light: !i});
+  tl.to(tv.screen, {opacity: 1, duration: .4}, at(5) + 3.4);
+  /* s6: print from the laptop */
+  K.pop(tl, pr, at(6)); K.drawIn(tl, wPr, at(6) + .5);
+  for (let i = 0; i < 3; i++) K.send(S, tl, [wLp, wPr], at(6) + 1.2 + i * .6, {dur: 2, color: C.amber, sound: !i, light: !i});
+  K.blink(tl, pr, at(6) + 3.2, 3);
+  /* s7: the boundary: this is a network */
+  const ring = el('ellipse', {cx: 800, cy: 680, rx: 690, ry: 300, fill: 'none', stroke: C.amber, 'stroke-width': 5, 'stroke-dasharray': '18 14', opacity: 0}, L);
+  tl.set(ring, {opacity: .9}, at(7)); tl.fromTo(ring, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.4, ease: 'power2.inOut'}, at(7));
+  const tn = say(S, tl, 800, 150, 'That is a network', at(7) + .6, 60, C.amber);
+  /* s8–s9: the big ones are more of the same pieces */
+  unsay(tl, tn, at(8));
+  const home = [hub, ph, lp, tv, co, pr, cl, ring, ...[wPh, wLp, wTv, wCo, wPr, wCl].map(w => w.g)];
+  const big = el('g', {opacity: 0}, L);
+  const cells = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) { const x = 2200 + c * 520, y = 300 + r * 420; cells.push([x, y]); el('ellipse', {cx: x, cy: y + 40, rx: 220, ry: 120, fill: 'none', stroke: '#5A64C8', 'stroke-width': 4, 'stroke-dasharray': '12 10'}, big); K.dev(big, 'switch', x, y + 20, .55); [-140, 0, 140].forEach(dx => K.dev(big, 'desktop', x + dx, y + 130, .32)); K.dev(big, 'router', x, y - 70, .5) }
+  cells.forEach(([x, y], i) => { if (i % 5 < 4) el('path', {d: `M${x},${y - 80} L${x + 520},${y - 80}`, stroke: '#6A62D8', 'stroke-width': 6, opacity: .7}, big); if (i < 10) el('path', {d: `M${x},${y - 80} L${x},${y + 340}`, stroke: '#6A62D8', 'stroke-width': 6, opacity: .7}, big) });
+  big.insertBefore(el('rect', {x: 1900, y: 0, width: 2800, height: 1400, fill: 'none'}), big.firstChild);
+  tl.to(big, {opacity: 1, duration: .8}, at(8) + .6);
+  cam(S, tl, at(8) + .2, {x: 2400, y: 700, z: .42, dur: 3});
+  const tb = say(S, tl, 800, 140, 'Same ingredients, more of them', at(8) + 2.6, 56);
+  unsay(tl, tb, at(9) + 3.2);
+  cam(S, tl, at(9) + 2.8, {x: 800, y: 600, z: .95, dur: 2.4});
+  [hub, ph, tv].forEach((d, i) => K.glow(tl, d, at(9) + 4.6 + i * .4, 1));
+};
+
+/* 2 · The three ingredients */
+SCENES5['e01-2'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main, X = [360, 800, 1240];
+  const rings = X.map((x, i) => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x, y: 470}); el('circle', {r: 175, fill: '#151A4A', stroke: '#3B3F8F', 'stroke-width': 5}, g); g.hl = el('circle', {r: 175, fill: 'none', stroke: [C.sig, C.amber, '#B9A8FF'][i], 'stroke-width': 7, opacity: 0}, g); return g });
+  const heads = ['Devices', 'Links', 'Rules'].map((s, i) => K.name(L, X[i], 715, s, C.white, 40));
+  /* s0 */
+  const t0 = say(S, tl, 800, 150, 'Every network has three ingredients', at(0) + .2, 54);
+  rings.forEach((r, i) => tl.fromTo(r, {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.6)'}, at(0) + 1.4 + i * .3));
+  /* s1: devices */
+  unsay(tl, t0, at(1));
+  tl.to(rings[0].hl, {opacity: 1, duration: .4}, at(1));
+  K.show(tl, heads[0], at(1) + .2);
+  const ds = [['laptop', -70, 0, .6], ['phone', 85, -10, .55], ['printer', -60, 130, .48], ['server', 80, 140, .42]].map(([k, dx, dy, s]) => K.dev(L, k, X[0] + dx, 470 + dy, s));
+  K.pop(tl, ds, at(1) + .8, {S, stagger: .5});
+  /* s2–s3: links */
+  tl.to(rings[0].hl, {opacity: 0, duration: .4}, at(2)); tl.to(rings[1].hl, {opacity: 1, duration: .4}, at(2));
+  K.show(tl, heads[1], at(2) + .2);
+  const lc = K.wire(L, [X[1] - 120, 390], [X[1] + 120, 390], 'eth', 0), lf = K.wire(L, [X[1] - 120, 470], [X[1] + 120, 470], 'fiber', 0), la = ART.wifiArcs(L, X[1], 600, 1);
+  K.drawIn(tl, lc, at(3) + .3); K.send(S, tl, lc, at(3) + .9, {dur: .9, color: C.sig, sound: false});
+  K.drawIn(tl, lf, at(3) + 2); K.send(S, tl, lf, at(3) + 2.6, {dur: .9, color: '#FFE29A', sound: false});
+  la.arcs.forEach((a, i) => tl.fromTo(a, {opacity: 0}, {opacity: 1, duration: .3, yoyo: true, repeat: 3}, at(3) + 4 + i * .15));
+  /* s4: rules */
+  tl.to(rings[1].hl, {opacity: 0, duration: .4}, at(4)); tl.to(rings[2].hl, {opacity: 1, duration: .4}, at(4));
+  K.show(tl, heads[2], at(4) + .2);
+  const bk = K.dev(L, 'book', X[2], 540, .9); K.pop(tl, bk, at(4) + 1.6, {S});
+  const forget = K.tag(L, X[2], 250, 'the one people forget', {stroke: C.red, size: 26}); K.show(tl, forget, at(4) + 2.4);
+  /* s5–s6: without rules, noise */
+  const ing = [...rings, ...heads, ...ds, lc.g, lf.g, la, bk, forget];
+  K.out(tl, ing, at(5));
+  const A = K.dev(L, 'laptop', 330, 640, .9), B = K.dev(L, 'laptop', 1270, 640, .9), w = K.wire(L, A, B, 'eth', 0);
+  L.insertBefore(w.g, A);
+  K.pop(tl, [A, B], at(5) + .3); K.drawIn(tl, w, at(5) + .6, .5);
+  const noise = el('g', {}, L);
+  for (let i = 0; i < 26; i++) { const b = K.text(noise, 0, 0, '01#?%&10x'[i % 9], {size: 34, color: C.mute, op: 0}); const t = at(5) + 1 + i * .12; tl.set(b, {opacity: 1}, t); tl.fromTo(b, {x: 400, y: 560 + (PQA.hash(i) - .5) * 60}, {x: 1200, y: 560 + (PQA.hash(i * 3) - .5) * 160, rotation: (PQA.hash(i * 7) - .5) * 160, duration: 1.4, ease: 'none'}, t); tl.to(b, {opacity: 0, duration: .2}, t + 1.3) }
+  const qs = ['start?', 'end?', 'meaning?'].map((s, i) => K.tag(L, 1270, 340 + i * 0, s, {stroke: C.red, size: 30}));
+  qs.forEach((g, i) => { tl.fromTo(g, {opacity: 0, x: 1270, y: 420}, {opacity: 1, x: 1080 + i * 190, y: 330 + (i % 2) * 50, duration: .5, ease: 'back.out(2)'}, at(6) + .5 + i * 1.6); PQA.cue(S, at(6) + .5 + i * 1.6, 'pop') });
+  const tN = say(S, tl, 800, 150, 'Without rules: noise', at(5) + 1.4, 56, C.red);
+  /* s7: with rules, a framed message and an answer */
+  unsay(tl, tN, at(7)); K.hide(tl, qs, at(7));
+  const bk2 = K.dev(L, 'book', 800, 420, .55); K.pop(tl, bk2, at(7) + .2, {S});
+  const msg = K.packet(L, {label: 'Hi', s: 1.1}), rep = K.packet(L, {label: 'Hi!', s: 1.1, color: C.sig});
+  K.send(S, tl, w, at(7) + 1.2, {dur: 1.4, item: msg});
+  K.glow(tl, B, at(7) + 2.6, 1); K.send(S, tl, w, at(7) + 3.2, {dur: 1.4, item: rep, reverse: true});
+  /* s8: the sentence */
+  K.out(tl, [A, B, w.g, bk2], at(8));
+  const eq = ['Devices', '+', 'Links', '+', 'Rules', '=', 'Network'].map((s, i) => K.text(L, 240 + i * 186, 480, s, {size: s.length > 1 ? 46 : 54, color: i === 6 ? C.amber : s.length > 1 ? C.white : C.mute, op: 0}));
+  eq.forEach((e, i) => tl.fromTo(e, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .5, ease: 'back.out(2)'}, at(8) + .3 + [0, 0, 1.2, 1.2, 2.6, 2.6, 4.4][i]));
+  /* s9: hold onto it */
+  tl.to(eq[6], {scale: 1.15, transformOrigin: '50% 50%', duration: .5, yoyo: true, repeat: 1}, at(9) + .4);
+  [0, 2, 4].forEach((i, k) => tl.to(eq[i], {fill: [C.sig, C.amber, '#B9A8FF'][k], duration: .3}, at(9) + 1.6 + k * .5));
+};
+
+/* 3 · Two kinds of devices */
+SCENES5['e01-3'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const lp = K.dev(L, 'laptop', 240, 640, .85), ph = K.dev(L, 'phone', 1260, 540, .85), sv = K.dev(L, 'server', 1430, 780, .6);
+  const sw = K.dev(L, 'switch', 620, 620, .8), rt = K.dev(L, 'router', 980, 620, .85);
+  const w1 = K.wire(L, lp, sw, 'eth', -20), w2 = K.wire(L, sw, rt, 'eth', -20), w3 = K.wire(L, rt, ph, 'eth', -20), w4 = K.wire(L, rt, sv, 'eth', 40);
+  for (const w of [w1, w2, w3, w4]) L.insertBefore(w.g, L.firstChild);
+  /* s0: everyone appears, all looking alike */
+  const t0 = say(S, tl, 800, 150, 'Not every device has the same job', at(0) + .2, 52);
+  K.pop(tl, [lp, sw, rt, ph, sv], at(0) + .4, {S, stagger: .15});
+  /* s1–s3: hosts */
+  unsay(tl, t0, at(1));
+  [lp, ph, sv].forEach((d, i) => K.glow(tl, d, at(1) + .5 + i * 1.6, 0, .9));
+  tl.to([sw, rt], {opacity: .3, duration: .5}, at(1) + .3);
+  const tH = say(S, tl, 800, 150, 'End devices, or hosts', at(2) + .2, 56, C.sig);
+  const hn = [[lp, 'host'], [ph, 'host'], [sv, 'host']].map(([d]) => { const t = K.tag(L, d.X, d.Y + 58, 'host', {size: 24}); return t });
+  K.show(tl, hn, at(2) + .6);
+  const dotA = el('circle', {cx: 240, cy: 580, r: 14, fill: C.amber, opacity: 0}, L), dotB = el('circle', {cx: 1260, cy: 460, r: 14, fill: C.amber, opacity: 0}, L);
+  tl.fromTo([dotA, dotB], {opacity: 1, attr: {r: 6}}, {opacity: 0, attr: {r: 70}, duration: 1, repeat: 2}, at(3) + .2);
+  const tS = say(S, tl, 800, 230, 'Data starts and ends here', at(3) + .4, 36, C.mute);
+  /* s4–s5: network devices */
+  unsay(tl, tH, at(4)); unsay(tl, tS, at(4));
+  tl.to([lp, ph, sv].map(d => d.halo), {opacity: 0, duration: .4}, at(4));
+  tl.to([sw, rt], {opacity: 1, duration: .5}, at(4) + .3);
+  [w1, w2, w3, w4].forEach((w, i) => K.drawIn(tl, w, at(4) + .6 + i * .2, .5));
+  const tN = say(S, tl, 800, 150, 'Network devices: switches and routers', at(5) + .1, 50, '#B9A8FF');
+  const nn = [K.tag(L, 620, 690, 'switch', {size: 24, stroke: '#B9A8FF'}), K.tag(L, 980, 690, 'router', {size: 24, stroke: '#B9A8FF'})];
+  K.show(tl, nn, at(5) + .6);
+  /* s6–s7: a file goes through the switch, unopened, fast */
+  unsay(tl, tN, at(6));
+  const file = K.packet(L, {label: 'file', s: 1});
+  K.send(S, tl, [w1, w2, w4], at(6) + .6, {dur: 4.5, item: file});
+  const eye = K.tag(L, 620, 470, 'does not open it', {stroke: C.mute, size: 26}); K.show(tl, eye, at(6) + 2); K.hide(tl, eye, at(7) + 1.2);
+  for (let i = 0; i < 6; i++) K.send(S, tl, [w1, w2, w4], at(7) + .4 + i * .3, {dur: 1.6, sound: false, light: false, color: '#FFD58A'});
+  /* s8: letters and mail sorting */
+  K.out(tl, [...hn, ...nn], at(8));
+  const mail = [[lp, 'sends letters'], [sv, 'receives letters'], [sw, 'sorting office'], [rt, 'mail truck']].map(([d, s], i) => { const t = K.tag(L, d.X, d.Y + 62, s, {size: 24, stroke: i < 2 ? C.sig : '#B9A8FF'}); K.show(tl, t, at(8) + .5 + i * 1.3); return t });
+  /* s9: sort each device into two bins */
+  K.out(tl, mail, at(9));
+  const binA = K.tag(L, 470, 220, 'Host', {stroke: C.sig, size: 40}), binB = K.tag(L, 1130, 220, 'Moves things for hosts', {stroke: '#B9A8FF', size: 34});
+  K.show(tl, [binA, binB], at(9) + .3);
+  [[lp, 380], [ph, 470], [sv, 560]].forEach(([d, x], i) => tl.to(d, {x, y: 420, scale: .5, duration: .7, ease: 'power3.inOut'}, at(9) + 1.2 + i * .3));
+  [[sw, 1020], [rt, 1240]].forEach(([d, x], i) => tl.to(d, {x, y: 420, scale: .55, duration: .7, ease: 'power3.inOut'}, at(9) + 2.4 + i * .3));
+  K.hide(tl, [w1, w2, w3, w4].map(w => w.g), at(9) + 1);
+  /* s10: open these up later */
+  K.out(tl, [binA, lp, ph, sv], at(10));
+  tl.to([sw, rt], {y: 600, scale: 1.1, duration: .9, ease: 'power3.inOut'}, at(10) + .4);
+  tl.to(sw, {x: 560, duration: .9, ease: 'power3.inOut'}, at(10) + .4); tl.to(rt, {x: 1040, duration: .9, ease: 'power3.inOut'}, at(10) + .4);
+  K.hide(tl, binB, at(10) + .4);
+  const tl8 = say(S, tl, 800, 170, 'Opened up later in the course', at(10) + 1.4, 48);
+  K.blink(tl, sw, at(10) + 2, 4); K.blink(tl, rt, at(10) + 2.4, 4);
+};
+
+/* 4 · Links: cables and air */
+SCENES5['e01-4'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  /* s0–s2: an Ethernet cable, then inside it */
+  const t0 = say(S, tl, 800, 150, 'Links', at(0), 70);
+  unsay(tl, t0, at(1) + .2);
+  const plug = el('g', {opacity: 0}, L); gsap.set(plug, {x: 330, y: 470});
+  el('rect', {x: 0, y: -60, width: 160, height: 120, rx: 14, fill: '#DDE3FF', opacity: .85}, plug);
+  for (let i = 0; i < 8; i++) el('rect', {x: 14 + i * 17, y: -52, width: 10, height: 30, rx: 2, fill: 'url(#g-gold)'}, plug);
+  el('path', {d: 'M60,60 L60,86 L110,86 L110,60', fill: '#C9D1FF'}, plug);
+  const cable = el('path', {d: 'M490,470 C700,470 760,470 1300,470', stroke: '#2E8DA3', 'stroke-width': 70, fill: 'none', 'stroke-linecap': 'round'}, L);
+  gsap.set(cable, {drawSVG: '0% 0%'});
+  tl.to(plug, {opacity: 1, duration: .4}, at(1) + .2); tl.fromTo(plug, {x: 160}, {x: 330, duration: .7, ease: 'back.out(1.4)'}, at(1) + .2);
+  tl.to(cable, {drawSVG: '0% 100%', duration: 1.2, ease: 'power2.inOut'}, at(1) + .6);
+  const nE = K.tag(L, 800, 600, 'Ethernet cable', {size: 30}); K.show(tl, nE, at(1) + 1.6);
+  const cols = ['#FF9A3D', '#FFF', '#46E3D4', '#FFF', '#7B8CFF', '#FFF', '#8B5A2B', '#FFF'];
+  const wires = cols.map((c, i) => { const p = el('path', {d: `M560,${430 + i * 11} H1260`, stroke: c, 'stroke-width': 7, opacity: 0}, L); return p });
+  tl.to(cable, {opacity: .25, duration: .6}, at(2) + .2); tl.to(wires, {opacity: .9, duration: .4, stagger: .06}, at(2) + .4);
+  const nC = K.tag(L, 800, 340, 'copper wires: changes in electricity', {size: 28, stroke: C.amber}); K.show(tl, nC, at(2) + 1);
+  const sq = el('path', {d: 'M560,560 ' + Array.from({length: 14}, (_, i) => `H${610 + i * 50} V${i % 2 ? 560 : 520}`).join(' '), fill: 'none', stroke: C.amber, 'stroke-width': 6, opacity: 0}, L);
+  tl.set(sq, {opacity: 1}, at(2) + 1.6); tl.fromTo(sq, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 2, ease: 'none'}, at(2) + 1.6);
+  /* s3: fiber, light bouncing in glass */
+  K.out(tl, [plug, cable, nE, nC, sq, ...wires], at(3));
+  const glass = el('rect', {x: 260, y: 400, width: 1080, height: 140, rx: 70, fill: '#1A2A5E', stroke: '#9FD8FF', 'stroke-width': 4, opacity: 0}, L);
+  const zz = 'M300,470 ' + Array.from({length: 12}, (_, i) => `L${360 + i * 82},${i % 2 ? 420 : 520}`).join(' ') + ' L1320,470';
+  const beam = el('path', {d: zz, fill: 'none', stroke: '#FFE29A', 'stroke-width': 6, opacity: 0}, L);
+  tl.to(glass, {opacity: 1, duration: .5}, at(3) + .3); tl.set(beam, {opacity: 1}, at(3) + 1); tl.fromTo(beam, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.6, ease: 'none'}, at(3) + 1);
+  for (let i = 0; i < 5; i++) { const p = el('circle', {r: 12, fill: '#FFF6D0', opacity: 0}, L); tl.set(p, {opacity: 1}, at(3) + 2.6 + i * .5); tl.to(p, {duration: 1.2, ease: 'none', motionPath: {path: zz}}, at(3) + 2.6 + i * .5); tl.set(p, {opacity: 0}, at(3) + 3.8 + i * .5) }
+  const nF = K.tag(L, 800, 640, 'fiber: pulses of light through glass', {size: 28, stroke: '#FFE29A'}); K.show(tl, nF, at(3) + 1.4);
+  /* s4–s6: air, the access point, inside the home box */
+  K.out(tl, [glass, beam, nF], at(4));
+  const ap = K.dev(L, 'ap', 520, 560, 1.1), ph = K.dev(L, 'phone', 1150, 640, .9);
+  const sine = el('path', {d: 'M620,470 ' + Array.from({length: 24}, (_, i) => `Q${640 + i * 20},${i % 2 ? 440 : 500} ${660 + i * 20},470`).join(' '), fill: 'none', stroke: C.sig, 'stroke-width': 5, opacity: 0}, L);
+  K.pop(tl, [ap, ph], at(4) + .2, {S});
+  tl.set(sine, {opacity: 1}, at(4) + .8); tl.fromTo(sine, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.4, ease: 'none'}, at(4) + .8);
+  const nA = K.tag(L, 800, 300, 'radio waves through the air', {size: 28}); K.show(tl, nA, at(4) + 1);
+  ap.arcs.forEach((a, i) => tl.fromTo(a, {opacity: .2}, {opacity: 1, duration: .3, yoyo: true, repeat: 5}, at(5) + i * .15));
+  const nAP = K.tag(L, 520, 650, 'access point', {size: 28, stroke: C.amber}); K.show(tl, nAP, at(5) + .8);
+  K.hide(tl, [nA, sine], at(6));
+  const hub = K.dev(L, 'hub', 520, 600, 1); tl.set(hub, {opacity: 0}, 0);
+  tl.to(ap, {scale: .5, y: 470, duration: .7, ease: 'power3.in'}, at(6) + .4); tl.to(ap, {opacity: 0, duration: .2}, at(6) + 1);
+  tl.to(hub, {opacity: 1, duration: .3}, at(6) + .9); K.nudge(tl, hub, at(6) + 1.1); PQA.cue(S, at(6) + 1.1, 'thud');
+  tl.to(nAP, {y: 690, duration: .4}, at(6) + 1);
+  /* s7–s8: same message over cable and over air */
+  K.out(tl, [hub, ph, nAP], at(7));
+  const a1 = K.dev(L, 'laptop', 300, 420, .7), b1 = K.dev(L, 'laptop', 1300, 420, .7), a2 = K.dev(L, 'laptop', 300, 780, .7), b2 = K.dev(L, 'laptop', 1300, 780, .7);
+  const cw = K.wire(L, a1, b1, 'eth', 0), aw = K.wire(L, a2, b2, 'air', 0);
+  K.pop(tl, [a1, b1, a2, b2], at(7) + .2, {S, stagger: .1}); K.drawIn(tl, cw, at(7) + .6); K.drawIn(tl, aw, at(7) + .6);
+  const say7 = say(S, tl, 800, 600, 'How it travels changes...', at(7) + 1.4, 40, C.mute);
+  K.send(S, tl, cw, at(8) + .2, {dur: 1.8, item: K.packet(L, {label: 'Hi', s: 1})});
+  K.send(S, tl, aw, at(8) + .2, {dur: 1.8, item: K.packet(L, {label: 'Hi', s: 1}), sound: false});
+  const r1 = K.tag(L, 1300, 270, 'Hi', {size: 40, stroke: C.amber}), r2 = K.tag(L, 1300, 630, 'Hi', {size: 40, stroke: C.amber});
+  K.pop(tl, [r1, r2], at(8) + 2.1, {S, sound: 'ding'});
+  unsay(tl, say7, at(8) + 2.6); const say8 = say(S, tl, 800, 600, '...what it means does not', at(8) + 2.8, 40, C.amber);
+  /* s9–s10: two ideas, kept apart; their name is layers */
+  K.out(tl, [a1, b1, a2, b2, cw.g, aw.g, r1, r2], at(9)); unsay(tl, say8, at(9));
+  const top = K.tag(L, 800, 380, 'what it means', {size: 40, stroke: C.amber}), bot = K.tag(L, 800, 560, 'how it travels', {size: 40, stroke: C.sig});
+  const line = el('path', {d: 'M420,470 H1180', stroke: C.mute, 'stroke-width': 4, 'stroke-dasharray': '10 10', opacity: 0}, L);
+  K.show(tl, [top, bot], at(9) + .5); tl.set(line, {opacity: 1}, at(9) + 1.2); tl.fromTo(line, {drawSVG: '50% 50%'}, {drawSVG: '0% 100%', duration: .8}, at(9) + 1.2);
+  tl.to(top, {y: 330, duration: .6}, at(9) + 1.2); tl.to(bot, {y: 610, duration: .6}, at(9) + 1.2);
+  const slabs = [0, 1, 2, 3].map(i => { const r = el('path', {d: `M640,${640 - i * 60} L800,${590 - i * 60} L960,${640 - i * 60} L800,${690 - i * 60} Z`, fill: ['#46E3D4', '#7B8CFF', '#B9A8FF', '#FFB648'][i], opacity: 0}, L); return r });
+  K.out(tl, [top, bot, line], at(10));
+  slabs.forEach((s, i) => { tl.fromTo(s, {opacity: 0, y: -60}, {opacity: .9, y: 0, duration: .4, ease: 'bounce.out'}, at(10) + .3 + i * .25); PQA.cue(S, at(10) + .5 + i * .25, 'thud') });
+  say(S, tl, 800, 230, 'Layers', at(10) + 1, 70);
+};
+
+/* 5 · Wired or wireless? */
+SCENES5['e01-5'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const vs = say(S, tl, 800, 140, 'Cable or Wi-Fi?', at(0), 62);
+  const cab = K.wire(L, [180, 300], [620, 300], 'eth', 0), wf = ART.wifiArcs(L, 1180, 340, .9);
+  K.drawIn(tl, cab, at(0) + .4); wf.arcs.forEach((a, i) => tl.to(a, {opacity: 1, duration: .3}, at(0) + .6 + i * .15));
+  const div = el('path', {d: 'M800,240 V860', stroke: '#3B3F8F', 'stroke-width': 4, opacity: 0}, L); K.show(tl, div, at(0) + .5);
+  /* s1: cable wins on speed, stability, privacy */
+  unsay(tl, vs, at(1));
+  const bars = ['faster', 'stable', 'private'].map((s, i) => { const g = el('g', {}, L); const y = 420 + i * 80; K.text(g, 200, y + 12, s, {size: 30, color: C.mute, anchor: 'start'}); const b = el('rect', {x: 360, y: y - 18, width: 300, height: 34, rx: 17, fill: C.sig}, g); gsap.set(b, {scaleX: 0, transformOrigin: '0% 50%'}); g.b = b; tl.fromTo(g, {opacity: 0}, {opacity: 1, duration: .3}, at(1) + .5 + i * 1.2); tl.to(b, {scaleX: 1, duration: .8, ease: 'power3.out'}, at(1) + .6 + i * 1.2); return g });
+  /* s2: who uses wires */
+  const wd = [['server', 260, 820, .45], ['desktop', 450, 820, .55], ['switch', 640, 800, .5]].map(([k, x, y, s]) => K.dev(L, k, x, y, s));
+  K.pop(tl, wd, at(2) + .5, {S, stagger: .4});
+  /* s3–s4: wireless wins on freedom */
+  const ap = K.dev(L, 'ap', 1180, 520, .8); K.pop(tl, ap, at(3));
+  const roam = K.dev(L, 'phone', 1000, 760, .6); K.pop(tl, roam, at(3) + .4);
+  tl.to(roam, {duration: 4.4, ease: 'sine.inOut', motionPath: {path: 'M1000,760 C1100,640 1300,660 1400,760 C1460,820 1300,860 1200,800', curviness: 1}}, at(3) + .8);
+  const ft = K.tag(L, 1200, 420, 'freedom to move', {size: 30}); K.show(tl, ft, at(3) + 1);
+  const wl = [['laptop', 960, 870, .45], ['console', 1440, 870, .45]].map(([k, x, y, s]) => K.dev(L, k, x, y, s));
+  K.pop(tl, wl, at(4) + .4, {S});
+  /* s5: everyone shares the same slice of air */
+  K.out(tl, [...bars, ...wd, cab.g, wf, div, ft, roam, ...wl], at(5));
+  tl.to(ap, {x: 800, y: 470, scale: 1, duration: .8, ease: 'power3.inOut'}, at(5) + .2);
+  const pie = el('g', {}, L); gsap.set(pie, {x: 800, y: 690});
+  const base = el('circle', {r: 120, fill: '#1B2160', stroke: C.sig, 'stroke-width': 4, opacity: 0}, pie);
+  const slices = [1, 2, 4, 8].map(n => { const g = el('g', {opacity: 0}, pie); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; el('line', {x1: 0, y1: 0, x2: Math.sin(a) * 120, y2: -Math.cos(a) * 120, stroke: C.sig, 'stroke-width': 4}, g) } el('path', {d: `M0,0 L0,-120 A120,120 0 ${n === 1 ? 1 : 0} 1 ${Math.sin(2 * Math.PI / n - (n === 1 ? .001 : 0)) * 120},${-Math.cos(2 * Math.PI / n - (n === 1 ? .001 : 0)) * 120} Z`, fill: C.amber, opacity: .85}, g); return g });
+  tl.to(base, {opacity: 1, duration: .4}, at(5) + 1);
+  const crowd = [];
+  [1, 2, 4, 8].forEach((n, j) => { const t = at(5) + 1.4 + j * 1.8; tl.to(slices, {opacity: 0, duration: .1}, t); tl.to(slices[j], {opacity: 1, duration: .2}, t + .1); PQA.cue(S, t, 'pop');
+    for (let k = crowd.length; k < n; k++) { const a = k / 8 * Math.PI * 2 + .3; const d = K.dev(L, k % 2 ? 'laptop' : 'phone', 800 + Math.cos(a) * 470, 560 + Math.sin(a) * 260, .4); crowd.push(d); K.pop(tl, d, t) } });
+  const share = K.tag(L, 800, 140, 'more devices, smaller share each', {size: 32}); K.show(tl, share, at(5) + 2);
+  /* s6: walls weaken it */
+  K.out(tl, [...crowd, pie, share], at(6));
+  tl.to(ap, {x: 360, duration: .7}, at(6) + .2);
+  const wall = el('g', {opacity: 0}, L); el('rect', {x: 760, y: 300, width: 60, height: 420, rx: 6, fill: '#5A4E8E'}, wall);
+  for (let r = 1; r < 7; r++) el('line', {x1: 760, x2: 820, y1: 300 + r * 60, y2: 300 + r * 60, stroke: '#3B2F6E', 'stroke-width': 4}, wall);
+  const far = K.dev(L, 'phone', 1200, 640, .8);
+  K.show(tl, wall, at(6) + .4); K.pop(tl, far, at(6) + .6);
+  const sig = [1, 2, 3, 4, 5].map(i => el('circle', {cx: 360, cy: 470, r: i * 90, fill: 'none', stroke: C.sig, 'stroke-width': 6, opacity: 0}, L));
+  sig.forEach((c, i) => tl.fromTo(c, {opacity: 0}, {opacity: i < 4 ? .9 : .15, duration: .4, yoyo: true, repeat: 1}, at(6) + 1 + i * .2));
+  const bars2 = [0, 1, 2].map(i => el('rect', {x: 1250 + i * 22, y: 470 - i * 20, width: 14, height: 20 + i * 20, rx: 3, fill: i ? '#3B3F8F' : C.red, opacity: 0}, L));
+  K.show(tl, bars2, at(6) + 2);
+  /* s7: both: wires for the backbone, wireless at the edges */
+  K.out(tl, [wall, far, ...sig, ...bars2, ap], at(7));
+  const rt = K.dev(L, 'router', 800, 330, .7), core = K.dev(L, 'switch', 800, 520, .8), sv = K.dev(L, 'server', 800, 830, .5);
+  const aps = [K.dev(L, 'ap', 380, 560, .6), K.dev(L, 'ap', 1220, 560, .6)];
+  const bw = [K.wire(L, rt, core, 'eth'), K.wire(L, core, sv, 'eth'), K.wire(L, core, aps[0], 'eth', 40), K.wire(L, core, aps[1], 'eth', 40)];
+  bw.forEach(w => { L.insertBefore(w.g, L.firstChild); w.base.setAttribute('stroke-width', 18) });
+  K.pop(tl, [rt, core, sv], at(7) + .2, {S}); bw.forEach((w, i) => K.drawIn(tl, w, at(7) + .6 + i * .2));
+  const bbT = K.tag(L, 1100, 400, 'wired backbone', {size: 28}); K.show(tl, bbT, at(7) + 1.4);
+  K.pop(tl, aps, at(7) + 3, {S});
+  const edge = [[220, 760], [380, 800], [1220, 800], [1400, 750]].map(([x, y], i) => K.dev(L, i % 2 ? 'laptop' : 'phone', x, y, .45));
+  K.pop(tl, edge, at(7) + 4, {S, stagger: .2});
+  const edT = K.tag(L, 300, 400, 'wireless at the edges', {size: 28}); K.show(tl, edT, at(7) + 4.4);
+  /* s8 */
+  const later = say(S, tl, 800, 150, 'Wi-Fi gets its own unit later', at(8) + .2, 46);
+};
+
+/* 6 · Protocols */
+SCENES5['e01-6'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const bk = K.dev(L, 'book', 800, 560, 1.2); K.pop(tl, bk, at(0) + .2, {S});
+  const tP = say(S, tl, 800, 180, 'Protocols', at(0) + .6, 90, '#B9A8FF');
+  /* s1: four kinds of rule */
+  unsay(tl, tP, at(1) + 1);
+  tl.to(bk, {y: 420, scale: .7, duration: .8, ease: 'power3.inOut'}, at(1));
+  const cards = ['what to send', 'in what order', 'in what format', 'what if it goes wrong'].map((s, i) => K.tag(L, 800, 0, s, {size: 30, stroke: ['#46E3D4', '#FFB648', '#7B8CFF', '#FF5D73'][i]}));
+  cards.forEach((c, i) => tl.fromTo(c, {opacity: 0, x: 800, y: 420, scale: .3}, {opacity: 1, x: [400, 1200, 400, 1200][i], y: [560, 560, 700, 700][i], scale: 1, duration: .6, ease: 'back.out(1.6)'}, at(1) + 1.5 + i * 1.7));
+  /* s2–s4: a phone call has a protocol */
+  K.out(tl, [bk, ...cards], at(2));
+  const a = K.dev(L, 'phone', 360, 700, 1), b = K.dev(L, 'phone', 1240, 700, 1);
+  K.pop(tl, [a, b], at(2) + .3, {S});
+  const tD = say(S, tl, 800, 170, 'You already follow protocols', at(2) + .4, 48);
+  unsay(tl, tD, at(3));
+  const bub = (x, y, s, c, t) => { const g = K.tag(L, x, y, s, {size: 34, stroke: c}); tl.fromTo(g, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)'}, t); PQA.cue(S, t, 'pop'); return g };
+  const h1 = bub(470, 360, 'Hello?', C.sig, at(3) + .5), h2 = bub(1130, 420, 'Hello!', C.amber, at(3) + 1.8), h3 = bub(470, 480, '...then the talk', C.mute, at(3) + 3.2);
+  K.out(tl, [h1, h2, h3], at(4));
+  const g1 = bub(470, 380, 'Bye!', C.sig, at(4) + .3), g2 = bub(1130, 440, 'Bye!', C.amber, at(4) + 1.4);
+  /* s5–s6: computers, with stricter rules: a web request */
+  K.out(tl, [g1, g2, a, b], at(5));
+  const lp = K.dev(L, 'laptop', 340, 700, .9), sv = K.dev(L, 'server', 1260, 740, .7), w = K.wire(L, lp, sv, 'eth', -60);
+  L.insertBefore(w.g, L.firstChild);
+  K.pop(tl, [lp, sv], at(5) + .3, {S}); K.drawIn(tl, w, at(5) + .7);
+  const tS = say(S, tl, 800, 170, 'Computers: far stricter rules', at(5) + .4, 48); unsay(tl, tS, at(6));
+  const http = K.tag(L, 800, 300, 'HTTP', {size: 46, stroke: '#B9A8FF'}); K.show(tl, http, at(6) + 3.6);
+  K.send(S, tl, w, at(6) + .8, {dur: 1.6, item: K.packet(L, {label: 'GET', s: 1.2})});
+  K.send(S, tl, w, at(6) + 3.8, {dur: 1.6, reverse: true, item: K.packet(L, {label: 'page', s: 1.2, color: C.sig})});
+  tl.to(lp.screen, {opacity: 1, duration: .3}, at(6) + 5.4);
+  /* s7: many protocols, many jobs */
+  K.out(tl, [lp, sv, w.g], at(7));
+  tl.to(http, {x: 800, y: 470, duration: .6}, at(7));
+  const P = [['DNS', 'finds addresses'], ['SMTP', 'sends mail'], ['NTP', 'keeps time'], ['TLS', 'encrypts'], ['DHCP', 'hands out addresses'], ['ARP', 'finds neighbours']];
+  const ptags = P.map(([n], i) => { const a2 = i / 6 * Math.PI * 2 - Math.PI / 2; return K.tag(L, 800 + Math.cos(a2) * 470, 470 + Math.sin(a2) * 270, n, {size: 36, stroke: ['#46E3D4', '#FFB648', '#7B8CFF', '#FF5D73', '#46E3D4', '#FFB648'][i]}) });
+  const pjobs = P.map(([, j], i) => { const a2 = i / 6 * Math.PI * 2 - Math.PI / 2; return K.text(L, 800 + Math.cos(a2) * 470, 470 + Math.sin(a2) * 270 + 62, j, {size: 24, color: C.mute, op: 0}) });
+  ptags.forEach((p, i) => { tl.fromTo(p, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(7) + .4 + i * .8); K.show(tl, pjobs[i], at(7) + .7 + i * .8); PQA.cue(S, at(7) + .4 + i * .8, 'pop') });
+  /* s8: they fit together */
+  K.hide(tl, pjobs, at(8));
+  const stack = [http, ...ptags];
+  stack.forEach((p, i) => tl.to(p, {x: 800 + (i % 2 ? 150 : -150) * (i ? 1 : 0), y: 760 - Math.floor((i + 1) / 2) * 105, duration: .8, ease: 'power3.inOut'}, at(8) + .3 + i * .12));
+  const tF = say(S, tl, 800, 140, 'Learning networking = learning the protocols', at(8) + 1.2, 44);
+  /* s9: one at a time, each with its problem */
+  unsay(tl, tF, at(9));
+  tl.to(stack.slice(1), {opacity: .2, duration: .5}, at(9) + .4);
+  tl.to(ptags[0], {opacity: 1, scale: 1.25, duration: .5, ease: 'back.out(2)'}, at(9) + 1.2);
+  const prob = K.tag(L, 800, 170, 'problem: names, but no numbers', {size: 30, stroke: C.red}); K.show(tl, prob, at(9) + 2);
+};
+
+/* 7 · Checkpoint one */
+SCENES5['e01-7'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const icons = [K.dev(L, 'laptop', 380, 560, .7), K.dev(L, 'book', 1220, 560, .7)];
+  const w = K.wire(L, icons[0], icons[1], 'eth', -50); L.insertBefore(w.g, L.firstChild);
+  K.pop(tl, icons, at(0) + .2, {S}); K.drawIn(tl, w, at(0) + .5);
+  tl.to([...icons, w.g], {opacity: .25, duration: 1}, at(1));
+  const q = K.text(L, 800, 560, '?', {size: 280, color: C.amber, op: 0});
+  tl.fromTo(q, {opacity: 0, scale: .3, transformOrigin: '50% 70%'}, {opacity: 1, scale: 1, duration: .7, ease: 'elastic.out(1,.5)'}, at(1) + .2); PQA.cue(S, at(1) + .2, 'pop');
+  const m = say(S, tl, 800, 170, 'From memory', at(2) + .3, 60);
+  tl.to(q, {rotation: 8, transformOrigin: '50% 90%', duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut'}, at(2) + 1.2);
+};
+})();
+
+/* Episode 1, parts 8–16 */
+(() => {
+const K = KIT, C = K.C, {el} = PQA;
+const cam = (S, tl, t, o) => PQA.camTo(S, tl, t, o);
+const say = (S, tl, x, y, s, t, size, color) => { const g = K.say(S, x, y, s, size, color); PQA.titleIn(tl, g, t); return g };
+const unsay = (tl, g, t) => PQA.titleOut(tl, g, t);
+const photo = (parent, x, y, w, h) => { const g = el('g', {opacity: 0}, parent); gsap.set(g, {x, y}); el('rect', {x: -w / 2, y: -h / 2, width: w, height: h, rx: 10, fill: '#7B8CFF'}, g); el('path', {d: `M${-w / 2},${h / 2} L${-w / 6},${-h / 8} L${w / 12},${h / 5} L${w / 4},0 L${w / 2},${h / 2} Z`, fill: '#3159D6'}, g); el('circle', {cx: w / 4, cy: -h / 4, r: h / 9, fill: C.amber}, g); return g };
+
+/* 8 · Messages travel in pieces */
+SCENES5['e01-8'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const A = K.dev(L, 'laptop', 200, 640, .9), B = K.dev(L, 'laptop', 1400, 640, .9);
+  const r = [K.dev(L, 'router', 600, 420, .6), K.dev(L, 'router', 1000, 420, .6), K.dev(L, 'router', 600, 840, .6), K.dev(L, 'router', 1000, 840, .6)];
+  const up = [K.wire(L, A, r[0], 'eth', -30), K.wire(L, r[0], r[1], 'eth', 0), K.wire(L, r[1], B, 'eth', -30)];
+  const dn = [K.wire(L, A, r[2], 'eth', 30), K.wire(L, r[2], r[3], 'eth', 0), K.wire(L, r[3], B, 'eth', 30)];
+  const direct = K.wire(L, A, B, 'eth', 0);
+  [...up, ...dn, direct].forEach(w => L.insertBefore(w.g, L.firstChild)); tl.set([...up, ...dn].map(w => w.g), {opacity: 0}, 0);
+  const t0 = say(S, tl, 800, 160, 'Messages travel in pieces', at(0) + .2, 58);
+  K.pop(tl, [A, B], at(0) + .4, {S}); K.drawIn(tl, direct, at(0) + .8);
+  /* s1: not one big lump */
+  unsay(tl, t0, at(1));
+  const ph = photo(L, 200, 440, 220, 150); K.show(tl, ph, at(1) + .2);
+  tl.to(ph, {x: 520, y: 560, scale: .9, duration: 1.4, ease: 'power1.in'}, at(1) + .8);
+  const no = K.brk(L, 520, 560); tl.fromTo(no, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(1) + 2.2); PQA.cue(S, at(1) + 2.2, 'thud');
+  /* s2: chopped into packets */
+  K.hide(tl, no, at(2));
+  tl.to(ph, {x: 200, y: 440, scale: 1, duration: .6}, at(2));
+  const tiles = []; for (let i = 0; i < 24; i++) { const x = 200 - 110 + (i % 6) * 37 + 18, y = 440 - 75 + Math.floor(i / 6) * 37 + 18; const t = el('rect', {x: -16, y: -16, width: 32, height: 32, rx: 6, fill: C.amber, opacity: 0}, L); gsap.set(t, {x, y}); tiles.push(t) }
+  tl.to(tiles, {opacity: 1, duration: .05, stagger: .03}, at(2) + 1); tl.to(ph, {opacity: 0, duration: .3}, at(2) + 1.6);
+  tiles.forEach((t, i) => tl.to(t, {x: 200 + ((i % 6) - 2.5) * 52, y: 440 + (Math.floor(i / 6) - 1.5) * 52, duration: .5, ease: 'back.out(2)'}, at(2) + 2));
+  const cnt = K.tag(L, 200, 260, 'one photo: 1,000+ packets', {size: 28, stroke: C.amber}); K.show(tl, cnt, at(2) + 2.6);
+  /* s3: each travels alone; reassembled in order */
+  K.hide(tl, cnt, at(3));
+  tiles.forEach((t, i) => { const s = at(3) + .2 + i * .12; tl.to(t, {duration: 1.5, ease: 'power1.inOut', motionPath: {path: direct.d}}, s); tl.to(t, {x: 1400 + ((i % 6) - 2.5) * 30, y: 440 + (Math.floor(i / 6) - 1.5) * 30, scale: .9, duration: .4, ease: 'back.out(2)'}, s + 1.5) });
+  const ph2 = photo(L, 1400, 440, 180, 120); tl.to(ph2, {opacity: 1, duration: .4}, at(3) + 4.8); tl.to(tiles, {opacity: 0, duration: .3}, at(3) + 5);
+  PQA.cue(S, at(3) + 4.8, 'ding');
+  /* s4–s5: why? fair sharing on one link */
+  K.hide(tl, [ph2], at(4));
+  const why = say(S, tl, 800, 160, 'Why?', at(4), 70, C.amber); unsay(tl, why, at(5) + 1);
+  const cols = [[C.amber, 'photo'], [C.sig, 'video call'], ['#B9A8FF', 'game']];
+  const leg = cols.map(([c, s], i) => K.tag(L, 560 + i * 240, 300, s, {stroke: c, size: 26}));
+  K.show(tl, leg, at(5) + .5);
+  for (let i = 0; i < 12; i++) K.send(S, tl, direct, at(5) + 1 + i * .55, {dur: 1.6, color: cols[i % 3][0], light: false, sound: i === 0});
+  /* s6: different paths, different order, put back in place */
+  K.hide(tl, leg, at(6));
+  tl.to(direct.g, {opacity: 0, duration: .4}, at(6));
+  K.pop(tl, r, at(6) + .2, {S, stagger: .1}); tl.to([...up, ...dn].map(w => w.g), {opacity: 1, duration: .4}, at(6) + .4);
+  const nums = [1, 2, 3].map(n => K.packet(L, {label: String(n), s: .9}));
+  K.send(S, tl, up, at(6) + 1.4, {dur: 3.0, item: nums[0], keep: true});
+  K.send(S, tl, dn, at(6) + 1.6, {dur: 1.8, item: nums[1], keep: true});
+  K.send(S, tl, dn, at(6) + 2.0, {dur: 1.8, item: nums[2], keep: true, sound: false});
+  nums.forEach((p, i) => tl.to(p, {x: 1330 + i * 70, y: 480, duration: .5, ease: 'back.out(2)'}, at(6) + 4.6 + (i === 0 ? .4 : 0)));
+  tl.to(nums[0], {x: 1330, duration: .4}, at(6) + 5.6); tl.to(nums[1], {x: 1400, duration: .4}, at(6) + 5.6); tl.to(nums[2], {x: 1470, duration: .4}, at(6) + 5.6);
+  /* s7: one lost, only it is resent */
+  K.hide(tl, nums, at(7));
+  const lost = K.packet(L, {label: '7', s: .9, color: C.red});
+  K.send(S, tl, up, at(7) + .3, {dur: 1.4, item: lost, keep: true});
+  tl.to(lost, {y: '+=300', rotation: 80, opacity: 0, duration: .8, ease: 'power2.in'}, at(7) + 1.4);
+  const resend = K.tag(L, 200, 400, 'send just #7 again', {size: 26, stroke: C.amber}); K.show(tl, resend, at(7) + 2.2);
+  K.send(S, tl, dn, at(7) + 3, {dur: 2.4, item: K.packet(L, {label: '7', s: .9})});
+  /* s8: a path breaks, go around */
+  K.hide(tl, resend, at(8));
+  const b = K.brk(L, 800, 395); tl.fromTo(b, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(8) + .3); PQA.cue(S, at(8) + .3, 'thud');
+  tl.to(up.map(w => w.base), {stroke: C.red, opacity: .5, duration: .3}, at(8) + .3);
+  for (let i = 0; i < 4; i++) K.send(S, tl, dn, at(8) + 1 + i * .5, {dur: 2.2, sound: !i, light: !i});
+  /* s9–s10: packet switching, picture a stream of labeled packets */
+  const ps = say(S, tl, 800, 160, 'Packet switching', at(9) + .2, 62, C.amber);
+  for (let i = 0; i < 14; i++) K.send(S, tl, i % 2 ? dn : dn, at(9) + 1.5 + i * .5, {dur: 2.4, sound: false, light: false, item: K.packet(L, {src: 1, dst: 1, s: .7})});
+  unsay(tl, ps, at(10)); say(S, tl, 800, 160, 'Picture small, labeled packets', at(10) + .3, 50);
+};
+
+/* 9 · Every packet needs an address */
+SCENES5['e01-9'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const houses = [260, 600, 940, 1280].map((x, i) => K.dev(L, 'house', x, 700, .7));
+  const nums = houses.map((h, i) => K.tag(L, h.X, 760, `${12 + i * 2} Elm St`, {size: 24, stroke: C.amber}));
+  K.pop(tl, houses, at(0) + .2, {S, stagger: .2}); K.show(tl, nums, at(0) + 1.4);
+  const devs = houses.map((h, i) => K.dev(L, ['phone', 'laptop', 'tv', 'server'][i], h.X, 420, .6));
+  const ips = devs.map((d, i) => K.tag(L, d.X, 470, `10.0.0.${5 + i}`, {size: 24}));
+  K.pop(tl, devs, at(0) + 3.6, {S, stagger: .15}); K.show(tl, ips, at(0) + 4.6);
+  /* s1–s2: an IP address, four numbers with dots */
+  K.out(tl, [...houses, ...nums, ...devs, ...ips], at(1));
+  const t1 = say(S, tl, 800, 170, 'IP address', at(1) + .3, 70, C.sig);
+  const sub = K.text(L, 800, 250, 'internet protocol address', {size: 32, color: C.mute, op: 0}); K.show(tl, sub, at(1) + 1);
+  const parts = ['10', '.', '0', '.', '0', '.', '5'].map((s, i) => K.text(L, 560 + i * 80, 520, s, {size: 110, color: s === '.' ? C.mute : C.white, op: 0}));
+  parts.forEach((p, i) => tl.fromTo(p, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .35, ease: 'back.out(2)'}, at(2) + .3 + i * .12));
+  [0, 2, 4, 6].forEach((i, k) => tl.to(parts[i], {fill: C.amber, duration: .2, yoyo: true, repeat: 1}, at(2) + 2.4 + k * .4));
+  const four = K.tag(L, 800, 650, 'four numbers', {size: 30, stroke: C.amber}); K.show(tl, four, at(2) + 2.6);
+  /* s3: a packet carries two on its label */
+  K.out(tl, [...parts, four, sub], at(3)); unsay(tl, t1, at(3));
+  const P = el('g', {opacity: 0}, L); gsap.set(P, {x: 800, y: 500});
+  el('rect', {x: -260, y: -180, width: 520, height: 360, rx: 40, fill: C.amber}, P); el('rect', {x: -260, y: -180, width: 520, height: 60, rx: 30, fill: '#fff', opacity: .2}, P);
+  el('rect', {x: -220, y: -120, width: 440, height: 170, rx: 14, fill: '#fff'}, P);
+  const fr = K.text(P, -196, -62, 'From  10.0.0.5', {size: 40, color: '#0E6B63', anchor: 'start'}), to = K.text(P, -196, 14, 'To  93.184.216.34', {size: 40, color: '#B0263F', anchor: 'start'});
+  el('rect', {x: -220, y: 70, width: 440, height: 80, rx: 14, fill: '#E8862F'}, P); K.text(P, 0, 122, 'the message inside', {size: 30, color: '#3A1F08'});
+  tl.fromTo(P, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .7, ease: 'back.out(1.6)'}, at(3) + .3); PQA.cue(S, at(3) + .3, 'pop');
+  /* s4: source = who to answer */
+  const hiS = el('rect', {x: -230, y: -110, width: 460, height: 66, rx: 12, fill: 'none', stroke: C.sig, 'stroke-width': 6, opacity: 0}, P);
+  const hiD = el('rect', {x: -230, y: -36, width: 460, height: 66, rx: 12, fill: 'none', stroke: C.red, 'stroke-width': 6, opacity: 0}, P);
+  K.show(tl, hiS, at(4) + .2); const ans = K.tag(L, 800, 170, 'source: who to answer', {size: 34, stroke: C.sig}); K.show(tl, ans, at(4) + .4);
+  /* s5: destination = where to send it next */
+  K.hide(tl, [hiS, ans], at(5)); K.show(tl, hiD, at(5) + .2);
+  const nx = K.tag(L, 800, 170, 'destination: where to send it next', {size: 34, stroke: C.red}); K.show(tl, nx, at(5) + .4);
+  /* s6–s7: the owner keeps it; network devices read only the label */
+  K.hide(tl, [hiD, nx], at(6));
+  tl.to(P, {scale: .35, x: 300, y: 600, duration: .8, ease: 'power3.inOut'}, at(6));
+  const rt = K.dev(L, 'router', 800, 640, .9), me = K.dev(L, 'server', 1300, 700, .7);
+  const w1 = K.wire(L, [400, 600], rt, 'eth', 0), w2 = K.wire(L, rt, me, 'eth', -20); [w1, w2].forEach(w => L.insertBefore(w.g, L.firstChild));
+  K.pop(tl, [rt, me], at(6) + .3, {S}); K.drawIn(tl, w1, at(6) + .5); K.drawIn(tl, w2, at(6) + .7);
+  const meT = K.tag(L, 1300, 760, '93.184.216.34', {size: 24, stroke: C.red}); K.show(tl, meT, at(6) + .9);
+  tl.to(P, {x: 800, y: 470, duration: 1, ease: 'power2.inOut'}, at(7));
+  const scan = el('rect', {x: 680, y: 400, width: 240, height: 6, rx: 3, fill: C.rim, opacity: 0}, L);
+  tl.to(scan, {opacity: 1, duration: .1}, at(7) + 1.1); tl.fromTo(scan, {y: 0}, {y: 40, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut'}, at(7) + 1.1); tl.to(scan, {opacity: 0, duration: .2}, at(7) + 2.7);
+  const only = K.tag(L, 800, 300, 'reads the label, never the inside', {size: 28}); K.show(tl, only, at(7) + 1.3);
+  tl.to(P, {duration: 1.2, ease: 'power2.inOut', motionPath: {path: w2.d}}, at(7) + 3.2);
+  const keep = K.check(L, 1300, 380); K.pop(tl, keep, at(7) + 4.4, {S, sound: 'ding'});
+  /* s8: the MAC address, burned into the network card */
+  K.out(tl, [P, rt, me, meT, w1.g, w2.g, only, keep], at(8));
+  const nic = el('g', {opacity: 0}, L); gsap.set(nic, {x: 800, y: 520});
+  el('rect', {x: -220, y: -120, width: 440, height: 240, rx: 18, fill: '#1E7A4C'}, nic); el('rect', {x: -60, y: -60, width: 120, height: 120, rx: 12, fill: 'url(#g-chip)'}, nic);
+  for (let i = 0; i < 18; i++) el('rect', {x: -200 + i * 22, y: 100, width: 12, height: 28, fill: 'url(#g-gold)'}, nic);
+  tl.fromTo(nic, {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.5)'}, at(8) + .3);
+  const mac = K.tag(L, 800, 300, 'MAC  3C:22:FB:9A:10:07', {size: 34, stroke: '#B9A8FF'}); tl.fromTo(mac, {opacity: 0, y: 520, scale: .4}, {opacity: 1, y: 300, scale: 1, duration: .7, ease: 'back.out(1.6)'}, at(8) + 2.4); PQA.cue(S, at(8) + 2.6, 'zap');
+  const lan = K.tag(L, 800, 760, 'used inside one local network', {size: 28, stroke: C.mute}); K.show(tl, lan, at(8) + 5);
+  /* s9: most problems: an address wrong somewhere */
+  K.out(tl, [nic, mac, lan], at(9));
+  const P2 = K.packet(L, {src: 1, dst: 1, s: 1.6}), dA = K.dev(L, 'laptop', 1250, 640, .9), wq = K.wire(L, [300, 600], dA, 'eth', -40);
+  L.insertBefore(wq.g, L.firstChild);
+  K.pop(tl, dA, at(9) + .2); K.drawIn(tl, wq, at(9) + .3);
+  K.send(S, tl, wq, at(9) + 1, {dur: 1.8, item: P2, keep: true});
+  tl.to(P2, {x: 1050, duration: .3, yoyo: true, repeat: 1}, at(9) + 3);
+  const x9 = K.brk(L, 1250, 430); tl.fromTo(x9, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(9) + 3); PQA.cue(S, at(9) + 3, 'thud');
+  const wr = K.tag(L, 800, 200, 'one wrong address breaks it', {size: 32, stroke: C.red}); K.show(tl, wr, at(9) + 3.4);
+  /* s10: the key picture */
+  K.out(tl, [P2, dA, wq.g, x9, wr], at(10));
+  const P3 = K.packet(L, {src: 1, dst: 1, s: 3.2}); tl.fromTo(P3, {opacity: 0, scale: .3, x: 800, y: 500}, {opacity: 1, scale: 1, duration: .7, ease: 'back.out(1.6)'}, at(10) + .2);
+  const sT = K.tag(L, 560, 690, 'source', {size: 30, stroke: C.sig}), dT = K.tag(L, 1040, 690, 'destination', {size: 30, stroke: C.red});
+  K.show(tl, [sT, dT], at(10) + 1.2);
+};
+
+/* 10 · Names are for people, numbers are for machines */
+SCENES5['e01-10'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const bar = el('g', {opacity: 0}, L); gsap.set(bar, {x: 800, y: 380});
+  el('rect', {x: -380, y: -50, width: 760, height: 100, rx: 50, fill: '#EEF2FF'}, bar); el('circle', {cx: -320, cy: 0, r: 18, fill: 'none', stroke: '#7B8CFF', 'stroke-width': 5}, bar);
+  const typed = K.text(bar, -280, 14, '', {size: 40, color: '#1A1F4E', anchor: 'start'});
+  tl.to(bar, {opacity: 1, duration: .4}, at(0) + .2);
+  const NAME = 'example.com';
+  S.ambient.push(t => { const n = Math.max(0, Math.min(NAME.length, Math.floor((t - at(0) - .8) / .12))); typed.textContent = NAME.slice(0, n) });
+  const q = K.tag(L, 800, 560, 'so why not type the number?', {size: 30, stroke: C.amber}); K.show(tl, q, at(0) + 3);
+  /* s1: people names, machines numbers */
+  K.hide(tl, q, at(1)); tl.to(bar, {y: 300, scale: .7, duration: .6}, at(1));
+  const nm = K.tag(L, 480, 560, 'example.com', {size: 40, stroke: C.amber}), nu = K.tag(L, 1120, 560, '93.184.216.34', {size: 40, stroke: C.sig});
+  const pe = K.text(L, 480, 660, 'people remember names', {size: 28, color: C.mute, op: 0}), ma = K.text(L, 1120, 660, 'machines need numbers', {size: 28, color: C.mute, op: 0});
+  K.show(tl, [nm, pe], at(1) + .4); K.show(tl, [nu, ma], at(1) + 2);
+  /* s2: a shared directory, like contacts */
+  K.out(tl, [nm, nu, pe, ma, bar], at(2));
+  const dir = el('g', {opacity: 0}, L); gsap.set(dir, {x: 800, y: 500});
+  el('rect', {x: -330, y: -230, width: 660, height: 460, rx: 30, fill: '#151A4A', stroke: '#3B3F8F', 'stroke-width': 4}, dir);
+  const rows = [['example.com', '93.184.216.34'], ['school.edu', '128.30.2.36'], ['news.site', '151.101.1.69'], ['mail.app', '142.250.4.17']];
+  const rowEls = rows.map(([a, b], i) => { const g = el('g', {opacity: 0}, dir); K.text(g, -290, -140 + i * 100, a, {size: 34, color: C.amber, anchor: 'start'}); K.text(g, 290, -140 + i * 100, b, {size: 34, color: C.sig, anchor: 'end'}); el('path', {d: `M-40,${-152 + i * 100} h40`, stroke: C.mute, 'stroke-width': 4}, g); return g });
+  tl.fromTo(dir, {opacity: 0, scale: .8}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.5)'}, at(2) + .3);
+  rowEls.forEach((r, i) => K.show(tl, r, at(2) + 1 + i * .5));
+  const ct = K.tag(L, 800, 170, 'like contacts: name to number', {size: 32}); K.show(tl, ct, at(2) + 4);
+  /* s3–s5: ask the directory first, then talk to the number */
+  K.out(tl, [dir, ct], at(3));
+  const lp = K.dev(L, 'laptop', 300, 700, .9), dns = K.dev(L, 'book', 1000, 420, .7), web = K.dev(L, 'server', 1300, 780, .7);
+  const wD = K.wire(L, lp, dns, 'eth', -40), wW = K.wire(L, lp, web, 'eth', 40); [wD, wW].forEach(w => L.insertBefore(w.g, L.firstChild));
+  K.pop(tl, [lp, dns], at(3) + .2, {S}); K.drawIn(tl, wD, at(3) + .5);
+  const dirN = K.name(L, 1000, 480, 'the directory'); K.show(tl, dirN, at(3) + .6);
+  K.send(S, tl, wD, at(3) + 1.4, {dur: 1.4, item: K.tag(L, 0, 0, 'example.com?', {size: 26, stroke: C.amber})});
+  K.send(S, tl, wD, at(4) + .2, {dur: 1.4, reverse: true, item: K.tag(L, 0, 0, '93.184.216.34', {size: 26, stroke: C.sig})});
+  K.pop(tl, web, at(5)); K.drawIn(tl, wW, at(5) + .3);
+  K.send(S, tl, wW, at(5) + .9, {dur: 1.6, item: K.packet(L, {label: 'GET', s: 1})});
+  /* s6: its name is DNS */
+  const dT = say(S, tl, 800, 170, 'DNS', at(6) + .3, 90, C.amber);
+  const dS = K.text(L, 800, 250, 'the Domain Name System', {size: 32, color: C.mute, op: 0}); K.show(tl, dS, at(6) + 1.2);
+  /* s7: the order */
+  unsay(tl, dT, at(7)); K.out(tl, [lp, dns, web, wD.g, wW.g, dirN, dS], at(7));
+  const steps = ['name', 'number', 'conversation'].map((s, i) => K.tag(L, [250, 640, 1180][i], 500, `${i + 1}. ${s}`, {size: 40, stroke: [C.amber, C.sig, '#B9A8FF'][i]}));
+  const ar = [[380, 490], [800, 950]].map(([a, b]) => el('path', {d: `M${a},486 H${b}`, stroke: C.mute, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0}, L));
+  steps.forEach((s, i) => { tl.fromTo(s, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(7) + .4 + i * 1.3); PQA.cue(S, at(7) + .4 + i * 1.3, 'pop'); if (i) { tl.set(ar[i - 1], {opacity: 1}, at(7) + i * 1.3); tl.fromTo(ar[i - 1], {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: .4}, at(7) + i * 1.3) } });
+};
+
+/* 11 · A tour of your home network */
+SCENES5['e01-11'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const hub = K.dev(L, 'hub', 800, 560, 1.4);
+  const t0 = say(S, tl, 800, 170, 'A tour of your home network', at(0) + .2, 54);
+  K.pop(tl, hub, at(0) + .3, {S});
+  /* s1: several devices in one case, exploded */
+  unsay(tl, t0, at(1));
+  const ap = K.dev(L, 'ap', 800, 330, .9), sw = K.dev(L, 'switch', 800, 520, 1), rt = K.dev(L, 'router', 800, 760, 1);
+  tl.set([ap, sw, rt], {opacity: 0}, 0);
+  tl.to(hub, {opacity: 0, scale: 1.6, duration: .5}, at(1) + 2);
+  [ap, sw, rt].forEach((d, i) => tl.fromTo(d, {opacity: 0, y: 560}, {opacity: 1, y: [330, 520, 760][i], duration: .8, ease: 'back.out(1.4)'}, at(1) + 2.2));
+  PQA.cue(S, at(1) + 2.2, 'whoosh');
+  const lab = [[ap, 'access point: Wi-Fi'], [sw, 'switch: Ethernet ports'], [rt, 'router: to your provider']].map(([d, s], i) => K.tag(L, 1240, [300, 500, 740][i], s, {size: 28, stroke: [C.sig, '#7B8CFF', '#B9A8FF'][i]}));
+  /* s2–s4 */
+  K.show(tl, lab[0], at(2) + .2); ap.arcs.forEach((a, i) => tl.fromTo(a, {opacity: .2}, {opacity: 1, duration: .3, yoyo: true, repeat: 5}, at(2) + .3 + i * .12));
+  K.show(tl, lab[1], at(3) + .2); K.blink(tl, sw, at(3) + .5, 4);
+  const cables = [0, 1, 2].map(i => el('path', {d: `M${740 + i * 40},500 C${740 + i * 40},420 ${400 - i * 60},440 ${300 - i * 70},460`, fill: 'none', stroke: C.sig, 'stroke-width': 8, opacity: 0}, L));
+  cables.forEach((c, i) => { tl.set(c, {opacity: .8}, at(3) + 1.2 + i * .3); tl.fromTo(c, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: .6}, at(3) + 1.2 + i * .3) });
+  K.show(tl, lab[2], at(4) + .2); K.glow(tl, rt, at(4) + .5, 1.6);
+  /* s5: hands out addresses, basic firewall */
+  K.hide(tl, cables, at(5));
+  const gifts = ['10.0.0.5', '10.0.0.6', '10.0.0.7'].map((s, i) => K.tag(L, 800, 760, s, {size: 24, stroke: C.amber}));
+  gifts.forEach((g, i) => tl.fromTo(g, {opacity: 0, x: 800, y: 760}, {opacity: 1, x: 260 + i * 70, y: 380 + i * 110, duration: .8, ease: 'power3.out'}, at(5) + .6 + i * .4));
+  const shield = el('path', {d: 'M0,-70 L60,-46 V6 C60,46 30,66 0,80 C-30,66 -60,46 -60,6 V-46 Z', fill: '#2B2F6E', stroke: C.red, 'stroke-width': 6, opacity: 0}, L); gsap.set(shield, {x: 560, y: 760});
+  tl.fromTo(shield, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(5) + 4); PQA.cue(S, at(5) + 4, 'thud');
+  const fw = K.text(L, 560, 880, 'basic firewall', {size: 26, color: C.mute, op: 0}); K.show(tl, fw, at(5) + 4.4);
+  /* s6: back into one box, out to the provider */
+  K.out(tl, [...lab, ...gifts, shield, fw], at(6));
+  [ap, sw, rt].forEach(d => tl.to(d, {y: 560, opacity: 0, duration: .5, ease: 'power3.in'}, at(6)));
+  tl.fromTo(hub, {opacity: 0, scale: 1.4}, {opacity: 1, scale: .8, x: 300, y: 620, duration: .7, ease: 'back.out(1.4)'}, at(6) + .5); hub.X = 300; hub.Y = 620; hub.S = .8;
+  const isp = K.dev(L, 'isp', 800, 640, .75), wI = K.wire(L, hub, isp, 'fiber', 30); L.insertBefore(wI.g, L.firstChild);
+  K.pop(tl, isp, at(6) + 1.2); K.drawIn(tl, wI, at(6) + 1.5, 1);
+  const ispN = K.tag(L, 800, 700, 'ISP: internet service provider', {size: 26, stroke: C.amber}); K.show(tl, ispN, at(6) + 2.2);
+  /* s7: providers connect: that is the internet */
+  const others = [[1250, 360], [1400, 720], [1100, 860]].map(([x, y]) => K.dev(L, 'isp', x, y, .5));
+  const ow = [K.wire(L, isp, others[0], 'wan', -40), K.wire(L, isp, others[1], 'wan', 20), K.wire(L, others[0], others[1], 'wan', 40), K.wire(L, isp, others[2], 'wan', 20)];
+  ow.forEach(w => L.insertBefore(w.g, L.firstChild));
+  K.pop(tl, others, at(7) + .3, {S, stagger: .3}); ow.forEach((w, i) => K.drawIn(tl, w, at(7) + .8 + i * .3, .6));
+  cam(S, tl, at(7), {x: 850, y: 560, z: .95, dur: 1.6});
+  const inet = say(S, tl, 800, 150, 'All of them together: the internet', at(7) + 2.6, 48);
+  /* s8: a packet's trip */
+  unsay(tl, inet, at(8));
+  const ph = K.dev(L, 'phone', 110, 780, .6), wP = K.wire(L, ph, hub, 'air', -30), site = K.dev(L, 'server', 1450, 460, .5), wS = K.wire(L, others[0], site, 'eth', 0);
+  [wP, wS].forEach(w => L.insertBefore(w.g, L.firstChild));
+  K.pop(tl, [ph, site], at(8) + .2, {S}); K.drawIn(tl, wP, at(8) + .4); K.drawIn(tl, wS, at(8) + .4);
+  K.send(S, tl, [wP, wI, ow[0], wS], at(8) + 1.2, {dur: 6, item: K.packet(L, {src: 1, dst: 1, s: .8})});
+  [ph, hub, isp, others[0], site].forEach((d, i) => K.glow(tl, d, at(8) + 1.2 + i * 1.5, 1.2));
+  /* s9: a network of networks */
+  const nn = say(S, tl, 800, 150, 'Internet = a network of networks', at(9) + .2, 50, C.amber);
+  [hub, isp, ...others].forEach((d, i) => tl.to(d.halo, {opacity: .8, duration: .3, yoyo: true, repeat: 1}, at(9) + 1 + i * .25));
+};
+
+/* 12 · Who runs the internet? */
+SCENES5['e01-12'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  tl.set(S.cam, {x: 800, y: 470, z: .88}, 0); tl.call(() => PQA.applyCam(S), null, 0);
+  const gl = K.dev(L, 'globe', 800, 520, 1.2);
+  K.pop(tl, gl, at(0) + .2, {S}); tl.to(gl, {rotation: 8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: 1}, at(0));
+  const q = say(S, tl, 800, 170, 'Who runs the internet?', at(0) + .3, 58);
+  unsay(tl, q, at(1)); const nb = say(S, tl, 800, 170, 'Nobody, and everybody', at(1) + .3, 58, C.amber);
+  /* s2–s3: separate networks, each with its own policies */
+  unsay(tl, nb, at(2)); tl.to(gl, {opacity: 0, scale: .5, duration: .6}, at(2));
+  const own = [['provider', '#46E3D4', 300, 330], ['company', '#FFB648', 800, 260], ['university', '#B9A8FF', 1300, 330], ['government', '#7B8CFF', 320, 720], ['provider', '#46E3D4', 1280, 720], ['company', '#FFB648', 800, 790]];
+  const blobs = own.map(([n, c, x, y]) => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x, y}); el('circle', {r: 120, fill: '#151A4A', stroke: c, 'stroke-width': 6}, g); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; el('circle', {cx: Math.cos(a) * 60, cy: Math.sin(a) * 60, r: 12, fill: c}, g); el('line', {x1: 0, y1: 0, x2: Math.cos(a) * 60, y2: Math.sin(a) * 60, stroke: c, 'stroke-width': 4, opacity: .6}, g) } el('circle', {r: 18, fill: c}, g); K.text(g, 0, 160, n, {size: 28, color: c}); g.c = c; return g });
+  blobs.forEach((b, i) => { tl.fromTo(b, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .55, ease: 'back.out(1.7)'}, at(2) + .6 + i * .5); PQA.cue(S, at(2) + .6 + i * .5, 'pop') });
+  const books = blobs.map(b => { const k = K.dev(L, 'book', 0, 0, .3); gsap.set(k, {x: gsap.getProperty(b, 'x') + 90, y: gsap.getProperty(b, 'y') - 70}); tl.set(k, {opacity: 0}, 0); return k });
+  books.forEach((k, i) => tl.fromTo(k, {opacity: 0, scale: .1}, {opacity: 1, scale: .3, duration: .4, ease: 'back.out(2)'}, at(3) + .3 + i * .2));
+  const pol = K.tag(L, 800, 520, 'own part, own policies', {size: 30}); K.show(tl, pol, at(3) + .6);
+  /* s4: exchange points */
+  K.hide(tl, [pol, ...books], at(4));
+  const ix = el('g', {opacity: 0}, L); gsap.set(ix, {x: 800, y: 520}); el('circle', {r: 70, fill: '#2B2F6E', stroke: C.amber, 'stroke-width': 7}, ix); K.text(ix, 0, 14, 'IXP', {size: 40, color: C.amber});
+  const ixw = blobs.map(b => { const x = gsap.getProperty(b, 'x'), y = gsap.getProperty(b, 'y'); const w = K.wire(L, [x, y], [800, 520], 'wan', 0); L.insertBefore(w.g, L.firstChild); return w });
+  tl.fromTo(ix, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(4) + .4);
+  ixw.forEach((w, i) => K.drawIn(tl, w, at(4) + .8 + i * .2, .5));
+  const ixn = K.tag(L, 800, 650, 'internet exchange point', {size: 26, stroke: C.amber}); K.show(tl, ixn, at(4) + 1.6);
+  for (let i = 0; i < 4; i++) K.send(S, tl, [ixw[i], ixw[(i + 3) % 6]], at(4) + 3 + i * .5, {dur: 1.6, reverse: false, sound: !i, light: false, color: blobs[i].c});
+  /* s5: content companies plug data centers straight in */
+  K.hide(tl, ixn, at(5));
+  const dc = K.dev(L, 'building', 800, 400, .35); tl.set(dc, {opacity: 0}, 0);
+  tl.to(blobs[1], {opacity: .2, duration: .4}, at(5) + .2);
+  tl.fromTo(dc, {opacity: 0, y: 200}, {opacity: 1, y: 400, duration: .7, ease: 'back.out(1.5)'}, at(5) + .4);
+  const dcn = K.tag(L, 800, 110, 'data center, plugged straight in', {size: 26, stroke: C.sig}); K.show(tl, dcn, at(5) + 1.2);
+  /* s6: under the ocean, not satellites */
+  K.out(tl, [...blobs, ix, dc, dcn, ...ixw.map(w => w.g)], at(6));
+  const sea = el('g', {opacity: 0}, L);
+  el('path', {d: 'M-200,500 Q200,470 600,500 T1400,500 T2000,500 V1000 H-200 Z', fill: '#16306E', opacity: .85}, sea);
+  el('path', {d: 'M-200,620 C200,560 400,640 800,600 S1400,580 1800,620 V1000 H-200 Z', fill: '#0F2452'}, sea);
+  el('path', {d: 'M-300,560 Q-100,380 180,480 L120,1000 H-300 Z', fill: '#3A3486'}, sea); el('path', {d: 'M1900,560 Q1700,380 1420,480 L1480,1000 H1900 Z', fill: '#3A3486'}, sea);
+  const ocean = 'M150,520 C300,880 1300,880 1450,520';
+  const cab = el('path', {d: ocean, fill: 'none', stroke: '#FFC977', 'stroke-width': 8, opacity: 0}, L);
+  tl.to(sea, {opacity: 1, duration: .6}, at(6) + .2); tl.set(cab, {opacity: 1}, at(6) + 1); tl.fromTo(cab, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.4}, at(6) + 1);
+  for (let i = 0; i < 5; i++) { const p = el('circle', {r: 10, fill: '#FFF6D0', opacity: 0}, L); tl.set(p, {opacity: 1}, at(6) + 2.6 + i * .5); tl.to(p, {duration: 1.6, ease: 'none', motionPath: {path: ocean}}, at(6) + 2.6 + i * .5); tl.set(p, {opacity: 0}, at(6) + 4.2 + i * .5) }
+  const sat = el('g', {opacity: 0}, L); gsap.set(sat, {x: 800, y: 180}); el('rect', {x: -24, y: -18, width: 48, height: 36, rx: 6, fill: '#9FA8D9'}, sat); el('rect', {x: -96, y: -10, width: 60, height: 20, fill: '#3159D6'}, sat); el('rect', {x: 36, y: -10, width: 60, height: 20, fill: '#3159D6'}, sat);
+  const satX = el('path', {d: 'M-80,-60 L80,60 M80,-60 L-80,60', stroke: C.red, 'stroke-width': 10, 'stroke-linecap': 'round'}, sat);
+  tl.to(sat, {opacity: .9, duration: .4}, at(6) + 4); const subT = K.tag(L, 800, 330, 'fiber on the sea floor', {size: 30, stroke: '#FFC977'}); K.show(tl, subT, at(6) + 3);
+  /* s7–s9: same core protocols, no single owner */
+  K.out(tl, [sea, cab, sat, subT], at(7));
+  blobs.forEach(b => tl.to(b, {opacity: 1, duration: .5}, at(7) + .3)); tl.to(ix, {opacity: 1, duration: .5}, at(7) + .3); tl.to(ixw.map(w => w.g), {opacity: 1, duration: .5}, at(7) + .3);
+  books.forEach((k, i) => tl.to(k, {opacity: 1, duration: .3}, at(7) + 1 + i * .1));
+  const same = K.tag(L, 800, 650, 'every network: the same core protocols', {size: 28, stroke: '#B9A8FF'}); K.show(tl, same, at(7) + 1.6);
+  K.hide(tl, same, at(8));
+  tl.to([blobs[2], books[2], ixw[2].g], {opacity: .1, duration: .5}, at(8) + 1);
+  for (let i = 0; i < 4; i++) K.send(S, tl, [ixw[0], ixw[4]], at(8) + 1.6 + i * .5, {dur: 1.6, sound: !i, light: false, color: C.sig});
+  const hard = K.tag(L, 1300, 520, 'one goes down, the rest carry on', {size: 24, stroke: C.sig}); K.show(tl, hard, at(8) + 2);
+  K.hide(tl, hard, at(9));
+  say(S, tl, 800, 140, 'Agreed rules, not one owner', at(9) + .2, 54, C.amber);
+};
+
+/* 13 · LAN and WAN */
+SCENES5['e01-13'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const t0 = say(S, tl, 800, 150, 'Networks by size and ownership', at(0) + .2, 52);
+  /* s1–s2: a LAN */
+  unsay(tl, t0, at(1) + .5);
+  const lan = el('ellipse', {cx: 480, cy: 600, rx: 360, ry: 230, fill: '#151A4A', stroke: C.sig, 'stroke-width': 5, 'stroke-dasharray': '16 12', opacity: 0}, L);
+  const rt = K.dev(L, 'hub', 700, 600, .7), ph = K.dev(L, 'phone', 320, 560, .65), lp = K.dev(L, 'laptop', 420, 760, .65);
+  const w1 = K.wire(L, ph, rt, 'air', -20), w2 = K.wire(L, lp, rt, 'air', 10); [w1, w2].forEach(w => L.insertBefore(w.g, lan.nextSibling));
+  tl.to(lan, {opacity: 1, duration: .4}, at(1) + .2); tl.fromTo(lan, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.2}, at(1) + .2);
+  const lanT = K.tag(L, 480, 330, 'LAN: local area network', {size: 30, stroke: C.sig}); K.show(tl, lanT, at(1) + .8);
+  const scope = ['a home', 'a floor', 'a building', 'a campus'].map((s, i) => K.text(L, 480, 400, s, {size: 28, color: C.mute, op: 0}));
+  scope.forEach((s, i) => { tl.to(s, {opacity: 1, duration: .2}, at(1) + 4 + i * 1.2); tl.to(s, {opacity: 0, duration: .2}, at(1) + 5 + i * 1.2) });
+  K.pop(tl, [ph, lp, rt], at(2) + .2, {S}); K.drawIn(tl, w1, at(2) + .8); K.drawIn(tl, w2, at(2) + 1);
+  /* s3–s4: a WAN */
+  const lan2 = el('ellipse', {cx: 1340, cy: 600, rx: 220, ry: 170, fill: '#151A4A', stroke: C.sig, 'stroke-width': 5, 'stroke-dasharray': '16 12', opacity: 0}, L);
+  const isp = K.dev(L, 'isp', 1340, 660, .5);
+  const wan = K.wire(L, rt, isp, 'wan', -160); L.insertBefore(wan.g, lan2.nextSibling);
+  tl.to(lan2, {opacity: 1, duration: .5}, at(3) + .2); K.pop(tl, isp, at(3) + .4);
+  K.drawIn(tl, wan, at(3) + 1, 1.2);
+  const wanT = K.tag(L, 1020, 300, 'WAN: wide area network', {size: 30, stroke: '#B9A8FF'}); K.show(tl, wanT, at(3) + 1.6);
+  const rent = K.text(L, 1020, 360, 'links a provider owns and rents out', {size: 24, color: C.mute, op: 0}); K.show(tl, rent, at(3) + 3);
+  K.send(S, tl, wan, at(4) + .4, {dur: 2, color: '#B9A8FF'});
+  /* s5: inside the LAN, direct and quick */
+  K.hide(tl, [rent], at(5)); tl.to([lanT, wanT], {opacity: .3, duration: .4}, at(5));
+  const dl = K.wire(L, ph, lp, 'air', 0); L.insertBefore(dl.g, lan.nextSibling);
+  K.drawIn(tl, dl, at(5) + .3, .4);
+  for (let i = 0; i < 3; i++) K.send(S, tl, dl, at(5) + .8 + i * .5, {dur: .5, color: C.sig, sound: !i, light: !i});
+  /* s6–s7: outside: through the router, the doorway */
+  tl.to(dl.g, {opacity: 0, duration: .3}, at(6));
+  K.send(S, tl, [w2, wan], at(6) + .6, {dur: 3.2});
+  K.glow(tl, rt, at(6) + 1.8, 2);
+  const door = el('g', {opacity: 0}, L); gsap.set(door, {x: 820, y: 470});
+  el('rect', {x: -40, y: -80, width: 80, height: 140, rx: 8, fill: '#2B2F6E', stroke: C.amber, 'stroke-width': 5}, door); el('circle', {cx: 22, cy: -6, r: 6, fill: C.amber}, door);
+  tl.fromTo(door, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(7) + .3); PQA.cue(S, at(7) + .3, 'pop');
+  const dT = K.tag(L, 820, 590, 'router: the doorway between networks', {size: 26, stroke: C.amber}); tl.to(dT, {y: 380}, 0); K.show(tl, dT, at(7) + .8);
+  /* s8: a company: many LANs joined by routers and WAN links */
+  K.out(tl, [lan, lan2, rt, ph, lp, isp, w1.g, w2.g, wan.g, lanT, wanT, door, dT], at(8));
+  const sites = [[300, 380], [800, 300], [1300, 380], [520, 760], [1080, 760]];
+  const cos = sites.map(([x, y], i) => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x, y}); el('ellipse', {rx: 170, ry: 110, fill: '#151A4A', stroke: C.sig, 'stroke-width': 4, 'stroke-dasharray': '12 10'}, g); K.dev(g, 'switch', 0, 20, .5); [-90, 0, 90].forEach(dx => K.dev(g, 'desktop', dx, 90, .3)); K.dev(g, 'router', 0, -50, .45); return g });
+  const links = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 2], [1, 4]].map(([a, b]) => { const w = K.wire(L, [sites[a][0], sites[a][1] - 60], [sites[b][0], sites[b][1] - 60], 'wan', 0); L.insertBefore(w.g, L.firstChild); return w });
+  cos.forEach((c, i) => tl.fromTo(c, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.6)'}, at(8) + .3 + i * .3));
+  links.forEach((w, i) => K.drawIn(tl, w, at(8) + 1.5 + i * .2, .6));
+  for (let i = 0; i < 4; i++) K.send(S, tl, [links[0], links[5]], at(8) + 3 + i * .5, {dur: 2, sound: !i, light: !i, color: '#B9A8FF'});
+};
+
+/* 14 · Clients and servers */
+SCENES5['e01-14'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const cl = K.dev(L, 'laptop', 320, 640, 1), sv = K.dev(L, 'server', 1280, 680, .9), w = K.wire(L, cl, sv, 'eth', -80);
+  L.insertBefore(w.g, L.firstChild);
+  const t0 = say(S, tl, 800, 160, 'Client and server', at(0) + .2, 64);
+  K.pop(tl, [cl, sv], at(0) + .6, {S}); K.drawIn(tl, w, at(0) + 1);
+  /* s1–s2 */
+  unsay(tl, t0, at(1));
+  const cT = K.tag(L, 320, 720, 'client: asks', {size: 32, stroke: C.sig}), sT = K.tag(L, 1280, 740, 'server: answers', {size: 32, stroke: C.amber});
+  K.show(tl, cT, at(1) + .3); const ask = K.tag(L, 320, 400, 'new messages?', {size: 28, stroke: C.sig}); K.show(tl, ask, at(1) + 2); K.hide(tl, ask, at(2));
+  K.show(tl, sT, at(2) + .3);
+  const pages = [0, 1, 2].map(i => { const p = el('rect', {x: 1180 + i * 22, y: 330 + i * 18, width: 120, height: 150, rx: 10, fill: '#EEF2FF', stroke: '#9FA8D9', 'stroke-width': 3, opacity: 0}, L); return p });
+  K.show(tl, pages, at(2) + 1.4);
+  /* s3: one server, thousands of clients */
+  K.hide(tl, [pages, cT, sT].flat(), at(3)); tl.to([cl, w.g], {opacity: 0, duration: .4}, at(3));
+  tl.to(sv, {x: 1100, y: 620, duration: .7}, at(3)); sv.X = 1100; sv.Y = 620;
+  const fan = []; for (let i = 0; i < 9; i++) { const y = 180 + i * 85, x = 260 + (i % 2) * 90; const d = K.dev(L, i % 3 ? 'phone' : 'laptop', x, y + 50, .32); const ww = K.wire(L, [x + 40, y + 30], [1040, 520], 'eth', 0); L.insertBefore(ww.g, L.firstChild); fan.push([d, ww]) }
+  fan.forEach(([d, ww], i) => { K.pop(tl, d, at(3) + .5 + i * .08); K.drawIn(tl, ww, at(3) + .6 + i * .08, .4) });
+  fan.forEach(([d, ww], i) => K.send(S, tl, ww, at(3) + 1.8 + i * .12, {dur: .8, sound: !i, light: false, color: C.sig}));
+  /* s4–s6: request, response, over and over */
+  K.out(tl, fan.flatMap(([d, ww]) => [d, ww.g]), at(4));
+  tl.to(sv, {x: 1280, y: 680, duration: .5}, at(4)); tl.to([cl, w.g], {opacity: 1, duration: .4}, at(4));
+  const rq = K.tag(L, 800, 380, 'request', {size: 36, stroke: C.sig}), rs = K.tag(L, 800, 380, 'response', {size: 36, stroke: C.amber});
+  K.send(S, tl, w, at(4) + .3, {dur: 1.4, item: K.packet(L, {label: '?', s: 1.2, color: C.sig})}); K.show(tl, rq, at(4) + .3); K.hide(tl, rq, at(5));
+  K.send(S, tl, w, at(5) + .2, {dur: 1.4, reverse: true, item: K.packet(L, {label: '!', s: 1.2})}); K.show(tl, rs, at(5) + .2); K.hide(tl, rs, at(6));
+  for (let i = 0; i < 4; i++) { K.send(S, tl, w, at(6) + .3 + i * 1.2, {dur: .6, sound: false, color: C.sig, light: false}); K.send(S, tl, w, at(6) + .9 + i * 1.2, {dur: .6, sound: false, reverse: true, light: false}) }
+  /* s7: data centers */
+  K.out(tl, [cl, sv, w.g], at(7));
+  const dc = el('g', {opacity: 0}, L); for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) K.dev(dc, 'server', 260 + c * 180, 420 + r * 190, .45);
+  tl.to(dc, {opacity: 1, duration: .6}, at(7) + .3);
+  const dcT = say(S, tl, 800, 150, 'Data centers', at(7) + .5, 60);
+  /* s8: the cloud is someone else's data center */
+  unsay(tl, dcT, at(8));
+  const cld = K.dev(L, 'cloud', 800, 330, 1.1); tl.set(cld, {opacity: 0}, 0);
+  tl.to(cld, {opacity: 1, duration: .4}, at(8) + .3); tl.to(cld, {y: 300, duration: .1}, at(8) + .3);
+  tl.to(cld, {opacity: 0, scale: 2.4, duration: .9, ease: 'power2.in'}, at(8) + 2.4);
+  const rent = K.tag(L, 800, 150, "the cloud: servers in someone else's data center", {size: 30, stroke: C.amber}); K.show(tl, rent, at(8) + 2.8);
+  /* s9–s10: a server is a computer waiting for requests; any computer can be one */
+  K.out(tl, [dc, rent], at(9));
+  const one = K.dev(L, 'server', 560, 720, 1.1); K.pop(tl, one, at(9) + .3);
+  const wait = K.tag(L, 560, 300, 'program waiting for requests', {size: 28, stroke: C.sig}); K.show(tl, wait, at(9) + 1.4);
+  for (let i = 0; i < 3; i++) tl.to(one.leds, {opacity: .2, duration: .3, yoyo: true, repeat: 1, stagger: .02}, at(9) + 2 + i * 1.4);
+  const lp2 = K.dev(L, 'laptop', 1150, 700, 1.1); K.pop(tl, lp2, at(10) + .3);
+  const srvT = K.tag(L, 1150, 420, 'runs a server program', {size: 26, stroke: C.amber}); K.show(tl, srvT, at(10) + 1.2);
+  K.glow(tl, lp2, at(10) + 1.6, 2);
+};
+
+/* 15 · Checkpoint two */
+SCENES5['e01-15'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const cl = K.dev(L, 'laptop', 360, 640, .9), sv = K.dev(L, 'server', 1240, 680, .8), w = K.wire(L, cl, sv, 'eth', -60); L.insertBefore(w.g, L.firstChild);
+  K.pop(tl, [cl, sv], at(0) + .2, {S}); K.drawIn(tl, w, at(0) + .5);
+  const qa = K.text(L, 360, 380, '?', {size: 140, color: C.sig, op: 0}), qb = K.text(L, 1240, 380, '?', {size: 140, color: C.amber, op: 0});
+  tl.fromTo([qa, qb], {opacity: 0, scale: .3, transformOrigin: '50% 70%'}, {opacity: 1, scale: 1, duration: .6, ease: 'back.out(2)', stagger: .4}, at(1) + .2);
+  K.send(S, tl, w, at(2), {dur: 1.4, color: C.sig}); K.send(S, tl, w, at(2) + 1.8, {dur: 1.4, reverse: true});
+  say(S, tl, 800, 170, 'Who asks? Who answers?', at(1) + .4, 54);
+};
+
+/* 16 · Following one message, end to end: one long world, the camera travels with the packets */
+SCENES5['e01-16'] = (S, tl, at) => {
+  K.field(S, {stars: 120});
+  const L = S.L.main;
+  const N = {
+    me: K.dev(L, 'phone', 200, 640, .9), home: K.dev(L, 'hub', 700, 640, .8), isp: K.dev(L, 'isp', 1250, 640, .7),
+    r1: K.dev(L, 'router', 1750, 520, .7), r2: K.dev(L, 'router', 2200, 700, .7), dc: K.dev(L, 'server', 2750, 660, .8),
+    r3: K.dev(L, 'router', 3250, 520, .7), isp2: K.dev(L, 'isp', 3750, 640, .7), tw: K.dev(L, 'tower', 4250, 660, .9), fr: K.dev(L, 'phone', 4750, 640, .9)};
+  const W = [['me', 'home', 'air'], ['home', 'isp', 'fiber'], ['isp', 'r1', 'wan'], ['r1', 'r2', 'wan'], ['r2', 'dc', 'eth'], ['dc', 'r3', 'wan'], ['r3', 'isp2', 'wan'], ['isp2', 'tw', 'fiber'], ['tw', 'fr', 'air']].map(([a, b, k]) => { const w = K.wire(L, N[a], N[b], k, -40); L.insertBefore(w.g, L.firstChild); return w });
+  const labels = [['me', 'you'], ['home', 'home router'], ['isp', 'your provider'], ['r1', 'other networks'], ['dc', 'messaging server'], ['isp2', "friend's provider"], ['tw', 'cell tower'], ['fr', 'friend']].map(([k, s]) => { const t = K.name(L, N[k].X, N[k].Y + 60, s, C.mute, 30); return t });
+  /* s0: the whole chain, from far away */
+  tl.set(S.cam, {x: 2475, y: 560, z: .33}, 0); tl.call(() => PQA.applyCam(S), null, 0);
+  K.pop(tl, Object.values(N), at(0) + .3, {S, stagger: .15, sound: null});
+  W.forEach((w, i) => K.drawIn(tl, w, at(0) + 1 + i * .15, .5));
+  K.show(tl, labels, at(0) + 2.6);
+  /* s1: type and send */
+  cam(S, tl, at(1) - .4, {x: 330, y: 520, z: 1.4, dur: 2});
+  const bub = K.tag(L, 200, 380, 'Running late!', {size: 30, stroke: C.sig}); K.show(tl, bub, at(1) + .6); K.nudge(tl, N.me, at(1) + 2.6); PQA.cue(S, at(1) + 2.6, 'pop');
+  /* s2: packets, labeled: to the server, from your phone */
+  const pk = [0, 1, 2].map(() => K.packet(L, {src: 1, dst: 1, s: .9}));
+  tl.to(bub, {scale: .3, opacity: 0, duration: .4}, at(2) + .3);
+  pk.forEach((p, i) => tl.fromTo(p, {opacity: 0, x: 200, y: 380}, {opacity: 1, x: 300 + i * 90, y: 420, duration: .5, ease: 'back.out(2)'}, at(2) + .6 + i * .15));
+  const lab = K.tag(L, 390, 260, 'to: messaging server   from: your phone', {size: 22, stroke: C.amber}); K.show(tl, lab, at(2) + 2);
+  /* s3: over Wi-Fi to the home router */
+  K.hide(tl, lab, at(3)); cam(S, tl, at(3), {x: 460, y: 520, z: 1.1, dur: 1.2});
+  pk.forEach((p, i) => K.send(S, tl, W[0], at(3) + .4 + i * .3, {dur: 1.6, item: p, keep: true, sound: !i, light: !i}));
+  /* s4: not local, so out toward the provider */
+  cam(S, tl, at(4), {x: 950, y: 520, z: 1.1, dur: 1.4});
+  const nl = K.tag(L, 700, 400, 'not on this network: send it out', {size: 24, stroke: C.amber}); K.show(tl, nl, at(4) + .8); K.hide(tl, nl, at(4) + 4.4);
+  pk.forEach((p, i) => K.send(S, tl, W[1], at(4) + 2 + i * .3, {dur: 1.6, item: p, keep: true, sound: !i, light: !i}));
+  /* s5: hop by hop, each router reads the destination */
+  cam(S, tl, at(5), {x: 1950, y: 560, z: .8, dur: 2});
+  pk.forEach((p, i) => K.send(S, tl, [W[2], W[3], W[4]], at(5) + 1 + i * .3, {dur: 6.5, item: p, keep: true, sound: !i, light: !i}));
+  ['isp', 'r1', 'r2'].forEach((k, i) => K.glow(tl, N[k], at(5) + 1 + i * 2.2, 1.2));
+  /* s6–s7: the data center; the server stores it and finds your friend */
+  cam(S, tl, at(6), {x: 2750, y: 540, z: 1.2, dur: 1.6});
+  tl.to(pk, {x: 2750, y: 440, opacity: 0, scale: .3, duration: .4, stagger: .1}, at(6) + 1.8); K.blink(tl, N.dc, at(6) + 2, 5);
+  const db = K.tag(L, 2750, 330, 'stored', {size: 28, stroke: C.sig}); K.show(tl, db, at(7) + .3);
+  const pin = el('g', {opacity: 0}, L); gsap.set(pin, {x: 3050, y: 420}); el('path', {d: 'M0,0 C-30,-40 -30,-80 0,-80 C30,-80 30,-40 0,0 Z', fill: C.red}, pin); el('circle', {cx: 0, cy: -54, r: 10, fill: '#fff'}, pin);
+  tl.fromTo(pin, {opacity: 0, y: 360}, {opacity: 1, y: 420, duration: .5, ease: 'bounce.out'}, at(7) + 2); const fz = K.tag(L, 3050, 300, 'friend is near tower 7', {size: 24, stroke: C.red}); K.show(tl, fz, at(7) + 2.6);
+  /* s8: new packets, to your friend's phone */
+  K.hide(tl, [db, fz, pin], at(8));
+  const pk2 = [0, 1, 2].map(() => K.packet(L, {src: 1, dst: 1, s: .9, color: C.sig}));
+  pk2.forEach((p, i) => tl.fromTo(p, {opacity: 0, x: 2750, y: 450}, {opacity: 1, x: 2660 + i * 90, y: 400, duration: .5, ease: 'back.out(2)'}, at(8) + .4 + i * .15));
+  const lab2 = K.tag(L, 2750, 280, "to: friend's phone", {size: 26, stroke: C.sig}); K.show(tl, lab2, at(8) + 1.4);
+  /* s9–s10: across to the friend's provider, the tower, over the air */
+  K.hide(tl, lab2, at(9)); cam(S, tl, at(9), {x: 3600, y: 560, z: .8, dur: 2});
+  pk2.forEach((p, i) => K.send(S, tl, [W[5], W[6], W[7]], at(9) + .4 + i * .3, {dur: 5, item: p, keep: true, sound: !i, light: !i}));
+  cam(S, tl, at(10) - .3, {x: 4500, y: 520, z: 1.2, dur: 1.4});
+  pk2.forEach((p, i) => K.send(S, tl, W[8], at(10) + .2 + i * .25, {dur: 1.4, item: p, keep: true, sound: !i, light: !i}));
+  /* s11: rebuilt, buzz */
+  tl.to(pk2, {x: 4750, y: 520, opacity: 0, scale: .3, duration: .4, stagger: .08}, at(11) + .2);
+  const got = K.tag(L, 4750, 370, 'Running late!', {size: 30, stroke: C.sig}); K.show(tl, got, at(11) + .7);
+  tl.to(N.fr, {rotation: 6, duration: .06, yoyo: true, repeat: 11}, at(11) + 1.2); K.glow(tl, N.fr, at(11) + 1.2, 1.6); PQA.cue(S, at(11) + 1.2, 'ding');
+  /* s12: the whole trip, well under a second */
+  cam(S, tl, at(12), {x: 2475, y: 560, z: .33, dur: 2.4});
+  const trail = K.wire(L, [200, 560], [4750, 560], 'fiber', 0); tl.set(trail.g, {opacity: 0}, 0);
+  const fast = say(S, tl, 800, 150, 'The whole trip: well under a second', at(12) + 2, 52, C.amber);
+  W.forEach((w, i) => { tl.set(w.lit, {opacity: 1}, at(12) + 2.4 + i * .18); tl.fromTo(w.lit, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: .2, ease: 'none'}, at(12) + 2.4 + i * .18) });
+};
+})();
+
+/* Episode 1, parts 17–24 */
+(() => {
+const K = KIT, C = K.C, {el} = PQA;
+const cam = (S, tl, t, o) => PQA.camTo(S, tl, t, o);
+const say = (S, tl, x, y, s, t, size, color) => { const g = K.say(S, x, y, s, size, color); PQA.titleIn(tl, g, t); return g };
+const unsay = (tl, g, t) => PQA.titleOut(tl, g, t);
+/* the standard chain: phone, home router, provider, internet, server */
+function chain(S, L, y = 620) {
+  const d = [K.dev(L, 'phone', 180, y, .8), K.dev(L, 'hub', 480, y, .7), K.dev(L, 'isp', 800, y, .6), K.dev(L, 'cloud', 1110, y - 80, .55), K.dev(L, 'server', 1420, y, .6)];
+  const w = [K.wire(L, d[0], d[1], 'air', -30), K.wire(L, d[1], d[2], 'fiber', -30), K.wire(L, d[2], [1030, y - 110], 'wan', -10), K.wire(L, [1190, y - 110], d[4], 'wan', -10)];
+  w.forEach(x => L.insertBefore(x.g, L.firstChild));
+  return {d, w};
+}
+const lens = (L) => { const g = el('g', {opacity: 0}, L); el('circle', {r: 46, fill: '#0E1440', 'fill-opacity': .3, stroke: C.white, 'stroke-width': 9}, g); el('path', {d: 'M32,32 L70,70', stroke: C.white, 'stroke-width': 14, 'stroke-linecap': 'round'}, g); return g };
+
+/* 17 · When something breaks */
+SCENES5['e01-17'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main, {d, w} = chain(S, L);
+  K.pop(tl, d, at(0) + .3, {S, stagger: .2}); w.forEach((x, i) => K.drawIn(tl, x, at(0) + .8 + i * .2, .5));
+  const t0 = say(S, tl, 800, 170, 'When something breaks', at(0) + .4, 58);
+  /* s1: the cable to the provider is damaged */
+  unsay(tl, t0, at(1));
+  const b1 = K.brk(L, 640, 560); tl.fromTo(b1, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(1) + 1.4); PQA.cue(S, at(1) + 1.4, 'thud');
+  tl.to(w[1].base, {stroke: C.red, duration: .3}, at(1) + 1.4);
+  /* s2–s3: Wi-Fi is perfect, the bars are full, nothing loads */
+  K.send(S, tl, w[0], at(2) + .3, {dur: 1, color: C.sig});
+  const ok = K.check(L, 330, 470, .8); K.pop(tl, ok, at(2) + 1.4, {S, sound: 'ding'});
+  const bars = [0, 1, 2, 3].map(i => el('rect', {x: 120 + i * 20, y: 360 - i * 18, width: 14, height: 18 + i * 18, rx: 3, fill: C.sig, opacity: 0}, L));
+  K.show(tl, bars, at(3) + .2);
+  const spin = el('circle', {cx: 180, cy: 520, r: 22, fill: 'none', stroke: C.mute, 'stroke-width': 6, 'stroke-dasharray': '40 100', opacity: 0}, L);
+  K.show(tl, spin, at(3) + 1.6); tl.to(spin, {rotation: 720, svgOrigin: '180 520', duration: 3.6, ease: 'none'}, at(3) + 1.6);
+  const nl = K.tag(L, 180, 280, 'nothing loads', {size: 26, stroke: C.red}); K.show(tl, nl, at(3) + 2.4);
+  K.send(S, tl, [w[0], w[1]], at(3) + 2, {dur: 1.6, keep: true, sound: false});
+  /* s4: Wi-Fi is only the first link */
+  const first = K.tag(L, 330, 760, 'link 1: fine', {size: 26, stroke: C.sig}), brk = K.tag(L, 640, 760, 'the break is here', {size: 26, stroke: C.red});
+  K.show(tl, first, at(4) + .4); K.show(tl, brk, at(4) + 2);
+  /* s5–s6: or everything is fine and the server is down */
+  K.out(tl, [b1, ok, bars, spin, nl, first, brk].flat(), at(5));
+  tl.to(w[1].base, {stroke: '#B8743A', duration: .3}, at(5));
+  tl.to(d[4], {opacity: .35, duration: .5}, at(5) + 1.4);
+  const xs = K.brk(L, 1420, 470); tl.fromTo(xs, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(5) + 1.6); PQA.cue(S, at(5) + 1.6, 'thud');
+  const sd = K.tag(L, 1420, 760, 'server down', {size: 26, stroke: C.red}); K.show(tl, sd, at(5) + 2);
+  for (let i = 0; i < 3; i++) K.send(S, tl, w, at(6) + .2 + i * .5, {dur: 3, sound: !i, light: !i});
+  const na = K.text(L, 1420, 340, '...', {size: 80, color: C.mute, op: 0}); K.show(tl, na, at(6) + 3.4);
+  /* s7: every problem is a break somewhere along a chain */
+  K.out(tl, [xs, sd, na], at(7)); tl.to(d[4], {opacity: 1, duration: .4}, at(7));
+  const t7 = say(S, tl, 800, 170, 'Every problem: a break in the chain', at(7) + .3, 50);
+  w.forEach((x, i) => { tl.fromTo(x.lit, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: .5}, at(7) + 1 + i * .4) });
+  /* s8: troubleshooting = find which piece */
+  unsay(tl, t7, at(8));
+  const L1 = lens(L); const stops = [[330, 560], [640, 560], [950, 560]];
+  tl.set(L1, {opacity: 1, x: 180, y: 520}, at(8) + .3);
+  stops.forEach(([x, y], i) => tl.to(L1, {x, y, duration: .8, ease: 'power2.inOut'}, at(8) + .6 + i * 1.6));
+  const cks = stops.slice(0, 2).map(([x, y]) => K.check(L, x, y - 120, .7));
+  cks.forEach((c, i) => K.pop(tl, c, at(8) + 1.5 + i * 1.6, {S, sound: 'ding'}));
+  const found = K.brk(L, 950, 440); tl.fromTo(found, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(8) + 4.7); PQA.cue(S, at(8) + 4.7, 'thud');
+  const job = K.tag(L, 800, 170, 'troubleshooting: find the broken piece', {size: 32, stroke: C.amber}); K.show(tl, job, at(8) + 2);
+  /* s9: by the end of the course you can test each piece */
+  K.out(tl, [L1, found, ...cks, job], at(9));
+  const all = d.map(x => K.check(L, x.X, x.Y - 200 * x.S - 40, .7)); all.forEach((c, i) => K.pop(tl, c, at(9) + .8 + i * .5, {S, sound: 'ding'}));
+};
+
+/* 18 · Bandwidth and latency */
+SCENES5['e01-18'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const t0 = say(S, tl, 800, 170, 'Two kinds of speed', at(0) + .3, 62);
+  /* s1–s3: bandwidth = width of the road */
+  unsay(tl, t0, at(1));
+  const road = (y, lanes, len = 1200, x0 = 200) => { const g = el('g', {opacity: 0}, L); const h = lanes * 46 + 20; el('rect', {x: x0, y: y - h / 2, width: len, height: h, rx: 18, fill: '#22265E'}, g); for (let i = 1; i < lanes; i++) el('path', {d: `M${x0 + 20},${y - h / 2 + 10 + i * 46} H${x0 + len - 20}`, stroke: '#4B52A8', 'stroke-width': 4, 'stroke-dasharray': '24 18'}, g); g.y = y; g.h = h; g.lanes = lanes; g.x0 = x0; g.len = len; return g };
+  const r1 = road(420, 1), r4 = road(640, 4);
+  const bwT = K.tag(L, 800, 250, 'bandwidth: how much per second', {size: 32, stroke: C.sig}); K.show(tl, bwT, at(1) + .4);
+  K.show(tl, [r1, r4], at(2) + .2);
+  const car = (g, lane, t0, dur, c = C.amber) => { const p = el('rect', {x: -24, y: -16, width: 48, height: 32, rx: 9, fill: c, opacity: 0}, L); const y = g.y - g.h / 2 + 33 + lane * 46; tl.set(p, {opacity: 1, x: g.x0 + 30, y}, t0); tl.to(p, {x: g.x0 + g.len - 30, duration: dur, ease: 'none'}, t0); tl.set(p, {opacity: 0}, t0 + dur); return p };
+  for (let i = 0; i < 6; i++) { car(r1, 0, at(2) + 1 + i * .9, 3); for (let l = 0; l < 4; l++) car(r4, l, at(2) + 1 + i * .9 + l * .15, 3) }
+  const n1 = K.text(L, 1450, 430, '1 at a time', {size: 26, color: C.mute, op: 0, anchor: 'end'}), n4 = K.text(L, 1450, 760, '4 at a time', {size: 26, color: C.sig, op: 0, anchor: 'end'});
+  K.show(tl, [n1, n4], at(2) + 2.4);
+  const meter = K.tag(L, 800, 860, '100 megabits per second', {size: 30, stroke: C.sig}); K.show(tl, meter, at(3) + .6);
+  /* s4–s6: latency = length of the drive */
+  K.out(tl, [r1, n1, n4, bwT, meter], at(4)); tl.to(r4, {opacity: .3, duration: .4}, at(4));
+  const lt = K.tag(L, 800, 250, 'latency: how long one packet takes', {size: 32, stroke: C.amber}); K.show(tl, lt, at(4) + .4);
+  const watch = el('g', {opacity: 0}, L); gsap.set(watch, {x: 800, y: 430}); el('circle', {r: 70, fill: '#151A4A', stroke: C.amber, 'stroke-width': 7}, watch); const hand = el('line', {x1: 0, y1: 0, x2: 0, y2: -52, stroke: C.amber, 'stroke-width': 7, 'stroke-linecap': 'round'}, watch);
+  K.show(tl, watch, at(4) + 1); tl.to(hand, {rotation: 360, svgOrigin: '0 0', duration: 3, ease: 'none'}, at(4) + 1.4);
+  car(r4, 1, at(4) + 1.4, 3, C.amber);
+  /* s5: a long road takes time even if wide */
+  tl.to(r4, {opacity: 1, duration: .3}, at(5)); tl.to(watch, {opacity: 0, duration: .3}, at(5));
+  cam(S, tl, at(5) + .3, {x: 2100, y: 600, z: .42, dur: 1.4});
+  const long = road(640, 4, 2600, 1400); K.show(tl, long, at(5) + .5);
+  car(r4, 1, at(5) + 1.2, 3.2, C.amber); car(long, 1, at(5) + 4.4, 6, C.amber);
+  const far = K.tag(L, 2700, 460, 'long trip: takes time', {size: 50, stroke: C.amber}); K.show(tl, far, at(5) + 2);
+  /* s6: milliseconds; matters for back-and-forth */
+  K.out(tl, [r4, long, far, lt], at(6)); cam(S, tl, at(6), {x: 800, y: 450, z: 1, dur: 1});
+  const g1 = K.dev(L, 'console', 280, 620, 1), g2 = K.dev(L, 'laptop', 1320, 620, 1), gw = K.wire(L, g1, g2, 'eth', -60); L.insertBefore(gw.g, L.firstChild);
+  K.pop(tl, [g1, g2], at(6) + .4, {S}); K.drawIn(tl, gw, at(6) + .6);
+  for (let i = 0; i < 5; i++) { K.send(S, tl, gw, at(6) + 1.2 + i * 1.3, {dur: .6, color: C.sig, sound: false, light: false}); K.send(S, tl, gw, at(6) + 1.8 + i * 1.3, {dur: .6, reverse: true, sound: false, light: false}) }
+  const ms = K.tag(L, 800, 250, 'measured in milliseconds: 30 ms', {size: 32, stroke: C.amber}); K.show(tl, ms, at(6) + .8);
+  /* s7: satellite: huge bandwidth, high latency */
+  K.out(tl, [g1, g2, gw.g, ms], at(7));
+  const sat = el('g', {opacity: 0}, L); gsap.set(sat, {x: 800, y: 150}); el('rect', {x: -24, y: -18, width: 48, height: 36, rx: 6, fill: '#9FA8D9'}, sat); el('rect', {x: -96, y: -10, width: 60, height: 20, fill: '#3159D6'}, sat); el('rect', {x: 36, y: -10, width: 60, height: 20, fill: '#3159D6'}, sat);
+  const h1 = K.dev(L, 'house', 300, 780, .6), h2 = K.dev(L, 'isp', 1300, 780, .6);
+  const up = 'M300,640 L800,180 L1300,640';
+  const beam = el('path', {d: up, fill: 'none', stroke: C.sig, 'stroke-width': 26, opacity: 0, 'stroke-linejoin': 'round'}, L);
+  K.show(tl, [sat, beam], at(7) + .3); K.pop(tl, [h1, h2], at(7) + .3, {S});
+  for (let i = 0; i < 6; i++) { const p = el('rect', {x: -14, y: -12, width: 28, height: 24, rx: 6, fill: C.amber, opacity: 0}, L); tl.set(p, {opacity: 1}, at(7) + 1 + i * .25); tl.to(p, {duration: 4, ease: 'none', motionPath: {path: up}}, at(7) + 1 + i * .25); tl.set(p, {opacity: 0}, at(7) + 5 + i * .25) }
+  const lag = K.tag(L, 1150, 300, 'wide, but a long way: laggy', {size: 30, stroke: C.red}); K.show(tl, lag, at(7) + 2.4);
+  /* s8–s9: slow to start, or slow to download? */
+  K.out(tl, [sat, beam, h1, h2, lag], at(8));
+  const q1 = K.tag(L, 470, 480, 'slow to start?', {size: 44, stroke: C.amber}), q2 = K.tag(L, 1130, 480, 'slow to download?', {size: 44, stroke: C.sig});
+  K.pop(tl, [q1, q2], at(8) + .4, {S, stagger: 1.2});
+  const a1 = K.tag(L, 470, 640, 'latency', {size: 40, stroke: C.amber, fill: '#3A2A12'}), a2 = K.tag(L, 1130, 640, 'bandwidth', {size: 40, stroke: C.sig, fill: '#0F3B38'});
+  K.pop(tl, a1, at(9) + .4, {S}); K.pop(tl, a2, at(9) + 2.4, {S});
+};
+
+/* 19 · Why networks are worth learning */
+SCENES5['e01-19'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const t0 = say(S, tl, 800, 170, 'Why this is worth learning', at(0) + .3, 58);
+  unsay(tl, t0, at(1));
+  const places = ['business', 'school', 'hospital', 'government'].map((s, i) => { const b = K.dev(L, i === 1 ? 'house' : 'building', 260 + i * 360, 520, i === 1 ? .7 : .55); b.n = K.name(L, 260 + i * 360, 580, s, C.white, 30); return b });
+  const core = K.dev(L, 'router', 800, 820, .7);
+  const lw = places.map(p => { const w = K.wire(L, [p.X, 520], core, 'eth', 0); L.insertBefore(w.g, L.firstChild); return w });
+  K.pop(tl, places, at(1) + .4, {S, stagger: .5}); K.show(tl, places.map(p => p.n), at(1) + 1);
+  K.pop(tl, core, at(1) + 3); lw.forEach((w, i) => K.drawIn(tl, w, at(1) + 3.2 + i * .15, .5));
+  /* s2: what depends on packets */
+  const deps = ['payments', 'medical records', 'phones', 'cameras', 'door locks'].map((s, i) => K.tag(L, 160 + i * 320, 300, s, {size: 26, stroke: C.sig}));
+  deps.forEach((g, i) => tl.fromTo(g, {opacity: 0, y: 340}, {opacity: 1, y: 300, duration: .45, ease: 'back.out(2)'}, at(2) + .4 + i * .6));
+  for (let i = 0; i < 4; i++) K.send(S, tl, [lw[i], lw[(i + 2) % 4]], at(2) + 1 + i * .5, {dur: 2.2, sound: !i, light: false});
+  /* s3: it fails, work stops, someone fixes it */
+  const bk = K.brk(L, 800, 700); tl.fromTo(bk, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(3) + .4); PQA.cue(S, at(3) + .4, 'thud');
+  tl.to([...places, ...deps], {opacity: .25, duration: .6}, at(3) + .6);
+  const you = K.tag(L, 800, 170, 'someone who understands the chain', {size: 32, stroke: C.amber}); K.show(tl, you, at(3) + 2.4);
+  tl.to(bk, {opacity: 0, scale: .3, duration: .4}, at(3) + 4.6); tl.to([...places, ...deps], {opacity: 1, duration: .6}, at(3) + 4.8); PQA.cue(S, at(3) + 4.8, 'ding');
+  /* s4: the career path */
+  K.out(tl, [...places, ...places.map(p => p.n), ...deps, core, you, ...lw.map(w => w.g)], at(4));
+  const steps = ['Help desk', 'Network technician', 'Network engineer', 'Security'];
+  const st = steps.map((s, i) => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x: 250 + i * 370, y: 760 - i * 130}); el('rect', {x: -170, y: 0, width: 340, height: 30 + i * 130, rx: 14, fill: ['#1E5E66', '#2E3480', '#3D2F7E', '#5A2440'][i]}, g); K.text(g, 0, -24, s, {size: 32, color: [C.sig, '#7B8CFF', '#B9A8FF', C.red][i]}); return g });
+  st.forEach((g, i) => { tl.fromTo(g, {opacity: 0, y: '+=60'}, {opacity: 1, y: '-=60', duration: .5, ease: 'back.out(1.6)'}, at(4) + .8 + i * 1.6); PQA.cue(S, at(4) + .8 + i * 1.6, 'pop') });
+  const you2 = el('circle', {r: 22, fill: C.amber, opacity: 0}, L);
+  tl.set(you2, {opacity: 1, x: 250, y: 730}, at(4) + 1.2);
+  [1, 2, 3].forEach(i => tl.to(you2, {x: 250 + i * 370, y: 730 - i * 130, duration: .7, ease: 'power2.inOut'}, at(4) + 2.4 + i * 1.6));
+  /* s5: the same ideas at a bigger scale */
+  K.out(tl, [...st, you2], at(5));
+  const small = K.dev(L, 'hub', 800, 560, .6); K.pop(tl, small, at(5) + .3);
+  tl.to(small, {scale: .2, duration: 1.4, ease: 'power2.in'}, at(5) + 1.4);
+  const grid = el('g', {opacity: 0}, L); for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) K.dev(grid, j === 1 ? 'switch' : 'router', 320 + i * 190, 380 + j * 180, .45);
+  tl.to(grid, {opacity: 1, duration: .8}, at(5) + 2.4); tl.to(small, {opacity: 0, duration: .3}, at(5) + 2.4);
+  const big = K.tag(L, 800, 170, 'same ideas, bigger scale', {size: 34}); K.show(tl, big, at(5) + 2.8);
+  /* s6: devices, links, rules, packets */
+  K.out(tl, [grid, big], at(6));
+  const four = ['devices', 'links', 'rules', 'packets'].map((s, i) => K.tag(L, 800, 470, s, {size: 44, stroke: [C.sig, C.amber, '#B9A8FF', C.amber][i]}));
+  four.forEach((g, i) => tl.fromTo(g, {opacity: 0, x: 800, scale: .3}, {opacity: 1, x: 230 + i * 380, scale: 1, duration: .6, ease: 'back.out(1.6)'}, at(6) + .5 + i * .6));
+};
+
+/* 20 · Your turn: trace the path */
+SCENES5['e01-20'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const t0 = say(S, tl, 800, 200, 'Now you try', at(0), 70, C.amber);
+  unsay(tl, t0, at(1));
+  const P = [K.dev(L, 'laptop', 170, 640, .7), K.dev(L, 'ap', 440, 560, .7), K.dev(L, 'switch', 700, 640, .7), K.dev(L, 'router', 960, 640, .7), K.dev(L, 'cloud', 1210, 560, .55), K.dev(L, 'server', 1450, 660, .6)];
+  const W = [K.wire(L, P[0], P[1], 'air', -20), K.wire(L, P[1], P[2], 'eth', 20), K.wire(L, P[2], P[3], 'eth', 0), K.wire(L, P[3], [1140, 520], 'wan', -10), K.wire(L, [1290, 520], P[5], 'wan', -10)];
+  W.forEach(w => L.insertBefore(w.g, L.firstChild));
+  const school = el('ellipse', {cx: 560, cy: 610, rx: 500, ry: 200, fill: 'none', stroke: C.sig, 'stroke-width': 4, 'stroke-dasharray': '14 12', opacity: 0}, L);
+  K.pop(tl, [P[0], P[5]], at(1) + .3, {S, stagger: .5});
+  const cards = P.slice(1, 5).map(p => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x: p.X, y: p.Y - 60}); el('rect', {x: -60, y: -60, width: 120, height: 120, rx: 18, fill: '#22265E', stroke: '#4B52A8', 'stroke-width': 4}, g); K.text(g, 0, 22, '?', {size: 64, color: C.mute}); return g });
+  tl.set(P.slice(1, 5), {opacity: 0}, 0);
+  K.pop(tl, cards, at(1) + 1.4, {S, stagger: .2});
+  const n0 = K.name(L, 170, 700, 'school laptop'), n5 = K.name(L, 1450, 720, 'streaming server'); K.show(tl, [n0, n5], at(1) + 2);
+  /* s2: pause and name them */
+  const pz = el('g', {opacity: 0}, L); gsap.set(pz, {x: 800, y: 300}); el('circle', {r: 70, fill: C.amber}, pz); el('rect', {x: -24, y: -32, width: 16, height: 64, rx: 4, fill: '#1A1030'}, pz); el('rect', {x: 8, y: -32, width: 16, height: 64, rx: 4, fill: '#1A1030'}, pz);
+  tl.fromTo(pz, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)'}, at(2) + .3); PQA.cue(S, at(2) + .3, 'pop');
+  const ask = K.tag(L, 800, 160, 'Name every device, in order', {size: 36, stroke: C.amber}); K.show(tl, ask, at(2) + .8);
+  /* s3–s7: the answer, one hop at a time */
+  K.out(tl, [pz, ask], at(3)); const ans = say(S, tl, 800, 170, 'The answer', at(3) + .1, 56, C.sig);
+  unsay(tl, ans, at(4));
+  const reveal = (i, t, label) => { tl.to(cards[i - 1], {opacity: 0, scale: .5, duration: .3}, t); tl.to(P[i], {opacity: 1, duration: .01}, t + .2); K.pop(tl, P[i], t + .2, {S}); const n = K.name(L, P[i].X, P[i].Y + 60, label, C.white); K.show(tl, n, t + .6); return n };
+  const ns = [];
+  K.drawIn(tl, W[0], at(4) + .2); ns.push(reveal(1, at(4) + .6, 'access point')); K.send(S, tl, W[0], at(4) + 1.4, {dur: 1.2});
+  K.drawIn(tl, W[1], at(5) + .2); ns.push(reveal(2, at(5) + .5, 'switch')); K.send(S, tl, W[1], at(5) + 1.2, {dur: 1.2});
+  K.drawIn(tl, W[2], at(6) + .2); ns.push(reveal(3, at(6) + .5, 'router')); K.send(S, tl, W[2], at(6) + 1.2, {dur: 1.2});
+  tl.to(school, {opacity: .8, duration: .4}, at(6) + 2.2); tl.fromTo(school, {drawSVG: '0% 0%'}, {drawSVG: '0% 100%', duration: 1.2}, at(6) + 2.2);
+  const lanN = K.tag(L, 560, 380, "school's LAN", {size: 26, stroke: C.sig}); K.show(tl, lanN, at(6) + 3);
+  K.drawIn(tl, W[3], at(7) + .2); ns.push(reveal(4, at(7) + .5, 'internet')); K.drawIn(tl, W[4], at(7) + 1.2);
+  const wanN = K.tag(L, 1060, 440, 'WAN link', {size: 24, stroke: '#B9A8FF'}); K.show(tl, wanN, at(7) + 1);
+  K.send(S, tl, [W[3], W[4]], at(7) + 1.8, {dur: 2.4});
+  /* s8: the video comes back */
+  for (let i = 0; i < 6; i++) K.send(S, tl, [W[4], W[3], W[2], W[1], W[0]], at(8) + .3 + i * .45, {dur: 3.2, reverse: true, color: '#7B8CFF', sound: !i, light: !i});
+  tl.to(P[0].screen, {opacity: 1, duration: .5}, at(8) + 3.4);
+  /* s9 */
+  const badge = K.tag(L, 800, 170, 'You think like a network technician', {size: 36, stroke: C.amber}); tl.fromTo(badge, {opacity: 0, scale: .4}, {opacity: 1, scale: 1, duration: .6, ease: 'back.out(2)'}, at(9) + .5); PQA.cue(S, at(9) + .5, 'ding');
+};
+
+/* 21 · Checkpoint three */
+SCENES5['e01-21'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main, {d, w} = chain(S, L);
+  K.pop(tl, d, at(0) + .2, {S, stagger: .15, sound: null}); w.forEach((x, i) => K.drawIn(tl, x, at(0) + .6 + i * .15, .4));
+  const qs = w.map((x, i) => K.text(L, [330, 640, 950, 1290][i], 470, '?', {size: 80, color: C.amber, op: 0}));
+  qs.forEach((q, i) => tl.fromTo(q, {opacity: 0, y: 500}, {opacity: 1, y: 470, duration: .4, ease: 'back.out(2)'}, at(1) + .3 + i * .3));
+  say(S, tl, 800, 170, 'Where can a problem hide?', at(1) + .2, 54);
+};
+
+/* 22 · What beginners get wrong */
+SCENES5['e01-22'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const t0 = say(S, tl, 800, 170, 'Three mix-ups to avoid', at(0) + .2, 56);
+  /* s1–s2: Wi-Fi is not the internet */
+  unsay(tl, t0, at(1));
+  const m1 = say(S, tl, 800, 170, 'Wi-Fi is not the internet', at(1) + .1, 54, C.amber);
+  const ph = K.dev(L, 'phone', 260, 640, .9), hub = K.dev(L, 'hub', 700, 640, .8), cl = K.dev(L, 'cloud', 1250, 560, .9);
+  const w1 = K.wire(L, ph, hub, 'air', -20), w2 = K.wire(L, hub, [1100, 520], 'fiber', -10); [w1, w2].forEach(w => L.insertBefore(w.g, L.firstChild));
+  K.pop(tl, [ph, hub, cl], at(1) + .4, {S}); K.drawIn(tl, w1, at(1) + .8); K.drawIn(tl, w2, at(1) + 1);
+  const bars = [0, 1, 2, 3].map(i => el('rect', {x: 220 + i * 20, y: 380 - i * 18, width: 14, height: 18 + i * 18, rx: 3, fill: C.sig, opacity: 0}, L));
+  K.show(tl, bars, at(2) + .2);
+  const b = K.brk(L, 920, 560); tl.fromTo(b, {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)'}, at(2) + 1.4); PQA.cue(S, at(2) + 1.4, 'thud');
+  const loc = K.tag(L, 480, 780, 'Wi-Fi: one local link', {size: 28, stroke: C.sig}); K.show(tl, loc, at(2) + 2);
+  /* s3–s4: the internet is not the web */
+  K.out(tl, [ph, hub, cl, w1.g, w2.g, ...bars, b, loc], at(3)); unsay(tl, m1, at(3));
+  const m2 = say(S, tl, 800, 170, 'The internet is not the web', at(3) + .1, 54, C.amber);
+  const net = el('g', {opacity: 0}, L); const pts = [[400, 480], [700, 400], [1000, 480], [1250, 620], [900, 740], [550, 720]];
+  pts.forEach(([x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; el('line', {x1: x, y1: y, x2, y2, stroke: '#6A62D8', 'stroke-width': 6}, net) }); el('line', {x1: 400, y1: 480, x2: 1000, y2: 480, stroke: '#6A62D8', 'stroke-width': 6}, net);
+  pts.forEach(([x, y]) => K.dev(net, 'router', x, y + 20, .4));
+  tl.to(net, {opacity: 1, duration: .6}, at(3) + .6);
+  const inet = K.tag(L, 820, 590, 'the internet: the network of networks', {size: 26, stroke: '#B9A8FF'}); K.show(tl, inet, at(4) + .2);
+  const svc = ['the web', 'email', 'video calls', 'games'].map((s, i) => K.tag(L, [400, 700, 1000, 1250][i], [380, 300, 380, 520][i], s, {size: 28, stroke: i ? C.mute : C.amber}));
+  svc.forEach((g, i) => tl.fromTo(g, {opacity: 0, y: '+=40'}, {opacity: 1, y: '-=40', duration: .45, ease: 'back.out(2)'}, at(4) + 1.4 + i * .9));
+  /* s5–s6: the cloud is not in the sky */
+  K.out(tl, [net, inet, ...svc], at(5)); unsay(tl, m2, at(5));
+  const m3 = say(S, tl, 800, 170, 'The cloud is not in the sky', at(5) + .1, 54, C.amber);
+  const c2 = K.dev(L, 'cloud', 800, 420, 1.3); K.pop(tl, c2, at(5) + .3);
+  tl.to(c2, {opacity: 0, scale: 2.2, duration: .7, ease: 'power2.in'}, at(6) + .2);
+  const bld = K.dev(L, 'building', 620, 760, .8); K.pop(tl, bld, at(6) + .6);
+  const racks = [0, 1, 2].map(i => K.dev(L, 'server', 960 + i * 150, 760, .55)); K.pop(tl, racks, at(6) + 1.2, {S, stagger: .2});
+  const real = K.tag(L, 800, 300, 'real computers, real buildings', {size: 30, stroke: C.sig}); K.show(tl, real, at(6) + 2);
+  /* s7: whole files are not sent at once */
+  K.out(tl, [bld, ...racks, real], at(7)); unsay(tl, m3, at(7));
+  const f = el('g', {opacity: 0}, L); gsap.set(f, {x: 300, y: 520}); el('path', {d: 'M-80,-110 H40 L80,-70 V110 H-80 Z', fill: '#EEF2FF'}, f); for (let i = 0; i < 5; i++) el('rect', {x: -56, y: -60 + i * 30, width: 112, height: 10, rx: 5, fill: '#9FA8D9'}, f);
+  K.show(tl, f, at(7) + .2);
+  const pk = [0, 1, 2, 3, 4, 5].map(i => K.packet(L, {label: String(i + 1), s: .8}));
+  pk.forEach((p, i) => { tl.fromTo(p, {opacity: 0, x: 300, y: 520}, {opacity: 1, x: 500 + (i % 3) * 300 + (i > 2 ? 150 : 0), y: 440 + (i > 2 ? 160 : 0), duration: 1, ease: 'power2.out'}, at(7) + 1.2 + i * .15); tl.to(p, {x: 1300, y: 520, opacity: 0, duration: .8, ease: 'power2.in'}, at(7) + 3.6 + i * .1) });
+  tl.to(f, {opacity: .25, duration: .4}, at(7) + 1.2);
+  const f2 = f.cloneNode(true); L.appendChild(f2); gsap.set(f2, {x: 1300, y: 520, opacity: 0}); tl.to(f2, {opacity: 1, duration: .4}, at(7) + 4.6); PQA.cue(S, at(7) + 4.6, 'ding');
+};
+
+/* 23 · Recap: a board of tiles that fills in, one per sentence */
+SCENES5['e01-23'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const T = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [1, 2]].map(([c, r]) => [-50 + c * 560 + 280, 80 + r * 380 + 190]);
+  const tile = ([x, y], color) => { const g = el('g', {opacity: 0}, L); gsap.set(g, {x, y}); el('rect', {x: -250, y: -170, width: 500, height: 340, rx: 30, fill: '#151A4A', stroke: color, 'stroke-width': 5}, g); return g };
+  const cols = [C.sig, '#B9A8FF', C.amber, C.amber, C.sig, '#7B8CFF', C.red];
+  const tiles = T.map((p, i) => tile(p, cols[i]));
+  tl.set(S.cam, {x: 790, y: 650, z: .62}, 0); tl.call(() => PQA.applyCam(S), null, 0);
+  const t0 = say(S, tl, 800, 140, 'The whole episode', at(0) + .2, 60);
+  tiles.forEach((g, i) => tl.to(g, {opacity: .35, duration: .3}, at(0) + .4 + i * .1));
+  const focus = (i, t) => { tl.to(tiles[i], {opacity: 1, duration: .3}, t); cam(S, tl, t, {x: T[i][0], y: T[i][1], z: 1.75, dur: 1.1}) };
+  const at_ = (i, x, y) => [T[i][0] + x, T[i][1] + y];
+  const dv = (i, k, x, y, s) => { const [X, Y] = at_(i, x, y); const d = K.dev(L, k, X, Y, s); tl.set(d, {opacity: 0}, 0); return d };
+  const lbl = (i, x, y, s, c = C.white, size = 22) => { const [X, Y] = at_(i, x, y); return K.text(L, X, Y, s, {size, color: c, op: 0}) };
+  unsay(tl, t0, at(1));
+  /* 1: devices, links, rules */
+  focus(0, at(1));
+  const a = [dv(0, 'laptop', -140, 40, .4), dv(0, 'laptop', 140, 40, .4), dv(0, 'book', 0, -40, .35)];
+  const aw = K.wire(L, at_(0, -100, 10), at_(0, 100, 10), 'eth', 0); tl.set(aw.g, {opacity: 0}, 0);
+  K.pop(tl, a, at(1) + .5, {S, stagger: .3}); tl.to(aw.g, {opacity: 1, duration: .3}, at(1) + .9); K.show(tl, lbl(0, 0, 130, 'devices + links + rules'), at(1) + 1.2);
+  /* 2: hosts and network devices */
+  focus(1, at(2));
+  const b = [dv(1, 'laptop', -160, 40, .35), dv(1, 'switch', 0, 20, .4), dv(1, 'server', 170, 50, .3)];
+  K.pop(tl, b, at(2) + .5, {S, stagger: .3}); K.show(tl, [lbl(1, -160, 110, 'host', C.sig), lbl(1, 0, 110, 'moves it', '#B9A8FF'), lbl(1, 170, 110, 'host', C.sig)], at(2) + 1.4);
+  /* 3: copper, glass, radio */
+  focus(2, at(3));
+  const cw = [K.wire(L, at_(2, -180, -60), at_(2, 180, -60), 'eth', 0), K.wire(L, at_(2, -180, 10), at_(2, 180, 10), 'fiber', 0), K.wire(L, at_(2, -180, 80), at_(2, 180, 80), 'air', 0)];
+  cw.forEach((w, i) => { tl.set(w.g, {opacity: 0}, 0); K.drawIn(tl, w, at(3) + .5 + i * .6, .5) });
+  K.show(tl, lbl(2, 0, 140, 'how it travels, not what it means', C.amber, 20), at(3) + 2.6);
+  /* 4: packets with two addresses */
+  focus(3, at(4));
+  const pp = K.packet(L, {src: 1, dst: 1, s: 1.6}); tl.set(pp, {x: T[3][0], y: T[3][1] - 20}, 0); tl.to(pp, {opacity: 1, duration: .4}, at(4) + .5);
+  K.show(tl, [lbl(3, -120, 100, 'source', C.sig), lbl(3, 120, 100, 'destination', C.red)], at(4) + 1.4);
+  /* 5: LAN, WAN, internet */
+  focus(4, at(5));
+  const [lx, ly] = at_(4, -120, 0); const lan = el('ellipse', {cx: lx, cy: ly, rx: 100, ry: 70, fill: 'none', stroke: C.sig, 'stroke-width': 4, 'stroke-dasharray': '10 8', opacity: 0}, L);
+  const ww = K.wire(L, at_(4, -20, 0), at_(4, 160, 0), 'wan', -40); tl.set(ww.g, {opacity: 0}, 0);
+  const ic = dv(4, 'cloud', 180, 20, .35);
+  K.show(tl, lan, at(5) + .4); K.drawIn(tl, ww, at(5) + 1.6); K.pop(tl, ic, at(5) + 2.6);
+  K.show(tl, [lbl(4, -120, 110, 'LAN', C.sig), lbl(4, 60, 110, 'WAN', '#B9A8FF'), lbl(4, 180, 110, 'internet', C.white)], at(5) + 3.4);
+  /* 6: clients ask, servers answer */
+  focus(5, at(6));
+  const c6 = dv(5, 'laptop', -150, 40, .4), s6 = dv(5, 'server', 160, 60, .35), w6 = K.wire(L, at_(5, -100, 10), at_(5, 120, 10), 'eth', -30); tl.set(w6.g, {opacity: 0}, 0);
+  K.pop(tl, [c6, s6], at(6) + .4, {S}); tl.to(w6.g, {opacity: 1, duration: .3}, at(6) + .8);
+  K.send(S, tl, w6, at(6) + 1.2, {dur: 1, color: C.sig, item: K.packet(L, {s: .5, color: C.sig})}); K.send(S, tl, w6, at(6) + 2.6, {dur: 1, reverse: true, item: K.packet(L, {s: .5})});
+  /* 7: every problem is a break; finding it is troubleshooting */
+  focus(6, at(7));
+  const c7 = [K.wire(L, at_(6, -200, 20), at_(6, -60, 20), 'eth', 0), K.wire(L, at_(6, -60, 20), at_(6, 80, 20), 'eth', 0), K.wire(L, at_(6, 80, 20), at_(6, 200, 20), 'eth', 0)];
+  c7.forEach((w, i) => { tl.set(w.g, {opacity: 0}, 0); K.drawIn(tl, w, at(7) + .4 + i * .2, .4) });
+  const bk = K.brk(L, ...at_(6, 10, 20)); tl.set(bk, {scale: .6}, 0); tl.to(bk, {opacity: 1, duration: .3}, at(7) + 1.6); PQA.cue(S, at(7) + 1.6, 'thud');
+  const lz = lens(L); tl.set(lz, {scale: .6, x: at_(6, -200, -40)[0], y: at_(6, -200, -40)[1]}, 0); tl.to(lz, {opacity: 1, duration: .3}, at(7) + 1.8); tl.to(lz, {x: at_(6, 10, -40)[0], duration: 1.2, ease: 'power2.inOut'}, at(7) + 1.9);
+  K.show(tl, lbl(6, 0, 120, 'find the break', C.red), at(7) + 2.6);
+  /* pull back over the whole board */
+  cam(S, tl, at(7) + 3.4, {x: 790, y: 650, z: .62, dur: 1.6});
+};
+
+/* 24 · What comes next: open the device itself */
+SCENES5['e01-24'] = (S, tl, at) => {
+  K.field(S);
+  const L = S.L.main;
+  const lp = K.dev(L, 'laptop', 800, 640, 1.6); K.pop(tl, lp, at(0) + .3, {S});
+  const nx = say(S, tl, 800, 170, 'Next: inside the device', at(0) + .5, 58);
+  /* s1: dive in: what is inside */
+  unsay(tl, nx, at(1));
+  cam(S, tl, at(1), {x: 800, y: 560, z: 3, dur: 1.2, ease: 'power3.in'});
+  const cover = el('circle', {cx: 800, cy: 450, r: 0, fill: '#0A2232'}, S.L.ui);
+  tl.fromTo(cover, {attr: {r: 0}}, {attr: {r: 1100}, duration: .6, ease: 'power3.in'}, at(1) + .6);
+  const OX = 4000, OY = 450;
+  const board = el('g', {}, L); el('rect', {x: OX - 900, y: OY - 600, width: 1800, height: 1200, fill: '#0A2232'}, board); el('rect', {x: OX - 640, y: OY - 340, width: 1280, height: 680, rx: 30, fill: 'url(#g-board)'}, board);
+  const part = (x, y, w, h, fill, label, c) => { const g = el('g', {opacity: 0}, board); el('rect', {x: OX + x - w / 2, y: OY + y - h / 2, width: w, height: h, rx: 16, fill}, g); K.text(g, OX + x, OY + y + h / 2 + 46, label, {size: 34, color: c}); return g };
+  const parts = [part(-330, -80, 240, 240, 'url(#g-chip)', 'processor', C.sig), part(80, -150, 260, 110, '#1E7A4C', 'memory', '#7BF0A8'), part(80, 120, 260, 130, '#2A3068', 'storage', '#9FB1FF'), part(420, -20, 160, 200, '#3A2E7A', 'network card', C.amber)];
+  const os = K.tag(board, OX, OY - 270, 'operating system', {size: 34, stroke: '#B9A8FF'}), drv = K.tag(board, OX + 420, OY + 250, 'driver', {size: 30, stroke: C.amber});
+  tl.set(S.cam, {x: OX, y: OY, z: 2.2}, at(1) + 1.2); tl.call(() => PQA.applyCam(S), null, at(1) + 1.2);
+  tl.to(cover, {opacity: 0, duration: .5}, at(1) + 1.25);
+  cam(S, tl, at(1) + 1.2, {x: OX, y: OY, z: 1.1, dur: 1.6, ease: 'power3.out'});
+  parts.forEach((p, i) => K.show(tl, p, at(1) + 2 + i * 1.1));
+  K.show(tl, os, at(1) + 6); K.show(tl, drv, at(1) + 7);
+  /* s2: how the device turns a message into packets */
+  const pk = [0, 1, 2, 3].map(() => K.packet(board, {src: 1, dst: 1, s: .9}));
+  const path = `M${OX - 330},${OY - 80} C${OX - 100},${OY - 300} ${OX + 200},${OY + 40} ${OX + 420},${OY - 20} L${OX + 900},${OY - 20}`;
+  pk.forEach((p, i) => { tl.set(p, {opacity: 1}, at(2) + 1 + i * .5); tl.to(p, {duration: 2.6, ease: 'power1.inOut', motionPath: {path}}, at(2) + 1 + i * .5); tl.set(p, {opacity: 0}, at(2) + 3.6 + i * .5) });
+  PQA.cue(S, at(2) + 1, 'whoosh');
+  /* s3: see you in episode two */
+  const bye = say(S, tl, 800, 170, 'See you in episode 2', at(3) + .4, 62, C.amber);
+  cam(S, tl, at(3), {x: OX, y: OY - 60, z: .75, dur: 2});
+};
+})();
+
 const ABOUT5 = "Three test scenes for the rebuilt animation pipeline: illustrated vector art, a character rig, a parallax camera and particles, all timed to the narration. Scrub, pause or replay: the picture always matches the voice.";
 function route5() {
-  const ids = Object.keys(DATA5.scenes).filter(i => SCENES5[i]), id = ids.includes(location.hash.slice(2)) ? location.hash.slice(2) : ids[0];
+  const want = location.hash.slice(2), all = Object.keys(DATA5.scenes).filter(i => SCENES5[i]), id = all.includes(want) ? want : all[0], ids = all.filter(i => (i[0] === 'p') === (id[0] === 'p'));
   document.querySelector('.tabs5').innerHTML = ids.map(i => `<a href="#/${i}" ${i === id ? 'aria-current="page"' : ''}>${DATA5.scenes[i].kind}: ${DATA5.scenes[i].t}</a>`).join('');
   document.getElementById('h5').textContent = DATA5.scenes[id].t;
   document.getElementById('about5').textContent = ABOUT5;

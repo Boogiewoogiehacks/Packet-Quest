@@ -68,6 +68,17 @@
    ]
   },
   {
+   "name": "CCNA Lab",
+   "url": "./ccna.html#/",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Training Grounds",
    "url": "./grounds.html#/",
    "icons": [

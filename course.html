@@ -20020,6 +20020,8 @@ scene('e42-8', (S, L, tl, at, T, f) => {
   head(L, tl, at, [[0, 'host = wildcard 0.0.0.0', NET, 44], [2, 'any = 255.255.255.255', VIO, 44], [6, 'the "host subnet" slip', RED, 44]]);
   const b1 = bits(S, tl, at(1) + .2, [0, 0, 0, 0, 0, 0, 0, 0], {y: 330, label: 'every bit must match'});
   const b2 = bits(S, tl, at(3) + .2, [1, 1, 1, 1, 1, 1, 1, 1], {y: 560, label: 'every bit ignored'});
+  const eq = (k, l, r, col, off) => { const x = card(L, 480, 760, l, {size: 30, stroke: col}), y = card(L, 1060, 760, r, {size: 30, stroke: col}); K.show(tl, x, at(k) + .4); K.show(tl, y, at(k) + 3.2); for (let t0 = at(k) + 5.2; t0 < off - .8; t0 += 1.6) tl.to(y, {scale: 1.08, svgOrigin: '1060 760', duration: .35, yoyo: true, repeat: 1}, t0); K.hide(tl, [x, y], off) };
+  eq(0, 'host 10.1.1.5', '= 10.1.1.5  0.0.0.0', NET, at(2)); eq(2, 'any', '= 0.0.0.0  255.255.255.255', VIO, at(4));
   const rw = card(L, 800, 760, 'router shows "host 10.1.1.5"', {size: 24, stroke: C.mute}); K.show(tl, rw, at(4) + .3);
   K.hide(tl, rw, at(6)); const sl = card(L, 800, 760, 'host 10.1.1.0 → only the .0 address!', {size: 26, stroke: RED}); K.show(tl, sl, at(6) + .2);
   pulse(tl, [...b1, ...b2], at(1) + 1.2, T.d - .8, .15);

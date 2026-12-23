@@ -1218,7 +1218,8 @@ function hub() {
   const r = recommend(), due = KG.dueList();
   setView(`
   <header class="hero"><div><p class="kicker">Packet Quest</p><h1>The Networking Training Grounds</h1><p>Games that find what you don't know yet, teach it, and check that it sticks. Progress here and in the course share one skill map.</p></div></header>
-  <a class="card rec" href="hopfall.html"><span class="pill">New game</span><b>HOPFALL</b><span class="mute">A 3D roguelike built on what you learn here: ports, subnets, routes and spanning tree.</span></a>
+  <a class="card rec" href="nocarrier.html"><span class="pill">New horror game</span><b>NO CARRIER</b><span class="mute">Every door asks a question. Some of them lie, and something is listening. Best with headphones.</span></a>
+  <a class="card rec" href="hopfall.html"><span class="pill">Game</span><b>HOPFALL</b><span class="mute">A 3D roguelike built on what you learn here: ports, subnets, routes and spanning tree.</span></a>
   <a class="card rec" href="${r.href}"><span class="pill">Recommended next</span><b>${esc(r.t)}</b><span class="mute">${esc(r.why)}</span></a>
   <div class="games">${GORDER.map(g => { const G = GAMES[g], m = gameMastery(g), S = gs(g), i = stepIndex(g);
     return `<article class="card game g-${G.icon}">

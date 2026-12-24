@@ -79,6 +79,17 @@
    ]
   },
   {
+   "name": "Late Shift",
+   "url": "./office.html",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "TIER ONE",
    "url": "./tierone.html",
    "icons": [

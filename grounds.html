@@ -14,7 +14,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <meta name="theme-color" content="#0a8571">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1418">
-<script src="pwa.js"></script><!--/PWA-->
+<script src="pwa.js"></script>
+<script src="snd.js"></script><!--/PWA-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +139,7 @@ form.cli{display:flex;gap:6px;align-items:center}form.cli .pr{font-size:13px;col
 </style>
 </head>
 <body>
-<header class="top"><a class="home" href="index.html" aria-label="Back to the course home">‹ Course</a><nav><a href="#/">Games</a><a href="#/map">Skills</a><a href="#/review">Review</a></nav><button class="chip" id="b-sound" aria-pressed="true">Sound on</button></header>
+<header class="top"><a class="home" href="index.html" aria-label="Back to the course home">‹ Course</a><nav><a href="#/">Games</a><a href="#/map">Skills</a><a href="#/review">Review</a></nav><span data-snd-slot></span></header>
 <main id="view" tabindex="-1"></main>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -1181,15 +1182,7 @@ const nextSeed = () => (SEED = (SEED * 1103515245 + 12345) >>> 0);
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200) }
 
 /* optional sound: short, quiet tones */
-let AC = null;
-function tone(kind) {
-  if (!KD.set.sound) return;
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = {good: [660, 880], bad: [300, 220], done: [523, 659, 784]}[kind] || [440];
-    notes.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, AC.currentTime + i * .09); g.gain.linearRampToValueAtTime(.06, AC.currentTime + i * .09 + .01); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + i * .09 + .22); o.connect(g).connect(AC.destination); o.start(AC.currentTime + i * .09); o.stop(AC.currentTime + i * .09 + .25) });
-  } catch (e) {}
-}
+function tone(kind) { const Q = window.PQSND; if (Q) Q.play({good: 'ok', bad: 'no', done: 'win'}[kind] || 'tap') }
 const VIEW = () => $('#view');
 function setView(html, title) { stopVideo(); VIEW().innerHTML = html; document.title = (title ? title + ' · ' : '') + 'Training Grounds'; window.scrollTo(0, 0); const h = VIEW().querySelector('h1,h2'); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
 function crumbs(parts) { return `<nav class="crumbs">${parts.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<i>›</i>')}</nav>` }
@@ -1218,8 +1211,9 @@ function hub() {
   const r = recommend(), due = KG.dueList();
   setView(`
   <header class="hero"><div><p class="kicker">Packet Quest</p><h1>The Networking Training Grounds</h1><p>Games that find what you don't know yet, teach it, and check that it sticks. Progress here and in the course share one skill map.</p></div></header>
-  <a class="card rec" href="tierone.html"><span class="pill">New game</span><b>TIER ONE</b><span class="mute">Your first IT job: endless workdays of calls, requests, computers and hackers.</span></a>
-  <a class="card rec" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">Every door asks a question. Some of them lie, and something is listening. Best with headphones.</span></a>
+  <a class="card rec" href="office.html"><span class="pill">New game</span><b>Late Shift</b><span class="mute">A full IT shift in first person: tickets, Windows, accounts and cables. After hours, something else is in the building.</span></a>
+  <a class="card rec" href="tierone.html"><span class="pill">Game</span><b>TIER ONE</b><span class="mute">Your first IT job: endless workdays of calls, requests, computers and hackers.</span></a>
+  <a class="card rec" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">Every door asks a question, and something is listening. Best with headphones.</span></a>
   <a class="card rec" href="hopfall.html"><span class="pill">Game</span><b>HOPFALL</b><span class="mute">A 3D roguelike built on what you learn here: ports, subnets, routes and spanning tree.</span></a>
   <a class="card rec" href="${r.href}"><span class="pill">Recommended next</span><b>${esc(r.t)}</b><span class="mute">${esc(r.why)}</span></a>
   <div class="games">${GORDER.map(g => { const G = GAMES[g], m = gameMastery(g), S = gs(g), i = stepIndex(g);
@@ -1694,8 +1688,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', () => {
-  const sb = $('#b-sound'); const paint = () => { sb.setAttribute('aria-pressed', !!KD.set.sound); sb.textContent = KD.set.sound ? '🔊' : '🔇'; sb.setAttribute('aria-label', KD.set.sound ? 'Sound on' : 'Sound off') };
-  sb.onclick = () => { KD.set.sound = !KD.set.sound; KG.Store.save(); paint() }; paint();
+
   if (!KG.Store.ok) toast('This browser view is not saving progress. Use the installed app or a normal browser tab.');
   route();
 });

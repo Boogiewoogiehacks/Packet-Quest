@@ -15,7 +15,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <meta name="theme-color" content="#0a8571">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1418">
-<script src="pwa.js"></script><!--/PWA-->
+<script src="pwa.js"></script>
+<script src="snd.js"></script><!--/PWA-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>.v2card{display:grid;gap:6px;margin:0 0 16px;text-decoration:none;color:inherit;border:2px solid currentColor}.v2card b{font-size:19px}.v2card .pill{justify-self:start}.pq-app-card{display:none!important}html[data-app=browser] .pq-app-card{display:grid!important}.v2card .v2go{font-weight:700;text-decoration:underline;min-height:44px;display:flex;align-items:center}</style>
@@ -82,7 +83,7 @@ h1[tabindex="-1"]:focus{outline:none}
 </style>
 <main id="main">
 <section class="view" id="v-today"><div class="wrap">
-<div class="hero">
+<div class="hero" style="position:relative"><span data-snd-slot style="position:absolute;right:14px;top:14px;z-index:2"></span>
 <div><span class="pill" style="background:#ffffff33;color:#fff">Zero to hero · networking and security</span><h1>Packet Quest</h1><p id="todayLine">Your networking session is ready.</p><div class="row"><button class="btn sun" id="startToday">Start</button><button class="btn alt" style="background:#ffffff22;color:#fff;border-color:#ffffff55" data-go="learn">Classic course</button></div></div>
 <div class="art" id="heroArt"></div>
 </div>
@@ -91,8 +92,9 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="card stat"><b id="stQuiz">0</b><span>exams passed</span></div>
 <div class="card stat"><b id="stLabs">0</b><span>studied today</span></div>
 </div>
-<a class="card v2card" href="tierone.html"><span class="pill">New game</span><b>TIER ONE</b><span class="mute">Work the IT help desk in 3D. Take calls, wire the network rack, build PCs, repair phones, and stop phishing, break-ins and malware. Endless workdays that get harder, with Regular, Endless and Hard modes. Works offline.</span></a>
-<a class="card v2card" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">First-person horror in a dead data center. Every door asks a networking or security question, some doors lie, and something hunts you by sound. New building every run. Works offline.</span></a>
+<a class="card v2card" href="office.html"><span class="pill">New game</span><b>Late Shift</b><span class="mute">Work a full IT shift in first person: tickets, calls, email, Windows, user accounts, printers and cables, in a building you walk through. After hours, something else is in there. Works offline.</span></a>
+<a class="card v2card" href="tierone.html"><span class="pill">Game</span><b>TIER ONE</b><span class="mute">Work the IT help desk in 3D. Take calls, wire the network rack, build PCs, repair phones, and stop phishing, break-ins and malware. Endless workdays that get harder, with Regular, Endless and Hard modes. Works offline.</span></a>
+<a class="card v2card" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">First-person horror in a dead data center. Every door asks a networking or security question, and something hunts you by sound. New building every run. Works offline.</span></a>
 <a class="card v2card" href="hopfall.html"><span class="pill">Game</span><b>HOPFALL: the 3D roguelike</b><span class="mute">Fight through the network one hop at a time. Three bosses, 32 upgrades, four weapons, and no two runs the same. Ports break shields, subnets call down strikes. Works offline.</span></a>
 <a class="card v2card" href="ccna.html#/"><span class="pill">New</span><b>CCNA Lab: simulator, auto quizzer and mastery map</b><span class="mute">A Cisco-style command line with 18 new guided labs plus the 11 course labs and a sandbox, unlimited practice questions tagged to every CCNA v2.0 objective, and Khan-style mastery levels with XP, streaks and badges. Works offline.</span><span class="v2go">Open the CCNA Lab</span></a>
 <a class="card v2card" href="grounds.html#/"><span class="pill">New</span><b>The Networking Training Grounds</b><span class="mute">Ten networking games, from Binary Breaker to Security Operations, plus new full-length episodes. Each game starts with a short diagnostic, skips what you already know, and teaches the gaps with short videos and hands-on practice.</span><span class="v2go">Open the Training Grounds</span></a>
@@ -360,8 +362,9 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;
 .sin{font:18px "JetBrains Mono",monospace;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:48px}
 </style>
 <section class="view" id="v-practice"><div class="wrap" style="max-width:760px">
-<a class="card v2card" style="margin-bottom:16px" href="tierone.html"><span class="pill">New game</span><b>TIER ONE</b><span class="mute">Work the IT help desk in 3D. Take calls, wire the network rack, build PCs, repair phones, and stop phishing, break-ins and malware. Endless workdays that get harder, with Regular, Endless and Hard modes. Works offline.</span></a>
-<a class="card v2card" style="margin-bottom:16px" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">First-person horror in a dead data center. Every door asks a networking or security question, some doors lie, and something hunts you by sound. New building every run. Works offline.</span></a>
+<a class="card v2card" style="margin-bottom:16px" href="office.html"><span class="pill">New game</span><b>Late Shift</b><span class="mute">Work a full IT shift in first person: tickets, calls, email, Windows, user accounts, printers and cables, in a building you walk through. After hours, something else is in there. Works offline.</span></a>
+<a class="card v2card" style="margin-bottom:16px" href="tierone.html"><span class="pill">Game</span><b>TIER ONE</b><span class="mute">Work the IT help desk in 3D. Take calls, wire the network rack, build PCs, repair phones, and stop phishing, break-ins and malware. Endless workdays that get harder, with Regular, Endless and Hard modes. Works offline.</span></a>
+<a class="card v2card" style="margin-bottom:16px" href="nocarrier.html"><span class="pill">Horror game</span><b>NO CARRIER</b><span class="mute">First-person horror in a dead data center. Every door asks a networking or security question, and something hunts you by sound. New building every run. Works offline.</span></a>
 <a class="card v2card" style="margin-bottom:16px" href="hopfall.html"><span class="pill">Game</span><b>HOPFALL: the 3D roguelike</b><span class="mute">Fight through the network one hop at a time. Three bosses, 32 upgrades, four weapons, and no two runs the same. Ports break shields, subnets call down strikes. Works offline.</span></a>
 <a class="card v2card" style="margin-bottom:16px" href="ccna.html#/"><span class="pill">New</span><b>CCNA Lab: simulator, auto quizzer and mastery map</b><span class="mute">A Cisco-style command line with 18 new guided labs plus the 11 course labs and a sandbox, unlimited practice questions tagged to every CCNA v2.0 objective, and Khan-style mastery levels with XP, streaks and badges. Works offline.</span><span class="v2go">Open the CCNA Lab</span></a>
 <a class="card v2card" style="margin-bottom:16px" href="grounds.html#/"><span class="pill">New</span><b>The Networking Training Grounds</b><span class="mute">Ten networking games, from Binary Breaker to Security Operations, plus new full-length episodes. Each game starts with a short diagnostic, skips what you already know, and teaches the gaps with short videos and hands-on practice.</span><span class="v2go">Open the Training Grounds</span></a>
@@ -401,8 +404,7 @@ label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;
 <p class="mute" style="margin:6px 0;font-size:14px">The studio narration was generated with Kokoro, an open-source neural voice model, and ships with the app, so it sounds the same everywhere and works without any voice settings. Any chapter without studio audio falls back to the device voice automatically.</p>
 <div id="sDev" hidden><label for="sVoice">Device voice</label><select id="sVoice"></select><div class="row" style="gap:8px;margin:8px 0;flex-wrap:wrap"><button class="btn small alt" id="sVTest" type="button">&#9654; Test with a tech sentence</button><span class="mute" id="sVoiceQ" style="font-size:14px" aria-live="polite"></span></div><p class="mute" style="font-size:14px">The best natural English voice is picked automatically from what this device offers. Device voices vary a lot, and the browser cannot measure how they sound, so use the test button to compare. The studio narrator is the same on every device. On iPhone you can download Enhanced or Premium voices in Settings, Accessibility, Spoken Content, Voices.</p></div>
 <label for="sRate">Speaking speed <span id="sRateV"></span></label><input type="range" id="sRate" min="0.75" max="2" step="0.05">
-<label for="sMus">Music volume</label><input type="range" id="sMus" min="0" max="1" step="0.05">
-<label for="sSfx">Sound effects volume</label><input type="range" id="sSfx" min="0" max="1" step="0.05">
+<button class="btn alt" type="button" id="sSnd" style="justify-self:start;margin:6px 0">Volume and sound test</button>
 <label class="chk"><input type="checkbox" id="sChk"> Checkpoint question between chapters</label>
 <label for="sRm">Motion</label><select id="sRm"><option value="auto">Follow my device setting</option><option value="on">Reduce motion</option><option value="off">Full animation</option></select>
 <label for="sFs">Text size</label><select id="sFs"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select>
@@ -480,21 +482,18 @@ const wordsMs=t=>t.split(/\s+/).length/2.55/(+(S.set.rate||1))*1000+700;
 
 /* ---------- sound: synthesized lo-fi music + effects ---------- */
 const A={ctx:null,mus:null,sfx:null,on:false,timer:null,beat:0,
- unlock(){if(this.ul)return;this.ul=1;try{const n=8000,b=new Uint8Array(44+n);const v=new DataView(b.buffer);const w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
-  let bin='';b.forEach(x=>bin+=String.fromCharCode(x));const el=document.createElement('audio');el.src='data:audio/wav;base64,'+btoa(bin);el.loop=true;el.setAttribute('playsinline','');el.volume=0.01;const p=el.play();if(p&&p.catch)p.catch(()=>{});this.el=el}catch(e){}},
- init(){this.unlock();if(this.ctx){try{this.ctx.resume()}catch(e){}return}try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C()}catch(e){return}
-  const c=this.ctx;this.master=c.createGain();this.master.connect(c.destination);
-  this.comp=c.createDynamicsCompressor();this.comp.connect(this.master);
-  this.mus=c.createGain();this.mus.gain.value=0;this.lp=c.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=1700;this.mus.connect(this.lp);this.lp.connect(this.comp);
-  this.sfx=c.createGain();this.sfx.gain.value=+(S.set.sfx??.5);this.sfx.connect(this.comp);
+ /* one engine for the whole app: channels, volumes and the first-tap unlock live in snd.js */
+ init(){const Q=window.PQSND;if(!Q)return;Q.unlock();if(this.ctx)return;const c=this.ctx=Q.ctx();if(!c)return;
+  this.mus=c.createGain();this.mus.gain.value=0;this.lp=c.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=1700;this.mus.connect(this.lp);this.lp.connect(Q.bus('music'));
+  this.sfx=Q.bus('fx');
   /* simple reverb */const len=c.sampleRate*2.2,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
-  this.rev=c.createConvolver();this.rev.buffer=ir;this.revG=c.createGain();this.revG.gain.value=.28;this.mus.connect(this.rev);this.rev.connect(this.revG);this.revG.connect(this.comp)},
- vol(){return +(S.set.mus??.35)*.22},
+  this.rev=c.createConvolver();this.rev.buffer=ir;this.revG=c.createGain();this.revG.gain.value=.28;this.mus.connect(this.rev);this.rev.connect(this.revG);this.revG.connect(Q.bus('music'))},
+ vol(){return .8},
  duck(d){if(!this.ctx||!this.on)return;const g=this.mus.gain,t=this.ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(d?this.vol()*.55:this.vol(),t,.4)},
  note(f,t,dur,type,g,dest){const c=this.ctx,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+Math.min(.08,dur/4));e.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(e);e.connect(dest||this.mus);o.start(t);o.stop(t+dur+.05)},
  CH:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],
  mf:m=>440*Math.pow(2,(m-69)/12),
- start(){this.init();if(!this.ctx||this.on)return;this.ctx.resume();this.on=true;this.next=this.ctx.currentTime+.1;this.beat=0;this.duck(false);
+ start(){this.init();if(!this.ctx||this.on)return;this.on=true;this.next=this.ctx.currentTime+.1;this.beat=0;this.duck(false);
   const spb=60/74;this.timer=setInterval(()=>{const c=this.ctx;while(this.next<c.currentTime+.6){const b=this.beat,ch=this.CH[Math.floor(b/8)%4],t=this.next;
    if(b%8===0)ch.forEach((m,i)=>{this.note(this.mf(m),t+i*.02,spb*8.2,'triangle',.05);this.note(this.mf(m+12),t,spb*8,'sine',.018)});
    if(b%8===0)this.note(this.mf(ch[0]-12),t,spb*3.5,'sine',.09);if(b%8===4)this.note(this.mf(ch[0]-12),t,spb*3,'sine',.07);
@@ -505,7 +504,7 @@ const A={ctx:null,mus:null,sfx:null,on:false,timer:null,beat:0,
  stop(){if(!this.on)return;this.on=false;clearInterval(this.timer);const t=this.ctx.currentTime;this.mus.gain.cancelScheduledValues(t);this.mus.gain.setTargetAtTime(0,t,.2)},
  noise(t,dur,g,freq,dest){const c=this.ctx,n=c.sampleRate*dur,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
   const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=freq;const e=c.createGain();e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(e);e.connect(dest);s.start(t)},
- fx(k){this.init();if(!this.ctx)return;this.ctx.resume();this.sfx.gain.value=+(S.set.sfx??.5);const c=this.ctx,t=c.currentTime,d=this.sfx;
+ fx(k){this.init();if(!this.ctx||this.ctx.state!=='running')return;const c=this.ctx,t=c.currentTime,d=this.sfx;
   if(k==='pop'){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(330,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(g);g.connect(d);o.start(t);o.stop(t+.2)}
   if(k==='zip'){const n=c.sampleRate*.35,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(3500,t+.3);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.34);s.connect(f);f.connect(g);g.connect(d);s.start(t)}
   if(k==='ding'){[1318.5,1975.5].forEach((f,i)=>this.note(f,t+i*.09,.6,'sine',.14,d))}
@@ -5083,11 +5082,11 @@ function voiceQ(){const q=$('#sVoiceQ');if(!q)return;if(!V.ok){q.textContent='Th
 $('#sVTest').onclick=()=>{if(!V.ok)return;const b=$('#sVTest');if(b.dataset.on){V.stop();delete b.dataset.on;b.innerHTML='&#9654; Test with a tech sentence';return}
  if(P.playing)P.pause();b.dataset.on=1;b.innerHTML='&#9632; Stop test';V.say(V.TEST,()=>{delete b.dataset.on;b.innerHTML='&#9654; Test with a tech sentence'})};
 $('#openSettings').onclick=()=>{$('#mSet').classList.add('on');fillVoices();$('#sMode').value=S.set.voice==='device'?'device':'studio';$('#sDev').hidden=S.set.voice!=='device';$('#sRate').value=S.set.rate||1;$('#sRateV').textContent=(+(S.set.rate||1)).toFixed(2)+'x';
- $('#sMus').value=S.set.mus??.35;$('#sSfx').value=S.set.sfx??.5;$('#sChk').checked=S.set.chk!==false;$('#sRm').value=S.set.rm||'auto';$('#sFs').value=S.set.fs||'m';$('#sTheme').value=S.set.theme||'auto';$('#sMode').focus()};
+ $('#sChk').checked=S.set.chk!==false;$('#sRm').value=S.set.rm||'auto';$('#sFs').value=S.set.fs||'m';$('#sTheme').value=S.set.theme||'auto';$('#sMode').focus()};
 $('#sMode').onchange=e=>{S.set.voice=e.target.value==='device'?'device':'studio';$('#sDev').hidden=S.set.voice!=='device';S.save()};
 $('#sVoice').onchange=e=>{S.set.dvoice=e.target.value;V.cur=V.list.find(v=>v.voiceURI===e.target.value)||V.cur;S.save();voiceQ()};
 $('#sRate').oninput=e=>{S.set.rate=+e.target.value;$('#sRateV').textContent=(+e.target.value).toFixed(2)+'x';if(NA.el){NA.el.playbackRate=S.set.rate;NA.el.defaultPlaybackRate=S.set.rate}S.save()};
-$('#sMus').oninput=e=>{S.set.mus=+e.target.value;S.save();if(A.on)A.duck(false)};$('#sSfx').oninput=e=>{S.set.sfx=+e.target.value;S.save();A.fx('pop')};
+$('#sSnd').onclick=()=>window.PQSND&&PQSND.panel();
 $('#sChk').onchange=e=>{S.set.chk=e.target.checked;S.save()};$('#sRm').onchange=e=>{S.set.rm=e.target.value;S.save();applyLook()};
 $('#sFs').onchange=e=>{S.set.fs=e.target.value;S.save();applyLook()};$('#sTheme').onchange=e=>{S.set.theme=e.target.value;S.save();applyLook()};
 $('#sTest').onclick=()=>{A.init();if(S.set.voice!=='device'&&AUD.c_what){P.pause();const el=NA.get();el.setAttribute('src','a/'+AUD.c_what.f);el.load();el.addEventListener('loadedmetadata',()=>{el.currentTime=AUD.c_what.p[0][0];el.playbackRate=+(S.set.rate||1);const p=el.play();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{if(!P.playing)el.pause()},9000)},{once:true});return}

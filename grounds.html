@@ -15,7 +15,8 @@
 <meta name="theme-color" content="#0a8571">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1418">
 <script src="pwa.js"></script>
-<script src="snd.js"></script><!--/PWA-->
+<script src="snd.js"></script>
+<script src="saves.js"></script><!--/PWA-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -1226,6 +1227,7 @@ function hub() {
   <div class="card"><h2>Video Academy: full episodes</h2><p class="mute">Complete lessons of 20 minutes or more, in parts you control, with three checkpoints each. They never move on by themselves.</p><ul class="eps">${MICRO.videos.filter(v => v.full).map(v => `<li><a href="#/v/${v.id}">${esc(v.t)}</a> <span class="mute">${Math.round(MICRO.timing[v.id].slice(-1)[0][1] / 60)} min · ${v.segs.length} parts</span></li>`).join('')}</ul></div>
   <div class="row2"><a class="card mini" href="#/map"><b>Your skill map</b><span class="mute">What you know, what's shaky, what's missing, and what's due.</span></a>
   <a class="card mini" href="#/review"><b>Review</b><span class="mute">${due.length ? due.length + ' due now' : 'Nothing due. Next: ' + nextDueText()}</span></a></div>
+  <p><button class="btn alt" data-saves>Save files</button> <span class="mute small">Your progress saves after every answer.</span></p>
   <p class="mute small">All networks here are simulated: no packet leaves your phone.</p>`);
 }
 function nextDueText() { const t = Object.values(KD.con).filter(s => s.box >= 0).map(s => s.due); if (!t.length) return 'after you master a skill'; const d = Math.min(...t); return new Date(d).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) }

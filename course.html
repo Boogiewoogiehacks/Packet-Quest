@@ -55,25 +55,47 @@ main{max-width:860px;margin:0 auto;padding:14px 14px 80px}
 .s4card[hidden]{display:none}.s4card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(3px);animation:card4 .6s}.s4card b{font:800 clamp(24px,6vw,44px) 'Baloo 2',sans-serif}.s4card span{font-weight:700;color:var(--mute);font-size:clamp(15px,3vw,20px)}@keyframes card4{from{opacity:0}}
 .stk{position:absolute;display:grid;gap:4px;z-index:180}.si{display:flex;align-items:center;gap:6px;animation:bub4 .5s both;animation-delay:calc(var(--i)*.15s)}.si img{width:56px}.si span{background:var(--card);border-radius:8px;padding:1px 8px;font-weight:800;font-size:14px}
 .bits4{position:absolute;transform:translateX(-50%);text-align:center;z-index:180}.bits4 b{display:block;background:var(--card);border-radius:8px;padding:0 8px;margin-bottom:4px}.bits4 div{display:flex;gap:2px}.bits4 img{width:44px}.bits4 i{font-style:normal;font-weight:800;font-size:24px;padding:0 4px}
-.view4{position:relative;outline:none;border-radius:16px;overflow:hidden;background:#05071A;user-select:none;-webkit-user-select:none;touch-action:manipulation}.view4 .stage4{margin:0;border-radius:0}
-.vid4{position:relative}.tap4{position:absolute;inset:0;display:flex;z-index:3}.tz4{flex:1;cursor:pointer}
-.rip4{position:absolute;top:0;bottom:0;width:33%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 18px Nunito,sans-serif;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);opacity:0;pointer-events:none;z-index:4}.rip4.l{left:0}.rip4.r{right:0}.rip4.on4{animation:rip4 .6s ease-out}@keyframes rip4{0%{opacity:1}100%{opacity:0}}
-.ov4{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s}.view4.show4 .ov4,.view4:not(.playing4) .ov4,.view4.drag4 .ov4{opacity:1}.view4.show4 .ov4 *,.view4:not(.playing4) .ov4 *{pointer-events:auto}.view4.playing4:not(.show4){cursor:none}
-.cen4{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:0;background:rgba(5,7,26,.62);color:#fff;font:800 26px Nunito,sans-serif;cursor:pointer}
-.bot4{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 4px;background:linear-gradient(transparent,rgba(3,4,16,.82))}
-.scrub4{position:relative;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none;margin:0 6px}.chs4{display:flex;gap:3px;width:100%;height:5px}.ch4{position:relative;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden;min-width:2px}.ch4 i{position:absolute;left:0;top:0;bottom:0;width:0}.ch4 .pl4i{background:#FF3D57}.scrub4:hover .chs4,.view4.drag4 .chs4{height:8px}
+.view4{position:relative;outline:none;background:#000;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:5;border-radius:12px}.fr4{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:inherit}.vid4{position:absolute;left:0;top:0;width:100%;height:100%}.view4 .stage4{margin:0;border-radius:0;width:100%;height:100%}.view4 *{-webkit-tap-highlight-color:transparent}.view4 .fr4,.view4 .fr4 button{font-family:Roboto,Nunito,system-ui,sans-serif}
+.ic4{width:24px;height:24px;fill:currentColor;display:block;flex:none;pointer-events:none}
+.tap4{position:absolute;inset:0;display:flex;z-index:3}.tz4{flex:1;cursor:pointer}.view4.playing4:not(.show4) .tz4{cursor:none}.view4.big4 .tap4{touch-action:none}
+.rip4{position:absolute;top:0;bottom:0;width:36%;display:grid;place-content:center;justify-items:center;gap:4px;font-size:13px;background:rgba(255,255,255,.16);opacity:0;pointer-events:none;z-index:4}.rip4 b{font-weight:600}.rip4.l{left:0;border-radius:0 50% 50% 0/0 100% 100% 0}.rip4.r{right:0;border-radius:50% 0 0 50%/100% 0 0 100%}.rip4.l span{transform:scaleX(-1)}.rip4.on4{animation:rip4 .75s ease-out}@keyframes rip4{0%,60%{opacity:1}100%{opacity:0}}
+.fast4{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:none;align-items:center;gap:6px;background:rgba(0,0,0,.6);border-radius:99px;padding:5px 14px;font-weight:600;font-size:14px;z-index:6;pointer-events:none}.fast4 .ic4{width:18px;height:18px}.fast5 .fast4{display:flex}
+.bez4{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-content:center;opacity:0;pointer-events:none;z-index:6}.bez4 .ic4{width:32px;height:32px}.bez4.on4{animation:bez4 .55s ease-out}@keyframes bez4{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
+.say4{position:absolute;left:50%;top:11%;transform:translateX(-50%);background:rgba(0,0,0,.6);border-radius:4px;padding:6px 12px;font-weight:600;font-size:15px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:6;white-space:nowrap}.say4.on4{opacity:1}
+.spin4{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;pointer-events:none;z-index:4}.wait4 .spin4{opacity:1;animation:sp4 .9s linear infinite;transition:opacity .1s .4s}@keyframes sp4{to{transform:rotate(1turn)}}
+.cap4{position:absolute;left:6%;right:6%;bottom:calc(var(--h,220px)*.055);margin:0;text-align:center;z-index:4;pointer-events:none;transition:bottom .18s;font-size:clamp(14px,calc(var(--h,220px)*.043),28px);line-height:1.36;font-weight:500}.cap4 span{background:rgba(8,8,8,.75);padding:.1em .38em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px}.nocc4 .cap4,.pic4 .cap4,.view4:not(.begun4) .cap4{display:none}.seg4[aria-selected=true] .st4{color:inherit}.mse4 .view4.show4 .cap4,.mse4 .view4:not(.playing4) .cap4{bottom:74px}.tch4 .view4.show4 .cap4,.tipon4 .cap4{visibility:hidden}.tch4 .view4.drag4 .cap4{visibility:hidden}
+.ov4{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.show4 .ov4,.view4:not(.playing4) .ov4,.drag4 .ov4{opacity:1;visibility:visible}.ov4 button,.ov4 input,.ov4 .scrub4{pointer-events:auto}.tch4 .ov4{background:rgba(0,0,0,.45)}.tch4 .view4:not(.playing4):not(.show4) .ov4{opacity:0;visibility:hidden}.tch4 .drag4 .ov4{background:none}.tch4 .drag4 .top5,.tch4 .drag4 .mid4,.tch4 .drag4 .row5{opacity:0}.pic4 .ov4{z-index:10;background:none!important}.pic4 .ov4 *{visibility:hidden}.pic4 .ov4 .b-big,.pic4 .ov4 .b-exit,.pic4 .ov4 .b-big *,.pic4 .ov4 .b-exit *{visibility:visible}.pic4 .bot4{background:none!important}
+.top5{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:2px;padding:4px 6px}.ttl5{display:none;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;text-shadow:0 1px 3px rgba(0,0,0,.6)}.big4 .ttl5{display:block}.b-exit{display:none!important}.big4 .b-exit{display:grid!important}.mse4 .big4 .top5{padding:16px 20px 40px;background:linear-gradient(rgba(0,0,0,.6),transparent)}.mse4 .big4 .ttl5{font-size:20px}
+.mid4{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:min(12vw,64px);pointer-events:none}.mid4 .vb4{width:52px;height:52px;background:rgba(0,0,0,.35);border-radius:50%}.mid4 .b-play{width:66px;height:66px}.mid4 .b-play .ic4{width:38px;height:38px}.mid4 .vb4 .ic4{margin:auto}.wait4 .mid4 .b-play{opacity:0}.view4:not(.begun4) .mid4 .b-play{background:#FF0033}
+.cen4{display:none}.mse4 .view4:not(.begun4) .cen4{display:grid;place-content:center;position:absolute;left:50%;top:50%;width:84px;height:58px;margin:-29px -42px;border:0;border-radius:16px;background:#FF0033;color:#fff;z-index:6;cursor:pointer}.cen4 .ic4{width:34px;height:34px}
+.bot4{position:absolute;left:0;right:0;bottom:0}.mse4 .bot4{padding:44px 12px 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}.tch4 .bot4{padding:0}
+.scrub4{position:relative;height:18px;display:flex;align-items:center;cursor:pointer;touch-action:none}.scrub4:focus-visible{outline-offset:0}.tch4 .scrub4{height:26px;margin:-6px 0 0;align-items:flex-end}.chs4{display:flex;gap:2px;width:100%;height:3px;transition:height .1s}.ch4{position:relative;background:rgba(255,255,255,.28);overflow:hidden;min-width:2px}.ch4 i{position:absolute;left:0;top:0;bottom:0;width:0}.ch4 .buf4{background:rgba(255,255,255,.35)}.ch4 .hov4{background:rgba(255,255,255,.4)}.ch4 .pl4i{background:#FF0033}.scrub4:hover .chs4,.drag4 .chs4{height:5px}.mse4 .scrub4 .ch4:hover{transform:scaleY(1.7)}.big4 .chs4{height:4px}
 .pbar4{position:absolute;width:100%;height:0;overflow:hidden}.pbar4 i{display:block;height:100%;width:0}
-.thumb4{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FF3D57;transform:scale(0);transition:transform .15s}.scrub4:hover .thumb4,.view4.drag4 .thumb4,.view4.show4 .thumb4{transform:scale(1)}
-.tip4{position:absolute;bottom:26px;transform:translateX(-50%);background:rgba(3,4,16,.9);color:#fff;border-radius:8px;padding:4px 8px;font:700 13px Nunito,sans-serif;white-space:nowrap;text-align:center;pointer-events:none}.tip4 span{display:block}.tipc4{font-weight:600;opacity:.85;max-width:240px;overflow:hidden;text-overflow:ellipsis}
-.row5{display:flex;align-items:center;gap:2px;color:#fff}.vb4{min-width:40px;height:40px;border:0;background:transparent;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;border-radius:8px;padding:0 6px}.vb4:hover,.vb4:focus-visible{background:rgba(255,255,255,.14)}.vb4.b-cc[aria-pressed=true]{box-shadow:inset 0 -3px 0 #FF3D57}.vb4.b-cc[aria-pressed=false]{opacity:.6}
-.time4{font:700 13px Nunito,sans-serif;white-space:nowrap;margin:0 6px;color:#fff}.chn4{border:0;background:transparent;color:#fff;font:700 13px Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;cursor:pointer;padding:0 4px}.sp4{flex:1}
-@media (max-width:560px){.b-prev,.b-next,.chn4,.time4 .tc4+*{display:none}.vb4{min-width:34px;padding:0 3px;font-size:15px}.time4{font-size:12px;margin:0 2px}.cen4{width:56px;height:56px;font-size:22px}}
-.menu4[hidden]{display:none}.menu4{position:absolute;right:8px;bottom:62px;background:rgba(10,12,34,.95);color:#fff;border-radius:12px;padding:10px 12px;display:grid;gap:8px;font:700 14px Nunito,sans-serif;z-index:7}.menu4 label{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:34px}.menu4 select{min-height:34px;border-radius:8px;font:700 14px Nunito,sans-serif}
-.cap4{font-size:19px;font-weight:700;min-height:3.2em;margin:0;padding:10px 12px;color:#EEF2FF;background:#05071A}.view4.nocc4 .cap4{display:none}
-.view4.big4{position:fixed;z-index:60;inset:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.view4.big4 .vid4{width:min(100vw,calc((100vh - 5em) * 16 / 9))}.view4.big4 .cap4{text-align:center;font-size:18px;min-height:2.6em;width:100%}body.noscroll4{overflow:hidden}
-@media (orientation:portrait){.view4.big4:not(:fullscreen){inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:0 0}.view4.big4:not(:fullscreen) .vid4{width:min(100vh,calc((100vw - 5em) * 16 / 9))}}
-.end4{border:2px solid var(--sun);border-radius:14px;padding:12px;margin:8px;background:var(--card);color:var(--ink)}.view4.big4 .end4{position:absolute;inset:8% 10%;margin:0;overflow:auto;z-index:8}.row4{display:flex;flex-wrap:wrap;gap:6px}.up4{display:grid;gap:4px;margin:6px 0}.ttl4{margin:0 0 6px}
-.h4c{font-size:18px;margin:14px 2px 6px}.segs4{flex-direction:column;overflow:visible}.seg4{text-align:left;white-space:normal;border-radius:12px;min-height:44px;padding:6px 12px}.st4{display:inline-block;min-width:3.2em;color:var(--teal);font-weight:800}.keys4{margin:8px 2px 0}
+.thumb4{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#FF0033;transform:scale(0);transition:transform .12s;pointer-events:none}.tch4 .thumb4{top:auto;bottom:-5px;margin-top:0;transform:none}.scrub4:hover .thumb4{transform:none}.drag4 .thumb4{transform:scale(1.5)!important}.tch4 .view4:not(.big4) .thumb4{bottom:-5px}
+.tip4{position:absolute;bottom:26px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 0 4px #000;font-size:13px;font-weight:600}.tip4 span{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 auto}.pre4{width:192px;height:108px;border:2px solid #fff;border-radius:8px;overflow:hidden;margin:0 auto 6px;background:#000}.tch4 .pre4,.pre4[hidden]{display:none}.tch4 .tip4{bottom:36px;font-size:15px;background:rgba(0,0,0,.6);border-radius:8px;padding:5px 12px}
+.row5{display:flex;align-items:center;gap:2px;min-height:44px}.tch4 .row5{padding:0 4px 0 12px}
+.vb4{flex:none;display:grid;place-content:center;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;border-radius:50%;padding:0;position:relative}.vb4:disabled{opacity:.35;cursor:default}.mse4 .row5 .vb4:hover:not(:disabled){background:rgba(255,255,255,.12)}.view4 button:focus-visible,.view4 a:focus-visible,.b-vol:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.b-cc::after{content:'';position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:2px;background:#FF0033;transform:scaleX(0);transition:transform .12s}.b-cc[aria-pressed=true]::after{transform:none}.b-set .ic4{transition:transform .2s}.b-set[aria-expanded=true] .ic4{transform:rotate(30deg)}
+.b-anx i,.sw5{display:block;width:36px;height:14px;border-radius:9px;background:rgba(255,255,255,.35);position:relative;flex:none}.b-anx i::after,.sw5::after{content:'';position:absolute;left:0;top:-3px;width:20px;height:20px;border-radius:50%;background:#bbb;transition:transform .15s,background .15s}[aria-checked=true]>.sw5::after,.b-anx[aria-checked=true] i::after{transform:translateX(16px);background:#fff}[aria-checked=true]>.sw5,.b-anx[aria-checked=true] i{background:#FF0033}
+.vol4{display:flex;align-items:center}.b-vol{width:0;opacity:0;transition:width .16s,opacity .16s,margin .16s;-webkit-appearance:none;appearance:none;height:24px;background:none;cursor:pointer;margin:0}.vol4:hover .b-vol,.b-vol:focus-visible{width:64px;opacity:1;margin-right:8px}.b-vol::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fff var(--v,100%),rgba(255,255,255,.3) 0)}.b-vol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4.5px}.b-vol::-moz-range-track{height:3px;background:rgba(255,255,255,.3)}.b-vol::-moz-range-progress{height:3px;background:#fff}.b-vol::-moz-range-thumb{width:12px;height:12px;border:0;background:#fff}
+.time4{border:0;background:none;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;min-height:44px;padding:0 6px}.tch4 .time4{padding:0 6px 0 0}.chn4{display:flex;align-items:center;border:0;background:none;color:#fff;font-size:13px;font-weight:500;min-width:0;min-height:44px;cursor:pointer;padding:0 4px}.chn4 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chn4 .ic4{width:14px;height:14px;margin-left:3px}.sp4{flex:1}
+.lin4{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2);z-index:4;pointer-events:none;display:none}.lin4 i{display:block;height:100%;width:0;background:#FF0033}.tch4 .view4:not(.big4) .lin4{display:block}.tch4 .show4 .lin4{opacity:0}
+.shade4[hidden],.menu4[hidden],.end4[hidden]{display:none}.shade4{position:absolute;inset:0;z-index:7}
+.menu4{position:absolute;right:12px;bottom:70px;width:300px;max-width:calc(100% - 24px);max-height:calc(100% - 86px);overflow:auto;overscroll-behavior:contain;background:rgba(28,28,28,.96);border-radius:12px;padding:6px 0;z-index:8;color:#f1f1f1}.menu4 button,.menu4 .hd5{display:flex;width:100%;align-items:center;gap:14px;min-height:44px;padding:4px 16px;border:0;background:none;color:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}.menu4 button:hover{background:rgba(255,255,255,.1)}.menu4 span{flex:1;min-width:0}.menu4 em{font-style:normal;opacity:.7}.menu4 b{font-weight:500;color:#3ea6ff;min-width:3em}.menu4 .on5{background:rgba(255,255,255,.12)}.menu4 .hd5{border-bottom:1px solid rgba(255,255,255,.15);font-weight:700;cursor:default}.menu4 button.hd5{cursor:pointer}.ck5{width:24px;height:24px}
+.end4{padding:14px;background:var(--card);color:var(--ink);user-select:text}.view4>.end4{border-radius:0 0 12px 12px}.fr4>.end4{position:absolute;inset:0;z-index:9;overflow:auto;background:rgba(10,12,22,.93);color:#fff;padding:max(16px,calc(var(--h,400px)*.05)) max(16px,8%);--card:#1b2132;--ink:#fff;--line:#3a4360;--teal:#3fd6c4;--good:#3ddc84;--bad:#ff8a8a}.fr4>.end4 .btn4:not(.alt){color:#062a26}
+.fr4>.end4.up5{background:rgba(0,0,0,.85);display:grid;place-content:center;padding:8px}.up4{display:grid;justify-items:center;gap:6px;text-align:center}.up4 span{font-size:14px;opacity:.8}.up4 s{text-decoration:none}.up4>b{font-size:clamp(17px,calc(var(--h,300px)*.05),28px);line-height:1.2;max-width:26ch}.ring4{position:relative;width:64px;height:64px;border:0;background:rgba(0,0,0,.4);border-radius:50%;color:#fff;display:grid;place-content:center;cursor:pointer}.ring4 .ic4{width:32px;height:32px}.ring4 svg:first-child{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:rgba(255,255,255,.3);stroke-width:4}.ring4 .go5{stroke:#fff;stroke-dasharray:182.2;stroke-dashoffset:182.2}.ring4 .run5{animation:run5 8s linear forwards}@keyframes run5{to{stroke-dashoffset:0}}.up4 .row4{justify-content:center;gap:2px}.up4 .row4 button,.up4 .row4 a{border:0;background:none;color:#fff;font-size:14px;font-weight:600;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;border-radius:22px}.up4 .row4 :hover{background:rgba(255,255,255,.12)}
+.view4.big4{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;margin:0!important;border-radius:0;z-index:2000;overflow:hidden}:fullscreen .view4.big4{height:100%;width:100%}.big4 .fr4{position:absolute;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}.fr4.rot4{transform:rotate(90deg);transform-origin:0 0}html.noscroll4,html.noscroll4 body{overflow:hidden;background:#000}
+.big4 .fr4{--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}.big4 .rot4{--l:env(safe-area-inset-top,0px);--r:env(safe-area-inset-bottom,0px);--b:env(safe-area-inset-left,0px);--t:env(safe-area-inset-right,0px)}
+.big4 .bot4{padding-left:max(16px,var(--l));padding-right:max(16px,var(--r));padding-bottom:max(12px,var(--b))}.tch4 .big4 .row5{padding:0}.tch4 .big4 .top5{padding:max(8px,var(--t)) max(12px,var(--r)) 0 max(8px,var(--l))}.big4 .menu4{right:max(16px,var(--r));bottom:max(16px,var(--b));max-height:calc(100% - 32px)}.mse4 .big4 .menu4{bottom:76px;max-height:calc(100% - 100px)}.big4 .fr4>.end4{padding-left:max(8%,var(--l));padding-right:max(8%,var(--r))}.tch4 .big4 .mid4{gap:min(14vw,110px)}.tch4 .big4 .mid4 .vb4{width:60px;height:60px}.tch4 .big4 .mid4 .b-play{width:78px;height:78px}
+@media (pointer:coarse){.view4:not(.big4) .menu4{position:fixed;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:62vh;border-radius:16px 16px 0 0;padding:8px 0 max(12px,env(safe-area-inset-bottom));z-index:2001;background:#212121}.view4:not(.big4) .menu4 button{min-height:50px;font-size:16px}.view4:not(.big4) .shade4{position:fixed;background:rgba(0,0,0,.5);z-index:2000}.view4.men4:not(.big4){z-index:2000}.view4:not(.big4) .fr4{overflow:visible}.view4:not(.big4) .vid4{overflow:hidden}}
+/* the watch page: the picture runs edge to edge and stays on top while the chapters scroll under it */
+.watch4 .pl4{border:0;background:none;padding:0}.watch4 h1{font-size:22px;margin:12px 0 2px}.keys4{margin:4px 0 0}.keys4 a{color:inherit}.seg4 em{font-style:normal;font-size:12px;background:var(--tealL);color:var(--teal);border-radius:8px;padding:0 7px;margin-left:4px}
+@media (max-width:888px){.watch4 main{padding-top:0}.watch4 .view4:not(.big4){margin:0 -14px;border-radius:0}.watch4 .view4:not(.big4)>.end4{border-radius:0}}
+@media (max-width:888px) and (orientation:portrait){.watch4 .top4{position:static}.watch4 .view4:not(.big4):not(.ask4){position:sticky;top:0}}
+@media (min-width:1100px){.watch4 main{max-width:1080px}}.theater4 main{max-width:none;padding-top:0}.theater4 .view4:not(.big4){margin:0 -14px;border-radius:0}.theater4 .view4:not(.big4) .fr4{height:min(56.25vw,calc(100vh - 150px));aspect-ratio:auto}.theater4 .pl4>:not(.view4){max-width:1080px;margin-left:auto;margin-right:auto}
+.row4{display:flex;flex-wrap:wrap;gap:6px}.ttl4{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.rip4.on4,.bez4.on4{animation-duration:.4s}}
+.h4c{font-size:18px;margin:14px 2px 6px}.segs4{flex-direction:column;overflow:visible}.seg4{text-align:left;white-space:normal;border-radius:12px;min-height:44px;padding:6px 12px}.st4{display:inline-block;min-width:3.2em;color:var(--teal);font-weight:800}
 .pqa{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#090D28}.pqa svg,.pqa canvas{position:absolute;inset:0;width:100%;height:100%}.pqa canvas{pointer-events:none}.ib4[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .btn4{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--teal);color:#fff;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}.btn4.alt{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
 @media (prefers-color-scheme:dark){.btn4,.ib4.big{color:#062a26}}
@@ -171,6 +193,8 @@ const PQA = (() => {
   };
 
   /* ---------------- stage: layers with parallax, a canvas for light and particles ---------------- */
+  /* layout size, not the on-screen box: the player turns sideways on a phone held upright, and the on-screen box would swap width and height */
+  const box = e => ({width: e.clientWidth, height: e.clientHeight});
   function stage(root) {
     root.innerHTML = '';
     const wrap = document.createElement('div'); wrap.className = 'pqa'; root.appendChild(wrap);
@@ -187,7 +211,7 @@ const PQA = (() => {
     const ctx = cv.getContext('2d');
     const cam = {x: W / 2, y: H / 2, z: 1, r: 0, shake: 0, dz: 1, hz: 1, ez: 1};
     const S = {root, wrap, svg, svgUi, defs, L, cv, ctx, cam, factors, W, H, ambient: [], particles: [], dpr: 1, t: 0, tw: 0};
-    const fit = () => { const r = wrap.getBoundingClientRect(); S.dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * S.dpr); cv.height = Math.round(r.height * S.dpr); S.scale = r.width / W; drawFx(S) };
+    const fit = () => { const r = box(wrap); S.dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * S.dpr); cv.height = Math.round(r.height * S.dpr); S.scale = r.width / W; drawFx(S) };
     S.fit = fit; new ResizeObserver(fit).observe(wrap); fit();
     applyCam(S);
     return S;
@@ -210,7 +234,7 @@ const PQA = (() => {
     const c = S.cam, z = 1 + (c.z * (c.hz || 1) - 1) * f, cx = W / 2 + (c.x - W / 2) * f, cy = H / 2 + (c.y - H / 2) * f;
     const px = W / 2 + (x - cx) * z, py = H / 2 + (y - cy) * z;
     /* the svg uses "slice": work out the visible box */
-    const r = S._wr || S.wrap.getBoundingClientRect(), sc = Math.max(r.width / W, r.height / H), ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
+    const r = S._wr || box(S.wrap), sc = Math.max(r.width / W, r.height / H), ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
     return [(ox + px * sc) * S.dpr, (oy + py * sc) * S.dpr, z * sc * S.dpr];
   }
 
@@ -220,7 +244,7 @@ const PQA = (() => {
   function addParticles(S, p) { S.particles.push(Object.assign({seed: S.particles.length * 17 + 3, f: 1}, p)); return p }
   function drawFx(S) {
     const g = S.ctx, t = S.t; if (!g) return;
-    S._wr = S.wrap.getBoundingClientRect();   /* once per frame, not once per particle */
+    S._wr = box(S.wrap);   /* once per frame, not once per particle */
     g.clearRect(0, 0, S.cv.width, S.cv.height);
     for (const p of S.particles) {
       if (p.t0 != null && t < p.t0) continue;
@@ -26324,6 +26348,14 @@ function home4() {
 }
 
 /* ---------- the episode player ---------- */
+/* player icons, drawn for this app */
+const IC4 = (() => { const i = (d, x = '') => `<svg class="ic4" viewBox="0 0 24 24" aria-hidden="true" ${x}>${d}</svg>`, p = d => i(`<path d="${d}"/>`), l = d => i(`<path d="${d}"/>`, 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'); return {
+  play: p('M7 4.6v14.8a.8.8 0 0 0 1.2.7l12-7.4a.8.8 0 0 0 0-1.4l-12-7.4A.8.8 0 0 0 7 4.6z'), pause: p('M6 4.5h4v15H6zM14 4.5h4v15h-4z'), next: p('M5 5v14l10.5-7zM17 5h2.4v14H17z'), prev: p('M19 5v14L8.5 12zM4.6 5H7v14H4.600z'), ff: p('M3 6v12l8.5-6zM12.5 6v12l8.5-6z'),
+  vol: i('<path d="M3 9v6h4l5 4.500V4.500L7 9z"/><path d="M15 8.500a5 5 0 0 1 0 7M17.5 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'), vol1: i('<path d="M3 9v6h4l5 4.500V4.500L7 9z"/><path d="M15 8.500a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'), mute: i('<path d="M3 9v6h4l5 4.500V4.500L7 9z"/><path d="M15.5 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+  cc: i('<path fill-rule="evenodd" d="M4.5 5h15A1.5 1.5 0 0 1 21 6.500v11a1.5 1.5 0 0 1-1.5 1.500h-15A1.5 1.5 0 0 1 3 17.500v-11A1.5 1.5 0 0 1 4.5 5zM5.5 11v2h3v-2zm5 0v2h8v-2zm-5 4v1.800h8V15zm10 0v1.800h3V15z"/>'),
+  gear: i('<path fill-rule="evenodd" d="M10 2.500h4l.6 2.7 1.7 1 2.7-.9 2 3.4-2.1 1.900v2l2.1 1.9-2 3.4-2.7-.9-1.7 1-.6 2.700h-4l-.6-2.7-1.7-1-2.7.9-2-3.4 2.1-1.900v-2L3 8.700l2-3.4 2.7.9 1.7-1zM12 8.300a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.400z"/>'),
+  full: l('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'), small: l('M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'), wide: i('<rect x="3" y="7" width="18" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>'), down: l('M5 9l7 7 7-7'), more: l('M9 5l7 7-7 7'), back: l('M15 5l-7 7 7 7'), tick: l('M5 12.500l4.5 4.500L19 7.5'), speed: i('<path d="M4.5 17.500a9 9 0 1 1 15 0M12 13.500l4-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="2"/>')} })();
+let CARRY4 = null;   /* what the next episode should keep: full screen, and playing */
 let ST4 = null;
 function stop4() { if (ST4) { ST4(); ST4 = null } }
 function player4(id) {
@@ -26339,41 +26371,29 @@ function player4(id) {
   const fmt = x => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0') };
   const nxt = list[idx + 1] && built(list[idx + 1].id) ? list[idx + 1] : null;
   if (P4.cc === undefined) P4.cc = true;
-  view4(`<nav class="crumbs4"><a href="#/">Course</a> › Unit ${CUR.units.indexOf(list[idx].unit) + 1}</nav><h1>Episode ${idx + 1}: ${H4(E.t)}</h1>
-  <div class="pl4"><div class="view4" tabindex="0" aria-label="Video player. Space to play or pause, J and L to skip 10 seconds, F for full screen, C for captions.">
-   <div class="vid4"><div class="stage4"></div>
-   <div class="tap4"><div class="tz4 l" data-d="-10"></div><div class="tz4 r" data-d="10"></div></div>
-   <div class="rip4 l" aria-hidden="true">−10 s</div><div class="rip4 r" aria-hidden="true">+10 s</div>
-   <div class="ov4">
-    <button class="cen4 b-bplay" aria-label="Play">▶</button>
-    <div class="bot4">
-     <div class="scrub4" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(D)}">
-      <div class="chs4">${R.map(([a, b], i) => `<span class="ch4" style="flex:${(b - a).toFixed(2)}"><i class="buf4"></i><i class="pl4i"></i></span>`).join('')}</div>
-      <div class="pbar4"><i></i></div><b class="thumb4"></b><div class="tip4" hidden><span class="tipt4"></span><span class="tipc4"></span></div>
-     </div>
-     <div class="row5">
-      <button class="vb4 b-play" aria-label="Play">▶</button><button class="vb4 b-back" aria-label="Back 10 seconds">⟲10</button><button class="vb4 b-fwd" aria-label="Forward 10 seconds">10⟳</button>
-      <button class="vb4 b-prev" aria-label="Previous chapter">⏮</button><button class="vb4 b-next" aria-label="Next chapter">⏭</button>
-      <span class="time4"><span class="tc4">0:00</span> / ${fmt(D)}</span><button class="chn4 b-chap" aria-label="Chapters"></button>
-      <span class="sp4"></span>
-      <button class="vb4 b-cc" aria-pressed="${!!P4.cc}" aria-label="Captions">CC</button>
-      <button class="vb4 b-set" aria-label="Settings" aria-expanded="false">⚙</button>
-      <button class="vb4 b-big" aria-label="Full screen">⛶</button>
-     </div>
-    </div>
-    <div class="menu4" hidden>
-     <label>Speed <select class="b-rate">${[.5, .75, 1, 1.25, 1.5, 1.75, 2].map(r => `<option value="${r}" ${r === (P4.speed || 1) ? 'selected' : ''}>${r === 1 ? 'Normal' : r + '×'}</option>`).join('')}</select></label>
-     ${V5 ? `<label><input type="checkbox" class="b-sfx" ${P4.sfx !== false ? 'checked' : ''}> Sound effects</label>` : ''}
-     <label><input type="checkbox" class="b-stop" ${P4.stopParts ? 'checked' : ''}> Pause after each part</label>
-     <label><input type="checkbox" class="b-auto" ${P4.autoNext !== false ? 'checked' : ''}> Autoplay next episode</label>
-    </div>
-   </div></div>
-   <p class="cap4" aria-live="polite"></p>
-   <div class="end4" hidden></div>
-  </div>
-  <p class="mute4 small4 keys4">${fmt(D)} · ${E.segs.length} chapters · Space play/pause · J/L ±10 s · ←/→ ±5 s · F full screen · C captions · double-tap a side on a phone</p>
-  <h2 class="h4c">Chapters</h2><div class="segs4" role="tablist">${E.segs.map((g, i) => `<button role="tab" class="seg4" data-i="${i}"><span class="st4">${fmt(R[i][0])}</span> ${i + 1}. ${H4(g.t)}${g.check ? ' · checkpoint' : ''}</button>`).join('')}</div>
+  const tch = matchMedia('(pointer:coarse)').matches, prv = list[idx - 1] && built(list[idx - 1].id) ? list[idx - 1] : null, carry = CARRY4;
+  const bt = (c, l, ic, x = '') => `<button class="vb4 ${c}" aria-label="${l}" title="${l}" ${x}>${ic}</button>`;
+  const auto = `<button class="vb4 b-anx" role="switch" aria-label="Autoplay next episode" title="Autoplay next episode" aria-checked="${P4.autoNext !== false}"><i></i></button>`, ccb = bt('b-cc', 'Captions (C)', IC4.cc, `aria-pressed="${!!P4.cc}"`), setb = bt('b-set', 'Settings', IC4.gear, 'aria-expanded="false"'), full = bt('b-big', 'Full screen (F)', IC4.full);
+  const pv = bt('b-prev', 'Previous episode', IC4.prev, prv ? '' : 'disabled'), nx = bt('b-next', 'Next episode', IC4.next, nxt ? '' : 'disabled'), pl = bt('b-play', 'Play', IC4.play), tm = `<button class="time4" aria-label="Time. Press to show time left"><span class="tc4">0:00</span> / <span class="td4">${fmt(D)}</span></button>`, ch = '<button class="chn4 b-chap" aria-label="Chapters" aria-expanded="false"></button>';
+  const scrub = `<div class="scrub4" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(D)}"><div class="chs4">${R.map(([a, b], i) => `<span class="ch4" style="flex:${(b - a).toFixed(2)}"><i class="buf4"></i><i class="hov4"></i><i class="pl4i"></i></span>`).join('')}</div><div class="pbar4"><i></i></div><b class="thumb4"></b><div class="tip4" hidden><div class="pre4"></div><span class="tipc4"></span><span class="tipt4"></span></div></div>`;
+  /* phones: big buttons in the middle, settings on top, the bar along the bottom. Computers: one row under the bar. */
+  const ov = tch ? `<div class="top5"><button class="vb4 b-exit" aria-label="Exit full screen">${IC4.down}</button><span class="ttl5">${H4(E.t)}</span><span class="sp4"></span>${auto}${ccb}${setb}</div><div class="mid4">${pv}${pl}${nx}</div><div class="bot4"><div class="row5">${tm}${ch}<span class="sp4"></span>${full}</div>${scrub}</div>`
+    : `<div class="top5"><span class="ttl5">${H4(E.t)}</span></div><div class="bot4">${scrub}<div class="row5">${pl}${nx}<span class="vol4">${bt('b-mute', 'Mute (M)', IC4.vol)}<input type="range" class="b-vol" min="0" max="100" value="100" aria-label="Volume"></span>${tm}${ch}<span class="sp4"></span>${auto}${ccb}${setb}${bt('b-wide', 'Theater mode (T)', IC4.wide)}${full}</div></div>`;
+  view4(`<div class="pl4 ${tch ? 'tch4' : 'mse4'}"><div class="view4" tabindex="0" aria-label="Video player. K plays and pauses, J and L skip 10 seconds, F is full screen, C is captions."><div class="fr4">
+   <div class="vid4"><div class="stage4"></div></div>
+   <div class="tap4"><div class="tz4 l" data-d="-10"></div><div class="tz4 c" data-d="0"></div><div class="tz4 r" data-d="10"></div></div>
+   <div class="rip4 l" aria-hidden="true"><span>${IC4.ff}</span><b></b></div><div class="rip4 r" aria-hidden="true"><span>${IC4.ff}</span><b></b></div>
+   <div class="fast4" aria-hidden="true">2× ${IC4.ff}</div><div class="bez4" aria-hidden="true"></div><div class="say4" aria-live="polite"></div><div class="spin4" aria-hidden="true"></div>
+   <p class="cap4" aria-live="off"><span></span></p>
+   <div class="ov4">${ov}</div><div class="lin4" aria-hidden="true"><i></i></div>
+   <button class="cen4 b-bplay" aria-label="Play">${IC4.play}</button>
+   <div class="shade4" hidden></div><div class="menu4" hidden></div>
+   </div><div class="end4" hidden></div></div>
+  <h1>${H4(E.t)}</h1><p class="mute4 small4 keys4"><a href="#/">Course</a>, unit ${CUR.units.indexOf(list[idx].unit) + 1}. Episode ${idx + 1} of ${list.length}, ${Math.round(D / 60)} minutes, ${E.segs.length} chapters.</p>
+  <p class="mute4 small4 keys4">${tch ? 'Tap for controls. Double-tap a side to skip 10 seconds. Press and hold for double speed.' : 'K play, J and L skip 10 seconds, arrows skip 5 and change volume, F full screen, T theater, C captions, M mute, &lt; and &gt; speed. Hold the mouse down for double speed.'}</p>
+  <h2 class="h4c">Chapters</h2><div class="segs4" role="tablist">${E.segs.map((g, i) => `<button role="tab" class="seg4" data-i="${i}"><span class="st4">${fmt(R[i][0])}</span> ${H4(g.t)}${g.check ? ' <em>question</em>' : ''}</button>`).join('')}</div>
   <details class="tr4"><summary>Transcript</summary>${E.segs.map((g, i) => `<h3>${fmt(R[i][0])} ${H4(g.t)}</h3><p>${H4(g.s.map(capOf).join(' '))}</p>`).join('')}</details></div>`, E.t);
+  CARRY4 = null;   /* only now: closing the last episode has to know that full screen carries on */
   const S = V5 ? null : S4.make($4('.stage4')), v4 = $4('.view4');
   let S5 = null, l5 = 0;
   function mount(i) {
@@ -26384,132 +26404,198 @@ function player4(id) {
     S5.si = i; S5.a = a; S5.sound = P4.sfx !== false; l5 = -1;
   }
   const A = new Audio(); A.preload = 'metadata'; A.src = AUD[id]; A.playbackRate = P4.speed || 1;
-  let si = 0, cur = -1, playing = false, clock = false, t = 0, last = 0, raf = 0, ok = true, held = -1, upTimer = 0, idle = 0, dragging = false;
-  const answered = {};
+  let si = 0, cur = -1, playing = false, clock = false, t = 0, last = 0, raf = 0, ok = true, held = -1, upTimer = 0, idle = 0, dragging = false, away = false, fast = false, left = false, dead = false;
+  const answered = {}, Q = s => $4(s, v4), end4 = Q('.end4'), fr = Q('.fr4'), vid = Q('.vid4'), ovl = Q('.ov4');
   A.onerror = () => { ok = false };
   /* follow the audio clock, unless the audio jumped away from where the picture is (a seek the server could not serve): then keep the picture's own clock */
-  const now = () => { if (playing && ok && !clock && !A.paused && A.readyState >= 2) { const c = A.currentTime; if (Math.abs(c - t) < 2.5) t = c; else { A.pause(); clock = true } } return t };
-  const setPlayIcon = () => { [$4('.b-play'), $4('.b-bplay')].forEach(b => { if (b) { b.textContent = playing ? '❚❚' : '▶'; b.setAttribute('aria-label', playing ? 'Pause' : 'Play') } }); v4.classList.toggle('playing4', playing) };
-  function show(j, instant) { if (j === cur) return; cur = j; const s = sents[j]; if (!V5) S4.render(S, E.segs[s.si], s.k, instant); $4('.cap4').textContent = s.cap; $$4('.seg4').forEach((b, i) => { b.setAttribute('aria-selected', i === s.si); b.classList.toggle('seen', i < s.si) }); $4('.b-chap').textContent = `${s.si + 1}. ${E.segs[s.si].t} ›` }
+  const now = () => { if (playing && ok && !clock && !A.paused && A.readyState >= 2) { const c = A.currentTime; if (away || Math.abs(c - t) < 2.5) { t = c; away = false } else { A.pause(); clock = true } } return t };
+  const setPlayIcon = () => { const b = Q('.b-play'); b.innerHTML = playing ? IC4.pause : IC4.play; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.title = playing ? 'Pause (K)' : 'Play (K)'; v4.classList.toggle('playing4', playing); if (playing) v4.classList.add('begun4'); try { navigator.mediaSession.playbackState = playing ? 'playing' : 'paused' } catch (e) {} };
+  /* captions: long sentences are shown a line or two at a time, in step with the voice */
+  const chunks = s => { if (s.ch) return s.ch; const W = s.cap.split(' '), out = []; let q = ''; for (const w of W) { if (q && (q + ' ' + w).length > 74) { out.push(q); q = w } else q = q ? q + ' ' + w : w } if (out.length && q.length < 16) { const all = out.pop() + ' ' + q, m = all.lastIndexOf(' ', all.length / 2); out.push(all.slice(0, m)); q = all.slice(m + 1) } out.push(q); let n = 0; const L = s.cap.length; return s.ch = out.map(o => { const a = n / L; n += o.length + 1; return [a, o] }) };
+  let capS = ''; const capAt = x => { const s = sents[cur]; if (!s) return; const c = chunks(s), f = (x - s.t0) / (s.t1 - s.t0 || 1); let o = c[0][1]; for (const k of c) if (f >= k[0]) o = k[1]; if (o !== capS) { capS = o; Q('.cap4 span').textContent = o } };
+  function show(j, instant) { if (j === cur) return; cur = j; const s = sents[j]; if (!V5) S4.render(S, E.segs[s.si], s.k, instant); $$4('.seg4').forEach((b, i) => { b.setAttribute('aria-selected', i === s.si); b.classList.toggle('seen', i < s.si) }); Q('.b-chap').innerHTML = `<span>${H4(E.segs[s.si].t)}</span>${IC4.more}` }
+  const chI = $$4('.ch4', v4).map(c => [$4('.pl4i', c), $4('.buf4', c), $4('.hov4', c)]), fill = (k, x) => R.forEach(([a, b], i) => { const w = Math.max(0, Math.min(100, (x - a) / (b - a) * 100)).toFixed(1), e = chI[i][k]; if (e._w !== w) { e._w = w; e.style.width = w + '%' } });
+  let psec = -1; const pbar = Q('.pbar4 i'), thumb = Q('.thumb4'), line = Q('.lin4 i'), scEl = Q('.scrub4');
   function paint(x) {
-    const pc = Math.max(0, Math.min(100, x / D * 100));
-    $4('.pbar4 i').style.width = pc + '%'; $4('.thumb4').style.left = pc + '%'; $4('.tc4').textContent = fmt(x); $4('.scrub4').setAttribute('aria-valuenow', Math.round(x)); $4('.scrub4').setAttribute('aria-valuetext', `${fmt(x)} of ${fmt(D)}, chapter ${segAt(x) + 1}`);
-    $$4('.ch4').forEach((c, i) => { const [a, b] = R[i]; c.querySelector('.pl4i').style.width = Math.max(0, Math.min(100, (x - a) / (b - a) * 100)) + '%' });
+    const pc = Math.max(0, Math.min(100, x / D * 100)) + '%'; pbar.style.width = pc; thumb.style.left = pc; line.style.width = pc; fill(0, x);
+    const s = Math.floor(x); if (s === psec) return; psec = s; Q('.tc4').textContent = left ? '-' + fmt(D - x) : fmt(x); scEl.setAttribute('aria-valuenow', Math.round(x)); scEl.setAttribute('aria-valuetext', `${fmt(x)} of ${fmt(D)}, chapter ${segAt(x) + 1}`);
+    let b = 0; for (let i = 0; i < A.buffered.length; i++) if (A.buffered.start(i) <= x + 1) b = Math.max(b, A.buffered.end(i)); fill(1, b);
   }
   /* save where they are, so the episode resumes there next time */
   let lastSave = 0; const remember = x => { if (Math.abs(x - lastSave) > 3) { lastSave = x; st.t = x; st.seg = segAt(x); save4() } };
   function render(x) {
     const s2 = segAt(x); if (s2 !== si) { si = s2; cur = -1 }
     let j = sents.findIndex(s => s.si === si && x < s.t1); if (j < 0) j = sents.map(s => s.si).lastIndexOf(si);
-    show(j);
+    show(j); capAt(x);
     if (V5) { mount(si); const loc = Math.min(x, R[si][1]) - S5.a; if (playing && l5 >= 0) PQA.playCues(S5, l5, loc); l5 = loc; PQA.seek(S5, loc, performance.now() / 1000) }
     paint(x);
   }
   function tick() {
-    const T0 = performance.now(); if (playing && (clock || !ok)) t += (T0 - last) / 1000 * (P4.speed || 1); last = T0;
-    let x = now(); const was = si;
+    cancelAnimationFrame(raf); if (dead) return;
+    const T0 = performance.now(); if (playing && (clock || !ok)) t += (T0 - last) / 1000 * (fast ? 2 : P4.speed || 1); last = T0;
+    let x = now(); const was = si; v4.classList.toggle('wait4', playing && ok && !clock && (A.readyState < 3 || A.seeking));
     /* reaching the end of a part: stop for its checkpoint (once), or if they asked to pause after each part */
     const end = R[was][1];
     if (playing && x >= end - .05 && held !== was && (was === R.length - 1 || (E.segs[was].check && !answered[was]) || P4.stopParts)) { held = was; t = Math.min(end, was + 1 < R.length ? R[was + 1][0] : end) - .06; pause(); render(t); segEnd(was); return }
     render(x); remember(x);
     if (playing) raf = requestAnimationFrame(tick);
   }
+  const asking = () => !end4.hidden && !!end4.querySelector('.opt4:not([disabled])');
   function play() {
-    const E2 = $4('.end4'); if (!E2.hidden && E2.querySelector('.opt4:not([disabled])')) return;
-    E2.hidden = true; clearInterval(upTimer); if (t >= D - .1) t = 0;
+    if (asking()) return;
+    closeEnd(); if (t >= D - .1) t = 0;
     playing = true; setPlayIcon(); last = performance.now(); held = -1; bump();
-    if (ok) { const want = t, go = () => { try { A.currentTime = want } catch (e) {} A.play().then(() => setTimeout(() => { if (playing && Math.abs(A.currentTime - want) > 2.5 && Math.abs(A.currentTime - t) > 2.5) { A.pause(); clock = true } }, 700)).catch(() => { clock = true }) }; if (A.readyState >= 1) go(); else { A.addEventListener('loadedmetadata', go, {once: true}); A.load(); setTimeout(() => { if (playing && A.paused) clock = true }, 4000) } }
+    if (ok) { clock = false; const want = t, go = () => { try { if (Math.abs(A.currentTime - want) > .05) A.currentTime = want } catch (e) {} A.play().then(() => setTimeout(() => { if (playing && Math.abs(A.currentTime - want) > 2.5 && Math.abs(A.currentTime - t) > 2.5) { A.pause(); clock = true } }, 700)).catch(() => { if (playing) clock = true }) }; if (A.readyState >= 1) go(); else { A.addEventListener('loadedmetadata', () => playing && go(), {once: true}); A.load(); setTimeout(() => { if (playing && A.paused) clock = true }, 4000) } }
     raf = requestAnimationFrame(tick);
   }
-  function pause() { playing = false; A.pause(); cancelAnimationFrame(raf); setPlayIcon(); bump() }
-  function seek(x, keepEnd) { t = Math.max(0, Math.min(D - .02, x)); held = -1; if (A.readyState >= 1) { try { A.currentTime = t } catch (e) {} } if (!keepEnd) { $4('.end4').hidden = true; clearInterval(upTimer) } cur = -1; if (V5) l5 = -1; render(t); remember(t); bump() }
+  function pause() { playing = false; A.pause(); cancelAnimationFrame(raf); v4.classList.remove('wait4'); setPlayIcon(); bump() }
+  function seek(x, keepEnd) { t = Math.max(0, Math.min(D - .02, x)); held = -1; if (A.readyState >= 1) { try { A.currentTime = t } catch (e) {} } if (!keepEnd || !asking()) closeEnd(); cur = -1; psec = -1; if (V5) l5 = -1; render(t); remember(t); bump() }
   function goSeg(i, auto) { i = Math.max(0, Math.min(E.segs.length - 1, i)); const wasP = playing; if (playing) pause(); seek(R[i][0] + .01); st.seg = i; save4(); if (auto || wasP) play() }
+  /* ---- questions and the end screen. In full screen, on a computer, and for "Up next" they sit on the picture; on a small phone picture a question opens under it */
+  let onPic = false; const placeEnd = () => { const pic = onPic || isBig() || fr.clientHeight > 380; if (pic && end4.parentNode !== fr) fr.appendChild(end4); else if (!pic && end4.parentNode !== v4) v4.appendChild(end4); v4.classList.toggle('ask4', !pic && !end4.hidden); v4.classList.toggle('pic4', pic && !end4.hidden) };
+  const closeEnd = () => { end4.hidden = true; clearInterval(upTimer); v4.classList.remove('ask4', 'pic4') };
   function segEnd(i) {
-    const E2 = $4('.end4'), g = E.segs[i], lastP = i === E.segs.length - 1; E2.hidden = false; bump();
+    const g = E.segs[i], lastP = i === E.segs.length - 1, E2 = end4; E2.hidden = false; E2.className = 'end4'; onPic = false; closeMenu(); bump();
     if (lastP) { st.done = st.done || Date.now(); st.t = 0; save4() }
-    const cont = () => lastP ? upNext() : `<div class="row4"><button class="btn4 b-cont">Continue ▶</button><button class="btn4 alt b-rep">Replay this part</button></div>`;
-    const wire = () => { const c = $4('.b-cont', E2); if (c) { c.onclick = () => { E2.hidden = true; seek(R[i + 1][0] + .01); play() }; c.focus({preventScroll: true}) } const r = $4('.b-rep', E2); if (r) r.onclick = () => goSeg(i, true); const n = $4('.b-cancel', E2); if (n) n.onclick = () => { clearInterval(upTimer); const s = $4('.up4 s', E2); if (s) s.textContent = '' } };
+    const cont = () => `<div class="row4"><button class="btn4 b-cont">Continue</button><button class="btn4 alt b-rep">Watch this part again</button></div>`;
+    const wire = () => { const c = $4('.b-cont', E2); if (c) { c.onclick = () => lastP ? upNext() : (seek(R[i + 1][0] + .01), play()); c.focus({preventScroll: true}) } const r = $4('.b-rep', E2); if (r) r.onclick = () => goSeg(i, true) };
     if (g.check && !answered[i]) {
       const q = g.check, order = q.opts.map((_, k) => k).sort(() => Math.random() - .5);
-      E2.innerHTML = `<p class="ttl4"><b>Checkpoint.</b> From memory, before you go on.</p><p class="q4">${H4(q.q)}</p><div class="opts4">${order.map(k => `<button class="opt4" data-i="${k}">${H4(q.opts[k])}</button>`).join('')}</div><div class="fb4"></div>`;
+      E2.innerHTML = `<p class="ttl4"><b>Checkpoint.</b> From memory, before you go on.</p><p class="q4">${H4(q.q)}</p><div class="opts4">${order.map(k => `<button class="opt4" data-i="${k}">${H4(q.opts[k])}</button>`).join('')}</div><div class="fb4"></div>`; placeEnd();
       $$4('.opt4', E2).forEach(b => b.onclick = () => {
         const k = +b.dataset.i, right = k === q.ans; answered[i] = 1; $$4('.opt4', E2).forEach(x => { x.disabled = true; if (+x.dataset.i === q.ans) x.classList.add('right'); if (x === b && !right) x.classList.add('wrong') });
         st.checks[i] = right ? 1 : 0; save4(); if (q.c && KG.CONCEPTS[q.c]) KG.record(q.c, right, 1, {game: 'course', stage: 'checkpoint'});
-        $4('.fb4', E2).innerHTML = `<p class="${right ? 'good4' : 'bad4'}"><b>${right ? 'Right.' : 'Not quite.'}</b> ${H4(q.why)}</p>` + cont(); wire(); if (lastP) startUp();
+        $4('.fb4', E2).innerHTML = `<p class="${right ? 'good4' : 'bad4'}"><b>${right ? 'Right.' : 'Not quite.'}</b> ${H4(q.why)}</p>` + cont(); wire(); $4('.fb4', E2).scrollIntoView({block: 'nearest'});
       });
       $4('.opt4', E2).focus({preventScroll: true});
       return;
     }
-    E2.innerHTML = (lastP ? '' : `<p class="ttl4">End of part ${i + 1}: ${H4(g.t)}</p>`) + cont(); wire(); if (lastP) startUp();
+    if (lastP) return upNext();
+    E2.innerHTML = `<p class="ttl4">End of chapter ${i + 1}: ${H4(g.t)}</p>` + cont(); placeEnd(); wire();
   }
   /* end of the episode: "Up next", counting down to the next episode unless autoplay is off or they cancel */
-  function upNext() { return `<p class="good4"><b>Episode finished.</b></p>${nxt ? `<div class="up4"><span class="mute4">Up next <s></s></span><b>Episode ${idx + 2}: ${H4(nxt.t)}</b><div class="row4"><a class="btn4 b-upgo" href="#/e/${nxt.id}">Play now ▶</a>${P4.autoNext !== false ? '<button class="btn4 alt b-cancel">Cancel</button>' : ''}</div></div>` : ''}<div class="row4"><button class="btn4 alt b-rep0">Watch again</button><a class="btn4 alt" href="#/">Course map</a></div>` }
-  function startUp() {
-    const E2 = $4('.end4'), r0 = $4('.b-rep0', E2); if (r0) r0.onclick = () => { clearInterval(upTimer); goSeg(0, true) };
-    if (!nxt || P4.autoNext === false) return; let n = 8; const s = $4('.up4 s', E2); s.textContent = `in ${n} s`;
-    clearInterval(upTimer); upTimer = setInterval(() => { n--; if (n <= 0) { clearInterval(upTimer); location.hash = '#/e/' + nxt.id } else s.textContent = `in ${n} s` }, 1000);
+  function upNext() {
+    const E2 = end4, au = nxt && P4.autoNext !== false; onPic = true; E2.className = 'end4 up5'; E2.hidden = false;
+    E2.innerHTML = nxt ? `<div class="up4"><span>${au ? 'Up next in <s>8</s>' : 'Up next'}</span><b>${H4(nxt.t)}</b><button class="ring4 b-upgo" aria-label="Play the next episode"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="go5${au ? ' run5' : ''}" cx="32" cy="32" r="29"/></svg>${IC4.next}</button><div class="row4">${au ? '<button class="b-cancel">Cancel</button>' : ''}<button class="b-rep0">Watch again</button><a href="#/">Course map</a></div></div>` : `<div class="up4"><b>That was the last episode.</b><div class="row4"><button class="b-rep0">Watch again</button><a href="#/">Course map</a></div></div>`;
+    placeEnd(); $4('.b-rep0', E2).onclick = () => goSeg(0, true); const g = $4('.b-upgo', E2), c = $4('.b-cancel', E2); if (g) g.onclick = () => jump(nxt);
+    if (!au) return; let n = 8; clearInterval(upTimer); upTimer = setInterval(() => { if (--n <= 0) { clearInterval(upTimer); jump(nxt) } else $4('s', E2).textContent = n }, 1000);
+    c.onclick = () => { clearInterval(upTimer); $4('.up4 span', E2).textContent = 'Up next'; $4('.go5', E2).classList.remove('run5'); c.remove() };
   }
-  /* controls fade while playing; any touch, move or key brings them back */
-  function bump() { v4.classList.add('show4'); clearTimeout(idle); if (playing && !dragging && $4('.menu4').hidden) idle = setTimeout(() => v4.classList.remove('show4'), 2600) }
-  const toggle = () => playing ? pause() : play();
-  const skip = d => { seek(now() + d, true); if (playing) { held = -1 } };
-  $4('.b-play').onclick = toggle; $4('.b-bplay').onclick = e => { e.stopPropagation(); toggle() };
-  $4('.b-back').onclick = () => skip(-10); $4('.b-fwd').onclick = () => skip(10);
-  $4('.b-prev').onclick = () => { const x = now(), i = segAt(x); goSeg(x - R[i][0] > 3 ? i : i - 1) }; $4('.b-next').onclick = () => goSeg(segAt(now()) + 1);
-  $4('.b-chap').onclick = () => { const h = $4('.h4c'); if (v4.classList.contains('big4')) setBig(false); h.scrollIntoView({behavior: 'smooth', block: 'start'}) };
-  /* tap: show the controls (or play/pause if they are already showing); double-tap a side: skip 10 s with a ripple */
-  let lastTap = 0, tapT = 0;
-  $$4('.tz4').forEach(z => z.addEventListener('click', e => {
-    const n = performance.now(), d = +z.dataset.d;
-    if (n - lastTap < 320) { clearTimeout(tapT); skip(d); const r = $4('.rip4.' + (d < 0 ? 'l' : 'r')); r.classList.remove('on4'); void r.offsetWidth; r.classList.add('on4'); lastTap = 0; return }
-    lastTap = n; const wasShown = v4.classList.contains('show4');
-    tapT = setTimeout(() => { if (e.pointerType === 'mouse' || matchMedia('(hover:hover)').matches) toggle(); else if (wasShown) { v4.classList.remove('show4') } else bump() }, 320);
-  }));
-  v4.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') bump() });
-  /* the scrubber: drag anywhere on it; hovering shows the time and chapter */
-  const sc = $4('.scrub4'), tip = $4('.tip4');
-  const xAt = e => { const r = sc.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * D };
-  const showTip = (e, x) => { tip.hidden = false; const r = sc.getBoundingClientRect(); tip.style.left = Math.max(60, Math.min(r.width - 60, e.clientX - r.left)) + 'px'; $4('.tipt4').textContent = fmt(x); $4('.tipc4').textContent = `${segAt(x) + 1}. ${E.segs[segAt(x)].t}` };
+  /* another episode, still in full screen and still playing */
+  const jump = e => { if (!e) return; CARRY4 = {big: isBig(), auto: autoBig, play: true}; location.hash = '#/e/' + e.id };
+  /* ---- controls fade while playing; any touch, move or key brings them back */
+  const hide = () => v4.classList.remove('show4');
+  function bump() { v4.classList.add('show4'); clearTimeout(idle); if (playing && !dragging && menu.hidden) idle = setTimeout(hide, tch ? 3000 : 2600) }
+  const bezel = (ic, tx) => { if (tch && !tx) return; const b = Q('.bez4'); b.innerHTML = ic; b.classList.remove('on4'); void b.offsetWidth; b.classList.add('on4'); if (tx) say(tx) };
+  let sayT = 0; const say = s => { const e = Q('.say4'); e.textContent = s; e.classList.add('on4'); clearTimeout(sayT); sayT = setTimeout(() => e.classList.remove('on4'), 900) };
+  const toggle = () => { playing ? pause() : play(); bezel(playing ? IC4.play : IC4.pause) };
+  const skip = d => { seek(now() + d, true) };
+  let run = 0, runT = 0; const ripple = d => { run = Math.sign(run) === Math.sign(d) ? run + d : d; const r = Q('.rip4.' + (d < 0 ? 'l' : 'r')); $4('b', r).textContent = Math.abs(run) + ' seconds'; r.classList.remove('on4'); void r.offsetWidth; r.classList.add('on4'); clearTimeout(runT); runT = setTimeout(() => run = 0, 800) };
+  const setSpeed = r => { P4.speed = r; A.playbackRate = r; save4() }, setFast = on => { if (on === fast) return; fast = on; A.playbackRate = on ? 2 : P4.speed || 1; v4.classList.toggle('fast5', on); if (on) hide() };
+  /* tap: show or hide the controls. Double-tap a side: skip, and keep tapping to skip further. Hold: double speed. Drag down in full screen: leave it. Pinch: fill the screen.
+     Mouse: click plays and pauses, double-click is full screen. */
+  const tap = Q('.tap4'), P = new Map(); let hold = 0, dn = null, lastTap = 0, lastZ = '', tapT = 0, pin = 0;
+  tap.addEventListener('contextmenu', e => e.preventDefault());
+  tap.addEventListener('pointerdown', e => { if (e.button) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 2) { const [a, b] = [...P.values()]; pin = Math.hypot(a[0] - b[0], a[1] - b[1]); clearTimeout(hold); dn = null; return } dn = {x: e.clientX, y: e.clientY, z: e.target.dataset.d, held: false}; clearTimeout(hold); hold = setTimeout(() => { if (dn && playing) { dn.held = true; setFast(true) } }, 500) });
+  tap.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (dn && !dn.held && Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 14) { clearTimeout(hold); dn.moved = true } });
+  const lift = e => {
+    if (!P.has(e.pointerId)) return; if (P.size === 2 && pin) { const [a, b] = [...P.values()], k = Math.hypot(a[0] - b[0], a[1] - b[1]) / pin; pin = 0; if (isBig() && Math.abs(k - 1) > .15) { v4.classList.toggle('fill4', k > 1); layout(); say(k > 1 ? 'Zoomed to fill' : 'Original') } }
+    P.delete(e.pointerId); clearTimeout(hold); const d0 = dn; dn = null; if (fast) return setFast(false); if (!d0 || e.type !== 'pointerup') return;
+    if (d0.moved) { const down = rot ? d0.x - e.clientX : e.clientY - d0.y; if (isBig() && e.pointerType !== 'mouse' && down > 70) setBig(false); return }
+    const n = performance.now(), d = +d0.z, m = e.pointerType === 'mouse'; if (!menu.hidden) return closeMenu();
+    if (m) { if (n - lastTap < 300) { clearTimeout(tapT); lastTap = 0; setBig(!isBig()); return } lastTap = n; tapT = setTimeout(toggle, 220); return }
+    if (d && lastZ === d0.z && n - lastTap < (run ? 700 : 320)) { clearTimeout(tapT); lastTap = n; skip(d); ripple(d); hide(); if (!playing) v4.classList.add('show4'); return }
+    lastTap = n; lastZ = d0.z; clearTimeout(tapT); const was = v4.classList.contains('show4'), f = () => was ? hide() : bump(); d ? tapT = setTimeout(f, 300) : f();
+  };
+  tap.addEventListener('pointerup', lift); tap.addEventListener('pointercancel', lift); addEventListener('pointerup', lift);
+  v4.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') bump() }); v4.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && playing && menu.hidden && !dragging) hide() });
+  Q('.b-play').onclick = () => { if (playing) return pause(); play(); if (tch && playing) { clearTimeout(idle); idle = setTimeout(hide, 900) } }; Q('.b-bplay').onclick = () => play();
+  Q('.b-prev') && (Q('.b-prev').onclick = () => jump(prv)); Q('.b-next').onclick = () => jump(nxt);
+  Q('.time4').onclick = () => { left = !left; psec = -1; paint(t) }; if (Q('.b-exit')) Q('.b-exit').onclick = () => setBig(false);
+  /* the bar: drag anywhere on it. While it is dragged the picture itself moves; with a mouse, a small preview shows the frame under the pointer */
+  const sc = scEl, tip = Q('.tip4'), pre = Q('.pre4'); let pv5 = null, pvR = 0;
+  const fAt = e => { const r = sc.getBoundingClientRect(); return Math.max(0, Math.min(1, rot ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width)) };
+  const preview = x => { if (!V5 || tch) return; cancelAnimationFrame(pvR); pvR = requestAnimationFrame(() => { const i = segAt(x), xs = sents.filter(s => s.si === i), a = xs[0].t0; try { if (!pv5 || pv5.si !== i) { if (pv5) PQA.dropCues(pv5); pv5 = mount5(pre, id + '-' + i, xs.map(s => s.t0 - a), xs.map(s => s.t1 - a), xs[xs.length - 1].t1 - a + .4); pv5.si = i; pv5.sound = false } PQA.seek(pv5, Math.min(x, R[i][1]) - a, 0) } catch (e) { pre.hidden = true } }) };
+  const showTip = f => { const x = f * D, w = sc.offsetWidth; tip.hidden = false; v4.classList.add('tipon4'); $4('.tipt4', tip).textContent = fmt(x); $4('.tipc4', tip).textContent = E.segs[segAt(x)].t; const h = tip.offsetWidth / 2; tip.style.left = Math.max(h, Math.min(w - h, f * w)) + 'px'; if (!dragging) { fill(2, x); preview(x) } };
   let resume = false;
-  sc.addEventListener('pointerdown', e => { dragging = true; resume = playing; if (playing) pause(); sc.setPointerCapture(e.pointerId); const x = xAt(e); seek(x); showTip(e, x); v4.classList.add('drag4') });
-  sc.addEventListener('pointermove', e => { const x = xAt(e); if (dragging) seek(x); if (dragging || e.pointerType === 'mouse') showTip(e, x) });
-  const up = () => { if (!dragging) return; dragging = false; tip.hidden = true; v4.classList.remove('drag4'); if (resume) play(); else bump() };
-  sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up); sc.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true });
-  sc.addEventListener('keydown', e => { const k = {ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30}[e.key]; if (k) { e.preventDefault(); skip(k) } else if (e.key === 'Home') { e.preventDefault(); seek(0) } else if (e.key === 'End') { e.preventDefault(); seek(D - .5) } });
-  /* settings, captions, full screen */
-  const menu = $4('.menu4'), sb = $4('.b-set');
-  sb.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; sb.setAttribute('aria-expanded', !menu.hidden); bump() };
-  menu.addEventListener('click', e => e.stopPropagation());
-  const cc = $4('.b-cc'), setCC = on => { P4.cc = on; cc.setAttribute('aria-pressed', on); v4.classList.toggle('nocc4', !on); save4() }; setCC(P4.cc !== false); cc.onclick = () => setCC(!P4.cc);
-  $4('.b-rate').onchange = e => { P4.speed = +e.target.value; A.playbackRate = P4.speed; save4() };
-  const sfx = $4('.b-sfx'); if (sfx) sfx.onchange = () => { P4.sfx = sfx.checked; if (S5) S5.sound = P4.sfx; save4() };
-  $4('.b-stop').onchange = e => { P4.stopParts = e.target.checked; save4() };
-  $4('.b-auto').onchange = e => { P4.autoNext = e.target.checked; save4() };
-  const setBig = on => { v4.classList.toggle('big4', on); document.body.classList.toggle('noscroll4', on); $4('.b-big').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); try { if (on && v4.requestFullscreen && !/iPhone/.test(navigator.userAgent)) v4.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen() } catch (e) {} bump() };
-  $4('.b-big').onclick = () => setBig(!v4.classList.contains('big4'));
-  const onFs = () => { if (!document.fullscreenElement && v4.classList.contains('big4')) setBig(false) }; document.addEventListener('fullscreenchange', onFs);
+  sc.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); dragging = true; resume = playing; if (playing) pause(); try { sc.setPointerCapture(e.pointerId) } catch (x) {} v4.classList.add('drag4'); const f = fAt(e); seek(f * D); showTip(f) });
+  sc.addEventListener('pointermove', e => { const f = fAt(e); if (dragging) seek(f * D); if (dragging || e.pointerType === 'mouse') showTip(f) });
+  const up = () => { if (!dragging) return; dragging = false; tip.hidden = true; v4.classList.remove('tipon4'); v4.classList.remove('drag4'); if (resume) play(); else bump() };
+  sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up); sc.addEventListener('pointerleave', () => { if (!dragging) { tip.hidden = true; v4.classList.remove('tipon4'); fill(2, 0) } });
+  sc.addEventListener('keydown', e => { const k = {ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30}[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); skip(k) } else if (e.key === 'Home') { e.preventDefault(); seek(0) } else if (e.key === 'End') { e.preventDefault(); seek(D - .5) } });
+  /* ---- settings and chapters: a panel on the picture, or a sheet from the bottom on a phone held upright */
+  const menu = Q('.menu4'), shade = Q('.shade4'), sb = Q('.b-set'), cb = Q('.b-chap'); let mk = '';
+  const row = (k, ic, n, v) => `<button data-k="${k}">${ic}<span>${n}</span><em>${v}</em></button>`, tog = (k, ic, n, on) => `<button data-k="${k}" role="switch" aria-checked="${on}">${ic}<span>${n}</span><i class="sw5"></i></button>`, spd = () => (P4.speed || 1) === 1 ? 'Normal' : P4.speed + '×';
+  function openMenu(k) {
+    mk = k; menu.innerHTML = k === 'speed' ? `<button data-k="main" class="hd5">${IC4.back}<span>Playback speed</span></button>` + [.25, .5, .75, 1, 1.25, 1.5, 1.75, 2].map(r => `<button data-r="${r}" role="radio" aria-checked="${r === (P4.speed || 1)}"><i class="ck5">${r === (P4.speed || 1) ? IC4.tick : ''}</i><span>${r === 1 ? 'Normal' : r}</span></button>`).join('')
+      : k === 'chap' ? `<div class="hd5"><span>Chapters</span></div>` + E.segs.map((g, i) => `<button data-c="${i}" class="${i === si ? 'on5' : ''}"><b>${fmt(R[i][0])}</b><span>${H4(g.t)}</span></button>`).join('')
+      : row('speed', IC4.speed, 'Playback speed', spd()) + tog('cc', IC4.cc, 'Captions', P4.cc !== false) + tog('auto', IC4.next, 'Autoplay next episode', P4.autoNext !== false) + (V5 ? tog('sfx', IC4.vol, 'Sound effects', P4.sfx !== false) : '') + tog('stop', IC4.pause, 'Pause after each chapter', !!P4.stopParts);
+    menu.hidden = shade.hidden = false; sb.setAttribute('aria-expanded', k !== 'chap'); cb.setAttribute('aria-expanded', k === 'chap'); v4.classList.add('men4'); bump(); const f = menu.querySelector('.on5,[aria-checked=true][data-r]') || menu.querySelector('button'); if (f) { f.focus({preventScroll: true}); if (f.offsetTop > menu.clientHeight - 60) menu.scrollTop = f.offsetTop - 60 }
+  }
+  function closeMenu() { if (menu.hidden) return; menu.hidden = shade.hidden = true; mk = ''; sb.setAttribute('aria-expanded', false); cb.setAttribute('aria-expanded', false); v4.classList.remove('men4'); bump() }
+  menu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const {k, r, c} = b.dataset; if (r) { setSpeed(+r); closeMenu() } else if (c) { closeMenu(); goSeg(+c, true) } else if (k === 'speed' || k === 'main') openMenu(k); else { if (k === 'cc') setCC(!P4.cc); if (k === 'auto') setAuto(P4.autoNext === false); if (k === 'sfx') { P4.sfx = P4.sfx === false; if (S5) S5.sound = P4.sfx } if (k === 'stop') P4.stopParts = !P4.stopParts; save4(); openMenu('main'); const n = menu.querySelector(`[data-k="${k}"]`); if (n) n.focus({preventScroll: true}) } });
+  shade.onclick = closeMenu; sb.onclick = () => mk && mk !== 'chap' ? closeMenu() : openMenu('main'); cb.onclick = () => mk === 'chap' ? closeMenu() : openMenu('chap');
+  const cc = Q('.b-cc'), setCC = on => { P4.cc = on; cc.setAttribute('aria-pressed', on); v4.classList.toggle('nocc4', !on); save4() }; setCC(P4.cc !== false); cc.onclick = () => { setCC(!P4.cc); say(P4.cc ? 'Captions on' : 'Captions off') };
+  const an = Q('.b-anx'), setAuto = on => { P4.autoNext = on; an.setAttribute('aria-checked', on); save4() }; an.onclick = () => { setAuto(P4.autoNext === false); say('Autoplay is ' + (P4.autoNext ? 'on' : 'off')) };
+  /* ---- volume: the same settings as the Sound panel, so the two always agree */
+  const SND = () => window.PQSND && PQSND.get ? PQSND : null, vm = Q('.b-mute'), vr = Q('.b-vol'), volNow = () => { const s = SND(); return s ? (s.get('master').on && s.get('voice').on ? s.get('voice').v : 0) : A.muted ? 0 : A.volume };
+  const setVol = v => { const s = SND(); v = Math.max(0, Math.min(1, v)); if (s) { if (v > 0) { if (!s.get('master').on) s.set('master', {on: true}); s.set('voice', {on: true, v}) } else s.set('voice', {on: false}) } else { A.muted = !v; if (v) A.volume = v } volUi() };
+  const setMute = m => { const s = SND(); if (s) { if (m) s.set('master', {on: false}); else { s.set('master', {on: true}); if (!s.get('voice').on || !s.get('voice').v) s.set('voice', {on: true, v: s.get('voice').v || 1}) } } else A.muted = m; volUi() };
+  const volUi = () => { if (!vm) return; const v = volNow(); vm.innerHTML = v === 0 ? IC4.mute : v < .5 ? IC4.vol1 : IC4.vol; vm.setAttribute('aria-label', v ? 'Mute' : 'Unmute'); vm.title = (v ? 'Mute' : 'Unmute') + ' (M)'; vr.value = v * 100; vr.style.setProperty('--v', v * 100 + '%') };
+  if (vm) { vm.onclick = () => setMute(volNow() > 0); vr.oninput = () => setVol(vr.value / 100) } const s0 = SND(), offSnd = s0 && s0.on ? s0.on(volUi) : null; volUi();
+  /* ---- full screen. The whole page goes full screen (not just the player), so the next episode can load without leaving it. Where the browser
+     has no such thing for pages, like Safari on an iPhone, the player covers the page. On a phone held upright the picture turns sideways. */
+  let rot = false, native = false, autoBig = false; const DE = document.documentElement, fsEl = () => document.fullscreenElement || document.webkitFullscreenElement, isBig = () => v4.classList.contains('big4'), small = () => Math.min(innerWidth, innerHeight) < 600;
+  function layout() {
+    if (dead) return; const big = isBig(); let W = v4.clientWidth, H = v4.clientHeight; const r0 = rot; rot = big && tch && small() && H > W; fr.classList.toggle('rot4', rot);
+    if (big) { if (rot) { fr.style.cssText = `width:${H}px;height:${W}px;left:${W}px;top:0`; [W, H] = [H, W] } else fr.style.cssText = ''; const f = v4.classList.contains('fill4') ? Math.max : Math.min, w = f(W, H * 16 / 9); vid.style.cssText = `width:${w}px;height:${w * 9 / 16}px;left:${(W - w) / 2}px;top:${(H - w * 9 / 16) / 2}px`; fr.style.setProperty('--h', Math.min(H, w * 9 / 16) + 'px') }
+    else { v4.classList.remove('fill4'); fr.style.cssText = ''; vid.style.cssText = ''; const h = fr.clientHeight; if (document.body.classList.contains('theater4')) { const w = Math.min(fr.clientWidth, h * 16 / 9); vid.style.cssText = `width:${w}px;height:${w * 9 / 16}px;left:${(fr.clientWidth - w) / 2}px;top:0` } fr.style.setProperty('--h', h + 'px') }
+    placeEnd(); if (r0 !== rot) closeMenu();
+  }
+  function setBig(on, how) {
+    if (on === isBig()) return; autoBig = on && how === 'turn'; v4.classList.toggle('big4', on); DE.classList.toggle('noscroll4', on); const b = Q('.b-big'); b.innerHTML = on ? IC4.small : IC4.full; b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); b.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+    try {
+      if (on && !fsEl()) { const rq = DE.requestFullscreen || DE.webkitRequestFullscreen; if (rq) { const p = rq.call(DE, {navigationUI: 'hide'}); if (p && p.catch) p.catch(() => {}) } }
+      else if (on) native = true;
+      else { native = false; try { screen.orientation.unlock() } catch (e) {} if (fsEl()) { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}) } }
+    } catch (e) {} closeMenu(); layout(); bump();
+  }
+  Q('.b-big').onclick = () => setBig(!isBig());
+  const onFs = () => { if (fsEl()) { if (!isBig()) return; native = true; if (tch && small() && !autoBig) try { screen.orientation.lock('landscape').then(layout, () => {}) } catch (e) {} } else if (native) { native = false; setBig(false) } layout() };
+  /* turning the phone sideways goes full screen, turning it back leaves it */
+  const onTurn = () => setTimeout(() => { if (dead) return; const wide = innerWidth > innerHeight; if (tch && small()) { if (wide && !isBig() && (playing || !end4.hidden)) setBig(true, 'turn'); else if (!wide && isBig() && autoBig) setBig(false) } layout() }, 200);
+  const setWide = on => { P4.wide = on; document.body.classList.toggle('theater4', on); save4(); layout() }; if (Q('.b-wide')) Q('.b-wide').onclick = () => { if (isBig()) setBig(false); setWide(!document.body.classList.contains('theater4')) };
+  /* phones pause when you leave the page, like YouTube does; computers keep talking in a background tab */
+  const onVis = () => { if (document.hidden) { if (playing && tch) pause(); remember(t) } else if (playing) away = true };
+  A.ontimeupdate = () => { if (document.hidden && playing) { away = true; tick() } }; A.onpause = () => { if (playing && !clock && !A.ended && !dragging && !A.seeking) setTimeout(() => { if (playing && !clock && A.paused && !dead) pause() }, 250) };
   /* keyboard shortcuts, as on YouTube */
   const onKey = e => {
-    if (e.target.closest && e.target.closest('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key, x = now(); let hit = true;
-    if (k === ' ' || k === 'k' || k === 'K') { if (e.target.tagName === 'BUTTON' && k === ' ') return; toggle() }
-    else if (k === 'j' || k === 'J') skip(-10); else if (k === 'l' || k === 'L') skip(10);
-    else if (k === 'ArrowLeft' && !e.target.closest('.scrub4')) skip(-5); else if (k === 'ArrowRight' && !e.target.closest('.scrub4')) skip(5);
-    else if (k === 'f' || k === 'F') setBig(!v4.classList.contains('big4')); else if (k === 'c' || k === 'C') setCC(!P4.cc);
-    else if (k === 'm' || k === 'M') { A.muted = !A.muted } else if (k === 'Escape' && v4.classList.contains('big4')) setBig(false);
-    else if (/^[0-9]$/.test(k) && !e.target.closest('.end4')) seek(D * +k / 10);
-    else if (k === '>' || k === '<') { const rs = [.5, .75, 1, 1.25, 1.5, 1.75, 2], i = rs.indexOf(P4.speed || 1); P4.speed = rs[Math.max(0, Math.min(rs.length - 1, i + (k === '>' ? 1 : -1)))]; A.playbackRate = P4.speed; $4('.b-rate').value = P4.speed; save4() }
-    else if (k === 'N' && e.shiftKey && nxt) location.hash = '#/e/' + nxt.id;
+    if (e.target.closest && e.target.closest('input:not([type=range]),select,textarea') || e.ctrlKey || e.metaKey || e.altKey) { if (e.ctrlKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); goSeg(segAt(now()) + (e.key === 'ArrowRight' ? 1 : -1)) } return }
+    const k = e.key, x = now(), inEnd = e.target.closest && e.target.closest('.end4,.menu4'), inV = e.target === document.body || (e.target.closest && e.target.closest('.view4')); let hit = true; const K = k.length === 1 ? k.toLowerCase() : k;
+    if (K === ' ' || K === 'k') { if (K === ' ' && (e.target.closest('button,a,summary') || !inV)) return; if (!asking()) toggle() }
+    else if (K === 'j') { skip(-10); ripple(-10) } else if (K === 'l') { skip(10); ripple(10) }
+    else if (K === 'ArrowLeft' && !inEnd) { skip(-5); ripple(-5) } else if (K === 'ArrowRight' && !inEnd) { skip(5); ripple(5) }
+    else if ((K === 'ArrowUp' || K === 'ArrowDown') && !inEnd && !tch && (isBig() || document.activeElement === v4)) { setVol(volNow() + (K === 'ArrowUp' ? .05 : -.05)); bezel(IC4.vol, Math.round(volNow() * 100) + '%') }
+    else if (K === 'f') setBig(!isBig()); else if (K === 't' && !tch) setWide(!P4.wide); else if (K === 'c') { setCC(!P4.cc); say(P4.cc ? 'Captions on' : 'Captions off') }
+    else if (K === 'm') { setMute(volNow() > 0); bezel(volNow() ? IC4.vol : IC4.mute, volNow() ? 'Unmuted' : 'Muted') } else if (K === 'Escape') { if (!menu.hidden) closeMenu(); else if (isBig()) setBig(false); else hit = false }
+    else if (/^[0-9]$/.test(K) && !inEnd) seek(D * +K / 10);
+    else if ((K === ',' || K === '.') && !playing) seek(x + (K === '.' ? 1 : -1) / 30);
+    else if (K === '>' || K === '<') { const rs = [.25, .5, .75, 1, 1.25, 1.5, 1.75, 2], i = rs.indexOf(P4.speed || 1); setSpeed(rs[Math.max(0, Math.min(rs.length - 1, i + (K === '>' ? 1 : -1)))]); say(P4.speed + '×') }
+    else if (K === 'n' && e.shiftKey && nxt) jump(nxt); else if (K === 'p' && e.shiftKey && prv) jump(prv);
     else hit = false;
     if (hit) { e.preventDefault(); bump() }
   };
-  document.addEventListener('keydown', onKey);
-  $$4('.seg4').forEach(b => b.onclick = () => { goSeg(+b.dataset.i, true); v4.scrollIntoView({behavior: 'smooth', block: 'center'}) });
-  ST4 = () => { pause(); clearInterval(upTimer); clearTimeout(idle); document.removeEventListener('keydown', onKey); document.removeEventListener('fullscreenchange', onFs); A.onerror = null; A.removeAttribute('src'); A.load() };
-  window.__pq4 = {sents, goSeg, seek, get si() { return si }, get S5() { return S5 }, get t() { return t }, play, pause, R, D};
+  /* play and pause from the lock screen, headphones and keyboard keys */
+  try { const ms = navigator.mediaSession; ms.metadata = new MediaMetadata({title: E.t, artist: 'Packet Quest', album: `Episode ${idx + 1}`, artwork: [{src: 'icon.png', sizes: '512x512', type: 'image/png'}]}); for (const [a, f] of [['play', play], ['pause', pause], ['seekbackward', () => skip(-10)], ['seekforward', () => skip(10)], ['previoustrack', prv ? () => jump(prv) : null], ['nexttrack', nxt ? () => jump(nxt) : null], ['seekto', d => seek(d.seekTime)]]) try { ms.setActionHandler(a, f) } catch (e) {} } catch (e) {}
+  document.addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onVis); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, onFs); addEventListener('resize', layout); addEventListener('orientationchange', onTurn); const ro = new ResizeObserver(layout); ro.observe(v4);
+  document.body.classList.add('watch4'); document.body.classList.toggle('theater4', !tch && !!P4.wide);
+  $$4('.seg4').forEach(b => b.onclick = () => { goSeg(+b.dataset.i, true); if (!tch) v4.scrollIntoView({behavior: 'smooth', block: 'center'}) });
+  ST4 = () => { pause(); dead = true; if (!CARRY4 && isBig()) setBig(false); clearInterval(upTimer); clearTimeout(idle); ro.disconnect(); if (typeof offSnd === 'function') offSnd(); removeEventListener('pointerup', lift); removeEventListener('resize', layout); removeEventListener('orientationchange', onTurn); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.removeEventListener(n, onFs); document.body.classList.remove('watch4', 'theater4'); A.onerror = A.onpause = A.ontimeupdate = null; A.removeAttribute('src'); A.load() };
+  window.__pq4 = {sents, goSeg, seek, get si() { return si }, get S5() { return S5 }, get t() { return t }, get playing() { return playing }, get rot() { return rot }, play, pause, setBig, R, D, A};
   /* resume where they left off (a few seconds back, so the sentence restarts); a finished episode starts again */
-  const t0 = st.t && st.t < D - 5 ? Math.max(0, st.t - 3) : (st.seg ? R[Math.min(st.seg, R.length - 1)][0] + .01 : 0);
-  seek(t0); v4.classList.add('show4');
+  const t0 = st.t && st.t < D - 5 ? Math.max(0, st.t - 3) : (st.seg && !st.done ? R[Math.min(st.seg, R.length - 1)][0] + .01 : 0);
+  layout(); seek(t0); v4.classList.add('show4');
+  if (carry) { if (carry.big) { setBig(true, carry.auto ? 'turn' : ''); native = !!fsEl() } if (carry.play) play() }
 }
 function route4() { const h = location.hash.replace(/^#\/?/, '').split('/'); if (h[0] === 'e' && EPS[h[1]]) return player4(h[1]); home4() }
 addEventListener('hashchange', route4); addEventListener('DOMContentLoaded', route4);
